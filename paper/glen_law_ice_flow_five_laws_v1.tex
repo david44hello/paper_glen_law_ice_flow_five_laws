@@ -1,0 +1,1304 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array,multirow}
+\usepackage[section]{placeins}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\setlist[enumerate]{itemsep=3pt,topsep=4pt}
+\setlist[itemize]{itemsep=3pt,topsep=4pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Five 3D Ice-Flow Laws Proven: Small Bumps Hold Back Thick Shelves Far Less Than Full-Depth Pinning Predicts},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bfvec}{\mathbf{f}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bsigma}{\boldsymbol{\sigma}}
+\newcommand{\btau}{\boldsymbol{\tau}}
+\newcommand{\dev}{\operatorname{dev}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divop}{\nabla\cdot}
+\newcommand{\gradh}{\nabla_h}
+\newcommand{\Laph}{\Delta_h}
+\newcommand{\epse}{\dot{\varepsilon}_e}
+\newcommand{\taue}{\tau_e}
+\newcommand{\R}{\mathbb{R}}
+
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Five laws of three-dimensional ice flow]{Five 3D Ice-Flow Laws Proven: Small Bumps Hold Back Thick Shelves Far Less Than Full-Depth Pinning Predicts}
+\author{Dave Goel}
+\subjclass[2020]{Primary 86A40; Secondary 76A05, 76D07, 49N15}
+\keywords{ice sheets, Glen's flow law, p-Stokes equations, power-law fluids, variational bounds, convex duality, ice-shelf buttressing, basal sliding, subglacial conduits}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize\fontencoding{T1}\selectfont $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25749360}{December 29, 2026, 12:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RNKZV.QSJHD}{mathpreprints.org/RNKZV.QSJHD}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How fast an ice sheet loses ice to the sea depends on how the ice creeps, how floating shelves hold it back, how water channels beneath it close, and how it slides over rough rock. Ice is a power-law fluid (Glen's law with exponent $n=3$), and most models simplify its three-dimensional flow. We prove five laws with explicit constants from the three-dimensional Stokes equations for such a fluid. (1)~Topography: on a no-slip bed, with ice divides, margins of zero thickness or periodicity at the sides, the gravitational power of the full flow is at most $(1+\eta^2/3)^2$ times its shallow-ice value, where $\eta$ is given explicitly by integrals of the surface slope and curvature. The stiffness of the ice may vary in space. (2)~Pinning points: in ice of uniform stiffness $B$ with far-field speed $U$, a circular rise of radius $r$ through a wide shelf of thickness $H$ feels a drag between $7.192$ and $15.997$ times $BHU^{1/3}r^{2/3}$. In the limit of a very thick shelf, a hemispherical bump at its base feels only between $7.010$ and $18.230$ times $BU^{1/3}r^{5/3}$, which is smaller by a factor of order $r/H$. Depth-integrated models that pin the whole ice column miss this factor. (3)~Buttressing: consider a shelf of uniform thickness between no-slip side walls, without pinning points. If damage softens the ice by 70 (85) percent in the outer 5 percent of each half-width, the resistance to a prescribed inflow, without other loads, is at most 47.81 (24.53) percent of the one-dimensional ceiling for undamaged ice. (4)~Water channels: in uniform ice of finite extent, shear along a channel of any cross-section never slows its closure, as long as the water pressure is not above the ice pressure. (5)~Sliding: for uniform ice that slides without friction over a bed of small slopes and stays in contact with it, we bound the drag (with the usual linearized condition at the bed) for roughness on many scales at once, and for a sinusoidal bed we determine the drag constant to within 3.1 percent. The proofs pair explicit flow fields with explicit stress fields, and interval arithmetic certifies the integrals behind the decimal constants. Numerical solutions agree with the bounds in all tests that satisfy the hypotheses. Observations from Antarctica and Greenland show the scale of the problem, but they do not test the theorems.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright\fontencoding{T1}\selectfont Public chronology (UTC; \href{https://mathpreprints.org/RNKZV.QSJHD}{mathpreprints.org/RNKZV.QSJHD} and \href{https://github.com/david44hello/paper_glen_law_ice_flow_five_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 12:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25749360}{doi:10.5281/zenodo.25749360} (latest \href{https://doi.org/10.5281/zenodo.25749359}{25749359}) \textperiodcentered{} \href{https://github.com/david44hello/paper_glen_law_ice_flow_five_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_glen_law_ice_flow_five_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+The Antarctic and Greenland ice sheets creep toward the sea under their own weight. Ice obeys Glen's flow law \cite{Glen1955,CuffeyPaterson2010}: it is a power-law fluid whose strain rate grows like the $n$-th power of the stress, with $n\approx 3$. Its slow motion is governed by the $p$-Stokes equations with exponent $p=1+1/n=4/3$ and conjugate exponent $p'=n+1=4$. Five mechanical processes control how fast the ice is discharged:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item deformation and sliding over three-dimensional topography, which is usually simplified by the shallow-ice (SIA) and shallow-shelf (SSA) approximations \cite{Dukowicz2010,JouvetBueler2012};
+\item the resistance of floating ice shelves, which are pinned at bedrock rises and at submerged bumps, called rumples \cite{Weertman1957Shelf,Thomas1973,Schoof2007,Gudmundsson2013,Matsuoka2015,Furst2016,Pegler2018,HaseloffSergienko2018,Reese2018,Sergienko2025,Sergienko2026};
+\item softening and rifting along the lateral shear margins of confined shelves \cite{Lhermitte2020,Greene2022};
+\item creep closure of the water channels (R\"othlisberger conduits) that regulate the water pressure under the ice \cite{Nye1953,Rothlisberger1972,Schoof2010Nature,Hewitt2011,Evatt2015,Meyer2016,Meyer2017};
+\item drag and cavity formation where ice slides over rough bedrock \cite{Weertman1957,Nye1969,Nye1970,Kamb1970,Fowler1981,Iken1981,Lliboutry1993,Gudmundsson1997,Schoof2005,Gagliardini2007,Schoof2010M3AS,deDiego2022,Schoof2023}.
+\end{enumerate}
+In the First SCAR Antarctic and Southern Ocean Science Horizon Scan \cite{Kennicutt2015}, the polar community highlighted three of these coupled challenges among its 80 priority questions: how small-scale subglacial and shelf bathymetry shapes ice-sheet response (Question~24), what processes control ice-sheet form and flow (Question~25), and how subglacial hydrology affects ice-sheet dynamics (Question~26). The five theorems below do not resolve coupled ocean forcing or time-dependent evolution, but they supply exact instantaneous three-dimensional mechanical bounds on the underlying ice-flow, pinning, buttressing, conduit-closure, and rough-bed sliding mechanisms.
+
+We prove one law with explicit constants for each of these processes. All of them start from the three-dimensional equations. Only for sliding over rough rock is the condition at the bed linearized, as usual. Table~\ref{tab:known} shows what was known and what we add.
+
+\suppressfloats[t]
+\begin{table}[!t]
+\centering
+\caption{What was known, and what this paper proves ($n=3$ where numbers are given). The exact hypotheses stand in Table~\ref{tab:summary}.}
+\label{tab:known}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+ & \textbf{Known before} & \textbf{Proved here} \\
+\midrule
+\textbf{Law 1:} topography & Variational formulations and finite-element theory of the full and the shallow equations \cite{ColingeRappaz1999,GlowinskiRappaz2003,Schoof2006,Dukowicz2010,JouvetBueler2012} & An explicit stress field in exact equilibrium for any smooth surface; the power of the full flow is at most $(1+\frac13\eta^2)^2$ times the shallow-ice power (no slip); removing shelf ice never increases the resistance to a given inflow \\
+\textbf{Law 2:} pinning points & Drag bounds for a sphere \cite{WassermanSlattery1964,ChoHartnett1983}, which give bounds for a half-sphere by reflection; finite drag of a cylinder in plane flow \cite{Tanner1993} & Two-sided constants for a rise through a shelf with free top and bottom faces; a submerged bump holds the shelf less by a factor of order $r/H$; at most order $M^{2/3}$ for $M$ separated circular rises of fixed total area \\
+\textbf{Law 3:} buttressing & Force balances and backpressure integrals in one and two horizontal dimensions \cite{Weertman1957Shelf,Thomas1973,Pegler2018,HaseloffSergienko2018,Sergienko2025} & A ceiling for the resistance of a shelf with damaged margins, in terms of the damage profile; an explicit lower bound for every ratio of width to length; an exact three-dimensional force balance \\
+\textbf{Law 4:} channels & Circular channels \cite{Nye1953,Evatt2015}; ellipses at $n=1$ \cite{DallastonHewitt2014}; the solution for stretching along the axis \cite{Budiansky1982,LichtSuquet1988}; analyses of channels under shear \cite{Meyer2016,Meyer2017} & Closure bounds for any cross-section at finite depth; shear along the channel never slows closure, for any cross-section in a bounded domain; two-sided bounds for the excess compliance of a circular channel under shear in a large annulus \\
+\textbf{Law 5:} sliding & Drag bounds for one sinusoidal wave, with a gap of $3.52\%$ \cite{Fowler1981,Lliboutry1993,Gudmundsson1997}; the stress cap for cavities \cite{Iken1981,Schoof2005} & An upper bound for roughness on many scales, without cross terms; the sinusoidal gap reduced to $3.1\%$; the ceiling for isotropic bumps lies $37.0\%$ below that for ridges \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five laws in plain words}\label{sec:plain}
+
+Here $B$ is the stiffness of the ice, $A=B^{-n}$ its fluidity, $\rho_i$ its density and $g$ the acceleration of gravity. We state the laws for $n=3$. The theorems contain the general case and the exact hypotheses.
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em]
+\item \textbf{Topography (Theorem~\ref{thm:law1}).} Let $\mathcal{P}_{\mathrm{FS}}$ be the power that gravity releases in the full three-dimensional flow, and $\mathcal{P}_{\mathrm{SIA}}>0$ its value in the shallow-ice approximation. If the ice does not slip at its bed, and if it is bounded sideways by ice divides, by margins of zero thickness or periodically, then
+\[
+\mathcal{P}_{\mathrm{FS}}\;\le\;\mathcal{P}_{\mathrm{SIA}}\Big(1+\tfrac13\eta^2\Big)^2,\qquad
+\eta^4=\frac{1}{\mathcal{P}_{\mathrm{SIA}}}\int_\Omega 2A\,\Delta_N^4\,dx,
+\]
+where $\Delta_N=\rho_i g(s-z)|\gradh s|^2+\frac12\rho_i g(s-z)^2\Laph s$ is a stress built from the slope and the curvature of the ice surface $z=s(x,y)$. The stiffness may vary in space, and summits and ice divides are included. This bounds the full flow from above. Explicit velocity fields give lower bounds, and a second version of the law allows sliding. The same theorem treats a shelf that resists a given inflow and carries no other load: if a part of the shelf downstream of the grounding line breaks off, the resistance never grows.
+
+\item \textbf{Pinning points (Theorem~\ref{thm:law2}).} A shelf of uniform stiffness and thickness $H$ moves with speed $U$ far away. A circular rise of radius $r$ that pierces the whole shelf, and a half-sphere of radius $r$ at the base of a very thick shelf, feel the drags
+\[
+7.192\le\frac{F_{\mathrm{rise}}}{BHU^{1/3}r^{2/3}}\le 15.997,\qquad
+7.010\le\frac{F_{\mathrm{rumple}}}{BU^{1/3}r^{5/3}}\le 18.230 .
+\]
+So the submerged bump holds the shelf with at most $2.54\,r/H$ times the drag of the rise. A depth-integrated model that fixes the whole ice column above the bump computes the drag of a rise, and overestimates the drag of a small bump by a factor of order $H/r$. If one circular rise is split into $M$ circular rises with the same total area, separated by a fixed multiple of their radii, the total drag grows at most like $M^{2/3}$.
+
+\item \textbf{Buttressing (Theorem~\ref{thm:law3}).} A shelf of uniform thickness fills a rectangular bay with no-slip side walls and has no pinning points. Damage $D$ reduces the stiffness to $(1-D)B$ in the outer fraction $\eta_m$ of each half-width. Then the resistance $F_{\mathrm{butt}}$ to a prescribed inflow, without other loads, satisfies
+\[
+\frac{F_{\mathrm{butt}}(D)}{F_{\mathrm{butt}}^{\mathrm{1D,unif}}(0)}\;\le\;\left[(1-\eta_m)^5+\frac{1-(1-\eta_m)^5}{(1-D)^3}\right]^{-1/3},
+\]
+where $F_{\mathrm{butt}}^{\mathrm{1D,unif}}(0)$ is the ceiling for undamaged ice that follows from shear across the bay alone. With $\eta_m=5\%$ this gives at most $47.81\%$ for $D=0.70$ and at most $24.53\%$ for $D=0.85$. An explicit stress field gives a lower bound without damage. For a shelf under its real load we also prove an exact force balance, in which the thickness at the calving front cancels.
+
+\item \textbf{Water channels (Theorem~\ref{thm:law4}).} Without shear, the closure rate of a channel of any cross-section has explicit bounds in terms of an inscribed and a circumscribed circle, also at finite depth. Shear of the ice along the channel never slows the closure, whatever the cross-section, as long as the surrounding ice is bounded and of uniform stiffness and the water pressure is not above the ice pressure. For a circular channel in a large annulus we bound the excess compliance, which measures the additional work that the channel makes possible. The behavior in infinite ice under strong shear remains open.
+
+\item \textbf{Sliding (Theorem~\ref{thm:law5}).} Ice slides without friction over a bed of small slopes and stays in contact with it, and the condition at the bed is linearized \cite{Nye1969,Kamb1970}. For roughness on many scales the drag has an explicit upper bound, in which the Fourier modes enter only through their squares. For the sinusoidal bed $a\sin(\bk\cdot\bx_h)$ and sliding speed $U_b$ the drag per unit area is
+\[
+\bar{\tau}_b=C_{\mathrm{NK}}(3)\,B\,U_b^{1/3}a^{4/3}|k_x|^{4/3}k^{1/3},\qquad 1.1389\le C_{\mathrm{NK}}(3)\le 1.1741 .
+\]
+For isotropic bumps, our upper bound is $37.0\%$ lower than for ridges of the same wavelength and roughness. If hydraulically connected, water-filled cavities open, the drag cannot exceed the effective pressure times the largest upslope. We give the speed at which this cap meets our upper bound. It compares two models and is not a theorem about the transition between them.
+\end{enumerate}
+
+\subsection{Earlier work}\label{sec:earlier}
+
+The variational theory and the finite-element approximation of the isothermal $p$-Stokes equations and of their shallow reductions are well developed \cite{ColingeRappaz1999,GlowinskiRappaz2003,Schoof2006,Dukowicz2010,JouvetBueler2012,Bueler2024,Dukowicz2025,Munno2026}. Several of the five processes also have explicit bounds or solutions: complementary bounds for the drag of a sphere in a power-law fluid \cite{WassermanSlattery1964,ChoHartnett1983}, the resolution of the Stokes paradox for a cylinder in a shear-thinning fluid \cite{Tanner1993} (with related work on yield-stress fluids \cite{HewittBalmforth2022}), backpressure integrals for shelves in two horizontal dimensions \cite{Sergienko2025}, channels at finite depth, with elliptical cross-section or under shear \cite{DallastonHewitt2014,Evatt2015,Meyer2016,Meyer2017}, and complementary bounds for sliding over a sinusoidal bed \cite{Fowler1979,Fowler1981,Meyssonnier1989,Lliboutry1993,Gudmundsson1997}.
+
+We use three of these results directly and say so where they appear. The bounds for the half-sphere in Theorem~\ref{thm:law2} are, by reflection, bounds for the sphere, and published sphere bounds carry over to it. The formula for a channel in ice that is stretched along its axis (Theorem~\ref{thm:law4}, Claim~2a) is the classical solution of Budiansky, Hutchinson and Slutsky \cite{Budiansky1982} and of Licht and Suquet \cite{LichtSuquet1988}, written in the notation of glaciology. The lower bound for the sinusoidal bed in Theorem~\ref{thm:law5} reproduces the value of Lliboutry \cite{Lliboutry1993}. What was missing are explicit stress fields in exact three-dimensional equilibrium, with the exact conditions at free surfaces and at the ocean, together with explicit velocity fields without divergence, for topography, confined shelves, channels of any cross-section and rough beds.
+
+\subsection{How the proofs work}\label{sec:method}
+
+Both kinds of bounds come from convex duality (Proposition~\ref{prop:duality}). An admissible velocity field without divergence bounds the drag or the power from one side, and a stress field in equilibrium bounds it from the other. Each law is a pair of such fields, written down explicitly, or a comparison of the minimization problems on two domains.
+
+The proof is computer-assisted at one point. Six decimal constants, namely $15.997$, $18.220$, $40.68$ and $27.44$ for rises, $18.230$ for the half-sphere and $1.1741$ for sliding, are upper bounds for explicit integrals that have no simple closed form. We enclosed these integrals by interval arithmetic. Appendix~\ref{app:integrals} states each of them in full, so that the reader can evaluate them independently. All other constants are closed-form expressions, or ratios formed from these and the six constants, rounded outward.
+
+Section~\ref{sec:framework} contains the duality principle and Section~\ref{sec:laws} the five theorems, with the proofs in Appendices~\ref{app:duality} to \ref{app:proof5}. Section~\ref{sec:numerics} compares the laws with numerical solutions, on which no proof relies. Section~\ref{sec:observations} shows the observed scale of ice discharge, Section~\ref{sec:scope} lists the limits of the results, and Section~\ref{sec:open} collects open questions.
+
+\section{Unified Three-Dimensional \texorpdfstring{$p$}{p}-Stokes Primal--Dual Framework}\label{sec:framework}
+
+Let $\Omega \subset \R^3$ be a bounded, connected Lipschitz domain (periodic and tilted-periodic cells in Laws~1 and~5 are handled identically via periodic function spaces; unbounded-domain resistance limits in Law~2 are constructed as monotone limits of bounded domains, Law~5 Part~5A is formulated on the $Y$-periodic half-space completion $\dot{W}^{1,p}_{\mathrm{div},0}(\Omega_Y)$ in Proposition~\ref{prop:duality} Claim~3(c), and Law~4 Claim~3b treats the exterior limit via the renormalized finite-annulus excess compliance $\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}})$). Let $n \ge 1$ be Glen's flow-law exponent ($n=3$ for polycrystalline ice; $n=1$ for Newtonian flow) and define conjugate exponents
+\begin{equation}\label{eq:exponents}
+p \equiv 1 + \frac{1}{n} \in (1, 2], \qquad p' \equiv \frac{p}{p-1} = n + 1 \in [2, \infty), \qquad \frac{1}{p} + \frac{1}{p'} = 1.
+\end{equation}
+For a velocity field $\bu : \Omega \to \R^3$, let $\bD\bu \equiv \frac{1}{2}(\nabla\bu + (\nabla\bu)^\top)$ denote the symmetric strain-rate tensor and $\R^{3\times 3}_{\mathrm{sym},0}$ the space of symmetric trace-free $3\times 3$ tensors. Using the standard glaciological second-invariant normalization \cite{CuffeyPaterson2010},
+\begin{equation}\label{eq:invariants}
+\epse(\bu) \equiv \sqrt{\frac{1}{2}\bD\bu:\bD\bu} = \frac{1}{\sqrt{2}}|\bD\bu|_F, \qquad \taue(\btau) \equiv \sqrt{\frac{1}{2}\btau:\btau} = \frac{1}{\sqrt{2}}|\btau|_F,
+\end{equation}
+and a measurable ice stiffness $B \in L^\infty(\Omega)$ satisfying $0 < B_{\min} \le B(\bx) \le B_{\max} < \infty$ a.e.\ with fluidity $A(\bx) \equiv B(\bx)^{-n}$ (so $A_{\min} \equiv B_{\max}^{-n} \le A \le A_{\max} \equiv B_{\min}^{-n}$), Glen's constitutive law reads
+\begin{equation}\label{eq:glen}
+\btau = B(\bx)\,\epse(\bu)^{\frac{1}{n}-1}\,\bD\bu \quad \Longleftrightarrow \quad \bD\bu = A(\bx)\,\taue(\btau)^{n-1}\,\btau,
+\end{equation}
+understood continuously as $\btau = \mathbf{0}$ wherever $\bD\bu = \mathbf{0}$ for $n > 1$.
+The full Cauchy stress $\bsigma = -q\bI + \btau$ (isotropic pressure $q = -\tfrac{1}{3}\tr\bsigma$, deviatoric stress $\btau = \dev\bsigma$) obeys Stokes momentum balance and incompressibility:
+\begin{equation}\label{eq:stokes}
+-\divop\bsigma = \bfvec, \qquad \divop\bu = 0 \qquad \text{in }\Omega,
+\end{equation}
+with gravitational body force $\bfvec = \rho_i \bg = (0,0,-\rho_i g)^\top$ where active.
+
+\begin{proposition}[Exact 3D Convex Primal--Dual Variational Principle]\label{prop:duality}
+Let $\Omega \subset \R^3$ be a bounded, connected Lipschitz domain (or a periodic / tilted-periodic horizontal cell with periodic lateral boundary conditions, as in Theorem~\ref{thm:law1}) whose non-periodic boundary is partitioned (up to $\mathcal{H}^2$-null interfaces) into pairwise disjoint relatively open subsets $\Gamma_D$ (prescribed velocity $\bu = \bu_D$), $\Gamma_b$ (impenetrable sliding bed $\bu\cdot\bn = 0$ with basal sliding potential $\psi_b(\bx, \bu_t) = \frac{C(\bx)}{m+1}|\bu_t|^{m+1}$, $C \in L^\infty(\Gamma_b)$, $C \ge 0$, $m > 0$, where $\bu_t = (\bI - \bn\otimes\bn)\bu$; note that $\psi_b(\bx,\cdot)$ is strictly convex and superlinear where $C(\bx) > 0$, and vanishes identically---hence is convex but not strictly convex---where $C(\bx) = 0$), and $\Gamma_N$ (prescribed traction $\bsigma\bn = \bt_N$, including a traction-free upper surface $\bt_N = \mathbf{0}$ and ocean hydrostatic pressure $\bt_N = -p_w \bn$, with $p_w$ the water pressure). The functionals $\Phi$, $\Psi_b$ and $\mathcal{L}$ are defined in \eqref{eq:Phi}--\eqref{eq:Lfunc}, and $V_0$ is the linear space of the velocities that satisfy the conditions in \eqref{eq:Vspace} with $\bu_D = \mathbf{0}$. Assume $\bfvec \in L^{(p^*)'}(\Omega;\R^3)$ and $\bt_N \in L^{(p^\#)'}(\Gamma_N;\R^3)$ (where $p^* = \frac{3p}{3-p}$ and $p^\# = \frac{2p}{3-p}$ are the Sobolev and trace exponents in $\R^3$, with $p^\# = 8/5$ at $n=3$), so $\mathcal{L}$ is continuous on $W^{1,p}(\Omega;\R^3)$; whenever $m + 1 > p^\#$, assume further that $C \ge C_{\min} > 0$ a.e.\ on $\Gamma_b$ so $\Psi_b$ controls $\|\bu_t\|_{L^{m+1}(\Gamma_b)}$ (note that when $C \equiv 0$, i.e.\ a frictionless bed $\Psi_b \equiv 0$, taking $m = 1/n$ automatically satisfies $m + 1 = p < p^\#$ without triggering the $m + 1 > p^\#$ positivity condition). Let $\mathcal{R} \equiv \{\mathbf{a} + \mathbf{b}\times\bx : \mathbf{a},\mathbf{b}\in\R^3\}$ denote the space of infinitesimal rigid-body motions, and define the admissible rigid-motion kernel inside the homogeneous velocity space $V_0$ by
+\[
+\mathcal{R}_0 \;\equiv\; \Big\{\mathbf{r} \in \mathcal{R} \cap V_0 : C|\mathbf{r}_t| = 0 \text{ a.e.\ on }\Gamma_b\Big\} \;=\; \mathcal{R} \cap \ker\!\big((\Phi + \Psi_b)|_{V_0}\big),
+\]
+where membership $\mathbf{r} \in V_0$ automatically enforces $\mathbf{r} = \mathbf{0}$ on $\Gamma_D$, $\mathbf{r}\cdot\bn = 0$ on $\Gamma_b$, and lateral periodicity on periodic or tilted-periodic cells (thereby excluding non-periodic rotations such as $(-y,x,0)$).
+If $\mathcal{R}_0 = \{\mathbf{0}\}$ (for example when $\mathcal{H}^2(\Gamma_D) > 0$, or when $C \ge C_{\min} > 0$ on a positive-measure subset of $\Gamma_b$ excluding nontrivial elements of $\mathcal{R}_0$), the combined Korn--Poincar\'e coercive estimate $\|\bu\|_{W^{1,p}(\Omega)} \le C_K(\|\bD\bu\|_{L^p(\Omega)} + \|\bu_t\|_{L^{m+1}(\Gamma_b, C\,dS)})$ (augmented by $\|\bu\|_{L^p(\Gamma_D)}$ when $\mathcal{H}^2(\Gamma_D)>0$) holds directly on $V_0$; if $\mathcal{R}_0 \neq \{\mathbf{0}\}$ (which forces $\Gamma_D = \varnothing$, hence $\bu_D = \mathbf{0}$ and $V = V_0$, covering both pure-traction Neumann problems and free-slip basal conduits on flat beds in Theorem~\ref{thm:law4}), assume the equilibrium compatibility condition $\mathcal{L}(\mathbf{r}) = 0$ for all $\mathbf{r} \in \mathcal{R}_0$ and work on the well-defined quotient Banach space $V/\mathcal{R}_0$, on which Korn's inequality holds and minimizers are unique modulo $\mathcal{R}_0$. Suppose $\bu_D$ admits a divergence-free extension $\hat{\bu}_D \in W^{1,p}(\Omega;\R^3)$ satisfying all essential boundary conditions ($\hat{\bu}_D|_{\Gamma_D} = \bu_D$, $\hat{\bu}_D\cdot\bn = 0$ on $\Gamma_b$, and $\hat{\bu}_D|_{\Gamma_b} \in L^{m+1}(\Gamma_b;\R^3)$), so the affine feasible set
+\begin{equation}\label{eq:Vspace}
+V \equiv \Big\{\bu \in W^{1,p}(\Omega;\R^3) : \divop\bu = 0 \text{ in }\Omega,\; \bu = \bu_D \text{ on }\Gamma_D,\; \bu\cdot\bn = 0 \text{ on }\Gamma_b,\; \bu_t|_{\Gamma_b} \in L^{m+1}(\Gamma_b)\Big\}
+\end{equation}
+is nonempty ($V = \hat{\bu}_D + V_0$, where $V_0$ is a closed subspace of the reflexive Banach space $W^{1,p}(\Omega;\R^3) \cap L^{m+1}(\Gamma_b;\R^3)$). Define the bulk primal and dual dissipation potentials, total viscous dissipation $\mathcal{D}(\bu) \equiv p\,\Phi(\bu)$, basal sliding potentials, and external power functional:
+\begin{align}
+\Phi(\bu) &\equiv \int_\Omega \frac{2 B(\bx)}{p}\,\epse(\bu)^p\,dx, &
+\Phi^*(\btau) &\equiv \int_\Omega \frac{2 A(\bx)}{p'}\,\taue(\btau)^{p'}\,dx, \label{eq:Phi}\\
+\Psi_b(\bu) &\equiv \int_{\Gamma_b} \psi_b(\bx, \bu_t)\,dS, &
+\Psi_b^*(\btau_b) &\equiv \int_{\Gamma_b} \psi_b^*(\bx, \btau_b)\,dS, \label{eq:Psib}\\
+\mathcal{L}(\bu) &\equiv \int_\Omega \bfvec\cdot\bu\,dx + \int_{\Gamma_N} \bt_N\cdot\bu\,dS, \label{eq:Lfunc}
+\end{align}
+where $\psi_b^*(\btau_b) = \frac{m}{m+1}C^{-1/m}|\btau_b|^{1+1/m}$ where $C > 0$ and the indicator $\iota_{\{\mathbf{0}\}}$ where $C = 0$. (Coulomb-plastic sliding $m=0$, $\psi_b = C|\bu_t|$, is not required in Laws~1--5; its existence requires either a Dirichlet anchor $\mathcal{H}^2(\Gamma_D) > 0$ or a safe-load condition \cite{Schoof2006,Schoof2010M3AS}.) Define the statically admissible stress--basal-traction pair set via the global virtual-work identity on the test space $V_0$:
+\begin{equation}\label{eq:SigmaAdm}
+\begin{aligned}
+\Sigma_{\mathrm{adm}} \equiv \Big\{&(\bsigma, \btau_b) \in L^{p'}(\Omega;\R^{3\times 3}_{\mathrm{sym}}) \times L^{1+1/m}(\Gamma_b;\R^3) : \btau_b\cdot\bn = 0 \text{ a.e.\ on }\Gamma_b,\; \btau_b \in \operatorname{dom}\Psi_b^*,\\
+&\int_\Omega \bsigma:\bD\bv\,dx = \mathcal{L}(\bv) + \int_{\Gamma_b}\btau_b\cdot\bv_t\,dS \quad \forall \bv \in V_0\Big\},
+\end{aligned}
+\end{equation}
+and, for any $(\bsigma,\btau_b) \in \Sigma_{\mathrm{adm}}$, define the extension-independent boundary-work functional on $V = \hat{\bu}_D + V_0$ by
+\begin{equation}\label{eq:Bfunc}
+\mathcal{B}(\bsigma,\btau_b;\bu_D) \equiv \int_\Omega \bsigma:\bD\hat{\bu}_D\,dx - \mathcal{L}(\hat{\bu}_D) - \int_{\Gamma_b}\btau_b\cdot(\hat{\bu}_D)_t\,dS.
+\end{equation}
+Then:
+\begin{enumerate}
+\item \textbf{(Existence, uniqueness, and zero duality gap.)} The primal functional $\mathcal{J}(\bu) \equiv \Phi(\bu) + \Psi_b(\bu) - \mathcal{L}(\bu)$ attains a unique minimizer $\bu^* \in V$ (unique modulo $\mathcal{R}_0$ when $\mathcal{R}_0 \neq \{\mathbf{0}\}$), and strong Fenchel--Rockafellar duality holds:
+\begin{equation}\label{eq:strong_duality}
+\min_{\bu \in V}\Big[\Phi(\bu) + \Psi_b(\bu) - \mathcal{L}(\bu)\Big]
+\;=\;
+\max_{(\bsigma,\btau_b) \in \Sigma_{\mathrm{adm}}}\Big[\mathcal{B}(\bsigma,\btau_b;\bu_D) - \Phi^*(\dev\bsigma) - \Psi_b^*(\btau_b)\Big].
+\end{equation}
+\item \textbf{(Homogeneous gravitational/traction power enclosure.)} If $\bu_D = \mathbf{0}$ on $\Gamma_D$ and either $\Psi_b \equiv 0$ or $m = 1/n$ (so $\Phi + \Psi_b$ is positively homogeneous of degree $p = 1 + 1/n$), the exact external power release $\mathcal{P}^* \equiv \mathcal{L}(\bu^*) = \mathcal{D}(\bu^*) + p\,\Psi_b(\bu^*)$ satisfies for every $\bu \in V$ and every $(\bsigma,\btau_b) \in \Sigma_{\mathrm{adm}}$:
+\begin{equation}\label{eq:power_enclosure}
+(n+1)\Big[\mathcal{L}(\bu) - \Phi(\bu) - \Psi_b(\bu)\Big] \;\le\; \mathcal{P}^* \;\le\; (n+1)\Big[\Phi^*(\dev\bsigma) + \Psi_b^*(\btau_b)\Big].
+\end{equation}
+Whenever $\Phi(\bu) + \Psi_b(\bu) > 0$ and $\mathcal{L}(\bu) > 0$, maximizing over $\lambda\bu$ ($\lambda > 0$) yields the attained lower bound below (which also holds trivially as $0 \le \mathcal{P}^*$ in the $\lambda \downarrow 0$ supremum limit when $\mathcal{L}(\bu) = 0$):
+\begin{equation}\label{eq:power_ratio}
+\frac{\mathcal{L}(\bu)^{n+1}}{\big(p(\Phi(\bu) + \Psi_b(\bu))\big)^n} \;\le\; \mathcal{P}^* \;\le\; (n+1)\Big[\Phi^*(\dev\bsigma) + \Psi_b^*(\btau_b)\Big].
+\end{equation}
+\item \textbf{(Linear resistance / inhomogeneous essential-data enclosure.)} Suppose $\bfvec = \mathbf{0}$, $\bt_N = \mathbf{0}$, $\Psi_b \equiv 0$, and let $V_U \equiv U\hat{\bu}_1 + V_0$ ($U \ge 0$) be a closed affine divergence-free velocity class in one of three settings:
+\begin{enumerate}
+\item[(a)] \emph{Prescribed inhomogeneous boundary velocity:} $\Omega$ bounded Lipschitz with $\mathcal{H}^2(\Gamma_D) > 0$ (so $\mathcal{R}_0 = \{\mathbf{0}\}$ and Korn's inequality guarantees uniqueness of $\bu^* \in V_U$), $\bu = U\bu_1$ on $\Gamma_1 \subset \Gamma_D$ and $\bu = \mathbf{0}$ on $\Gamma_0 = \Gamma_D \setminus \Gamma_1$ (with $\int_{\Gamma_1}\bu_1\cdot\bn\,dS = 0$ if $\Gamma_N = \varnothing$; in particular rigid translation $\bu_1 = \be$ in Theorem~\ref{thm:law2});
+\item[(b)] \emph{Prescribed scalar boundary flux:} $\Omega$ bounded Lipschitz with $\bu = \mathbf{0}$ on $\Gamma_{\mathrm{lat}} \subset \partial\Omega$, $\mathcal{H}^2(\Gamma_{\mathrm{lat}}) > 0$ (ensuring $\mathcal{R}_0 = \{\mathbf{0}\}$), $\mathcal{H}^2(\partial\Omega\setminus(\Gamma_{\mathrm{lat}}\cup\Gamma_{\mathrm{GL}})) > 0$ (ensuring a nonzero divergence-free flux extension $\hat{\bu}_1$), and linear flux constraint $\int_{\Gamma_{\mathrm{GL}}} \bu\cdot(-\bn)\,dS = Q = U A_{\mathrm{GL}}$ through an inflow face $\Gamma_{\mathrm{GL}} \subset \partial\Omega\setminus\Gamma_{\mathrm{lat}}$ of area $A_{\mathrm{GL}} > 0$ (so $\hat{\bu}_1$ has flux $A_{\mathrm{GL}}$ and the fields in $V_0$ have flux zero; natural traction conditions on $\partial\Omega\setminus\Gamma_{\mathrm{lat}}$; Theorem~\ref{thm:law3});
+\item[(c)] \emph{$Y$-periodic half-space with prescribed normal velocity:} $\Omega = \Omega_Y = Y\times(0,\infty)$ ($Y=[0,L_x)\times[0,L_y)$), where $V_0 = \dot{W}^{1,p}_{\mathrm{div},0}(\Omega_Y)$ is the $\|\bD\cdot\|_{L^p(\Omega_Y)}$-completion of smooth $Y$-periodic divergence-free fields with $v_z|_{z=0}=0$ and bounded support in $z$, and $\hat{\bu}_1 \in W^{1,p}_{\mathrm{div}}(\Omega_Y)$ is $Y$-periodic with $\hat{u}_{1,z}|_{z=0} = w_1(x,y)$ for zero-mean $w_1 \in W^{1-1/p,p}_{\mathrm{per}}(Y)$ (natural zero shear traction on $z=0$; Theorem~\ref{thm:law5}).
+\end{enumerate}
+Define the nonnegative work-conjugate resistance $F^* \equiv \mathcal{D}(\bu^*)/U = p\,\Phi(\bu^*)/U$ for $U > 0$ (and $F^* \equiv 0$ for $U = 0$). Then for every $\bu \in V_U$,
+\begin{equation}\label{eq:drag_mult}
+F^* U \;\le\; \mathcal{D}(\bu) = \int_\Omega 2 B\,\epse(\bu)^p\,dx.
+\end{equation}
+Moreover, for every $\bsigma_1 \in L^{p'}(\Omega;\R^{3\times 3}_{\mathrm{sym}})$ satisfying the homogeneous virtual-work identity $\int_\Omega \bsigma_1:\bD\bv\,dx = 0$ for all $\bv \in V_0$ and unit normalization $\int_\Omega \bsigma_1:\bD\hat{\bu}_1\,dx = 1$ (for smooth $\bsigma_1$ with $\divop\bsigma_1 = \mathbf{0}$ and zero natural-boundary tractions, this reduces to $\int_{\Gamma_1}(\bsigma_1\bn)\cdot\bu_1\,dS = 1$ in (a); in (b), when tangential velocities on $\Gamma_{\mathrm{GL}}$ are unconstrained, coordinate-free uniform normal traction $\bsigma_1\bn = -\bn/A_{\mathrm{GL}}$ on $\Gamma_{\mathrm{GL}}$---reducing on the planar $x=0$ inflow face with outward normal $\bn = -\hat{\be}_x$ to $-\sigma_{1,xx}|_{\Gamma_{\mathrm{GL}}} = 1/A_{\mathrm{GL}}$ and $\sigma_{1,xy}|_{\Gamma_{\mathrm{GL}}} = \sigma_{1,xz}|_{\Gamma_{\mathrm{GL}}} = 0$, whereas reaction tractions in any additionally constrained tangential directions remain unconstrained, as in the linear-profile remark of Theorem~\ref{thm:law3} Claim~3; and $\int_Y (-\sigma_{1,zz}|_{z=0}) w_1\,dx\,dy = 1$ in (c), or normalized per unit cell area $|Y|$ in Theorem~\ref{thm:law5}),
+\begin{equation}\label{eq:drag_dual_mult}
+U^{n+1} \;\le\; (F^* U)^n \int_\Omega 2 A\,\taue(\dev\bsigma_1)^{n+1}\,dx.
+\end{equation}
+Whenever $U > 0$ and $\int_\Omega 2 A\,\taue(\dev\bsigma_1)^{n+1}\,dx > 0$:
+\begin{equation}\label{eq:drag_ratio}
+\left(\frac{U}{\int_\Omega 2 A\,\taue(\dev\bsigma_1)^{n+1}\,dx}\right)^{1/n} \;\le\; F^* \;\le\; \frac{1}{U}\int_\Omega 2 B\,\epse(\bu)^p\,dx.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:duality}. Remark~\ref{rem:traction} there explains how the pressure is reconstructed and in which sense boundary tractions are understood. Table~\ref{tab:bcs} lists the boundary conditions that we use.
+
+\begin{table}[htbp]
+\centering
+\caption{Boundary-condition conventions across Proposition~\ref{prop:duality} and Theorems~\ref{thm:law1}--\ref{thm:law5}.}
+\label{tab:bcs}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+\textbf{BC Class} & \textbf{Mathematical Form} & \textbf{Where Used} \\
+\midrule
+Prescribed velocity & $\bu = \bu_D$ on $\Gamma_D$ & No-slip bed/walls/pins (Laws~1, 2, 3); outer flow $U\hat{\be}_x$ (Law~2) \\
+Prescribed scalar flux & $\int_{\Gamma_{\mathrm{GL}}}\bu\cdot(-\bn)\,dS = Q_{\mathrm{GL}}$ (natural $\bsigma\bn = -\bar{\sigma}\bn$ when tangential trace is free; on $x=0$, $\bn=-\hat{\be}_x$: $-\sigma_{xx}=\bar{\sigma}$, $\sigma_{xy}=\sigma_{xz}=0$) & Grounding-line inflow in pure resistance (Prop.~\ref{prop:duality} Claim~3(b), Law~3 Claims~2--3) \\
+Impermeable / sliding bed & $\bu\cdot\bn = 0$, $-\btau_b \in \partial\psi_b(\bu_t)$ (frictionless if $C\equiv 0$) & Grounded bed (Law~1), free-slip ocean base (Law~2B), flat conduit bed (Law~4), periodic bed (Law~5) \\
+Ordinary traction & $\bsigma\bn = \bt_N$ ($\mathbf{0}$ free surface; $-p_w\bn$ ocean) & Upper surface (Laws~1, 2, 3); submerged shelf base/front (Law~3 Claim~1); shifted stress $\widehat{\bsigma}\bn = N\bn$ (Law~4) \\
+Ocean-excess traction & $\bsigma_{\mathrm{ex}}\bn \equiv (\bsigma + p_w(z)\bI)\bn = \mathbf{0}$ & Hydrostatic floating base \& calving front (Law~3 Claim~1; shifted-stress pure resistance $\divop\bsigma_{\mathrm{ex}}=\mathbf{0}$ in Claims~2--3) \\
+Periodic / tilted-periodic & $\bu,\bsigma$ periodic on $\mathbb{T}^2$ at fixed depth $s-z$ (or $Y$-periodic in $\bx_h$) & Wavy topography \& parallel-sided slab (Law~1); rough periodic bedrock (Law~5) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Five Three-Dimensional Variational Laws and Complementary Bounds}\label{sec:laws}
+
+Table~\ref{tab:summary} collects the hypotheses of the five laws. The proofs are in Appendices~\ref{app:proof1} to~\ref{app:proof5}.
+
+\begin{table}[htbp]
+\centering
+\caption{The five laws with their exact hypotheses ($n=3$, $p=4/3$, $p'=4$). Printed bounds are rounded outward.}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+\textbf{Law (Dim.)} & \textbf{Variational Result} & \textbf{Headline $n=3$ Constant / Bound} & \textbf{Exact Hypotheses} \\
+\midrule
+Law 1 (Thm.~\ref{thm:law1}, full 3D) &
+Equilibrium SIA+curvature stress lift, solenoidal shallow lifts \& passive-ice monotonicity &
+$\taue^2 = \tau_{\mathrm{SIA}}^2 + \tfrac{1}{3}\Delta_N^2$; no-slip: $\mathcal{P}_{\mathrm{dual}} \le \mathcal{P}_{\mathrm{SIA}}(1+\tfrac{1}{3}\eta^2)^2$ (sliding adds $+(n+1)\Psi_b^*(\widetilde{\btau}_b)$) &
+Bounded Lipschitz / tilted-periodic $\Omega$ with admissible lateral BCs (periodic/tilted-periodic, ice-divide $\partial_n s=0$, or zero-thickness margins), $s\in C^{1,1}$, $B(\bx)\in L^\infty$; no-slip ($\Psi_b^*\equiv 0$, $\mathcal{P}_{\mathrm{SIA}}>0$) for $(1+\tfrac{1}{3}\eta^2)^2$, plus $H\le H_0$, $\|\gradh s\|_\infty = O(\epsilon)$, $H_0\|\Laph s\|_\infty = O(\epsilon^2)$, and integrated SIA scaling $\mathcal{P}_{\mathrm{SIA}} \ge c_0 A_{\min}(\rho_i g)^4 H_0^5|\omega|\epsilon^4$ (Thm.~\ref{thm:law1} Claim~1) for the $O(\epsilon^2)$ dual excess over $\mathcal{P}_{\mathrm{SIA}}$; matched Weertman ($m=1/n$, $0 < C_{\min} \le C \le C_{\max}$ a.e.\ on $\Gamma_b$) uses \eqref{eq:law1_upper}; lift needs $b\in W^{2,\infty}$; passive-ice monotonicity: pure resistance ($\bfvec=\mathbf{0}, \bt_N=\mathbf{0}, \Psi_b\equiv 0$), fixed inflow on preserved $\Gamma_{\mathrm{GL}}$, inherited essential constraints ($\Gamma_{D,1}\subset\Gamma_{D,2}$; converse requires $\Gamma_b=\varnothing$, $\Gamma_{D,1}=\Gamma_{D,2}\cap\partial\Omega_1$, open-patch exposure $G_{\mathcal{U}}\subset(\overline{\mathcal{U}}\cap\Gamma_{N,2})\setminus\overline{\Omega_1}$, and $\operatorname{Cap}_{1,p}(\overline{\Omega_1}\cap\overline{\Gamma_{D,2}\setminus\Gamma_{D,1}})=0$), traction-free calving cut \\
+\addlinespace
+Law 2 (Thm.~\ref{thm:law2}, 3D / 2D) &
+$p$-capacity for piercing rises, hemispherical rumples \& $\lambda$-separated $M$-clusters &
+$n=3, U>0$: infinite-shelf ($R/r\to\infty$) circular rise $[7.192,\, 15.997]\,B H U^{1/3} r^{2/3}$; hemispherical half-space rumple $[7.010,\, 18.230]\,B U^{1/3} r^{5/3}$; $M^{2/3}$ ceiling (fixed $A_{\mathrm{tot}}$) &
+Uniform $B$, $U>0$ for ratios; Claims~1, 3: $n>1$ (circular-rise $[7.192,15.997]$ on infinite shelf $R/r\to\infty$; two-sided $n=1$ log bounds on finite $R/r>1$; $M^{2/3}$ requires pairwise disjoint $B(x_j,\lambda r_j)\subset D$ at fixed $A_{\mathrm{tot}}$, with single-rise reference on $\Omega_\infty$ or fitting $D$); Claim~2: $n\ge 1$ in Lipschitz fluid $\Omega_+$ ($O(r/H)$ ratio needs $n>1$ and $r_{\mathrm{out}}/r_{\mathrm{in}}=O(1)$; slab cutoff $H>2r_{\mathrm{out}}$) \\
+\addlinespace
+Law 3 (Thm.~\ref{thm:law3}, full 3D) &
+3D ocean-excess balance, $L^n$-harmonic margin ceiling \& cubic-Hermite dual $K_3(W/L)$ &
+$\eta_m=5\%$: $D=0.70 \Rightarrow \le 47.81\%$, $D=0.85 \Rightarrow \le 24.53\%$ of $F_{\mathrm{butt}}^{\mathrm{1D,unif}}(0)$ &
+Claim~1: arbitrary $H, B(\bx), \Gamma_{\mathrm{pin}}$ for physically equilibrated, pressure-reconstructed Cauchy stresses ($-\divop\bsigma=\rho_i\bg$, prescribed ocean/top tractions) with face-integrable traction resultants; Claim~2: shifted-stress pure resistance ($\divop\bsigma_{\mathrm{ex}}=\mathbf{0}$, zero ocean-excess traction), no-slip lateral walls ($\bu|_{\Gamma_{\mathrm{lat}}}=\mathbf{0}$), prescribed scalar flux $Q_{\mathrm{GL}}$, $\Gamma_{\mathrm{pin}}=\varnothing$, uniform $H_0$, symmetric $\widetilde{B}$ (percentages: uniform $H$, 2-zone margin); Claim~3: shifted-stress pure resistance ($\divop\bsigma_{\mathrm{ex}}=\mathbf{0}$, zero top/bottom/calving traction), no-slip lateral walls ($\bu|_{\Gamma_{\mathrm{lat}}}=\mathbf{0}$), prescribed scalar flux $Q_{\mathrm{GL}}$, uniform $B_0, H_0$, $\Gamma_{\mathrm{pin}}=\varnothing$, natural end tractions (linear variant requires $u_y=0$ on $x=0,L$) \\
+\addlinespace
+Law 4 (Thm.~\ref{thm:law4}, 2.5D / 3D / scalar) &
+Finite-depth shape enclosure, bounded-domain antiplane acceleration, recovered 3D coaxial \& scalar cross-shear, dipole $\mathcal{W}_{\mathrm{ex}}$ &
+$s_R\,{}_2F_1$ (recovered classical 3D coaxial, excess closure) \& $3u_R - 2\arctan u_R$ (scalar), sharing the $27(\tau_{\mathrm{bg}}/N)^2$ boost; $\tfrac{3\pi}{2} \le \liminf,\limsup \frac{\mathcal{W}_{\mathrm{ex}}|_{N=0}}{R^2 A\tau_{\mathrm{bg}}^4} \le \tfrac{11\pi}{3}$ &
+Uniform $B$, connected $\Omega_C$; Claim~1: zero background shear ($\tau_{\mathrm{bg}}=0$), $N\ge 0$, Nye recovery $C=B_R$ ($n=1$ ellipse exact $\pi(a^2+b^2)N/B$); Claim~2: circular infinite-domain conduit, $\tau_{\mathrm{bg}}>0$; Claim~3a: bounded $D_{\mathrm{out}}$ (strict for $n>1, N>0, \tau_{\mathrm{bg}}\neq 0, \tau_{e,0}>0$ a.e.); Claim~3b: finite annulus $\Omega_{R_{\mathrm{out}}}$, $\tau_{\mathrm{bg}} > 0$, $R_{\mathrm{out}}\to\infty$ \\
+\addlinespace
+Law 5 (Thm.~\ref{thm:law5}, 3D half-space) &
+Parseval--Jensen multi-scale ceiling, Airy--Nye lower bound, 3D bypass \& cavitation scale $U_c$ &
+$1.1389 \le C_{\mathrm{NK}}(3) \le 1.1741$ ($\le 3.076\%$ exact; $\le 3.091\% < 3.1\%$ printed); $2^{-2/3}<0.6300$ bypass; $\bar{\tau}_b \le N\max(\partial_x b)_+$ &
+Uniform $B$; Part~5A: linearized flat-bed kinematics, $b\in H^{5/2}_{\mathrm{per}}$ (sinusoidal $C_{\mathrm{NK}}(3)$ bracket requires $a>0, U_b>0, k_x\neq 0$; 3D bump requires $a>0, k_0>0, \sin(2\phi)\neq 0$ on fundamental cells); Part~5B: finite-slope $b\in C^1_{\mathrm{per}}$, uniform $p_w$; $U_c$ matches 5A/5B ($b\in H^{5/2}_{\mathrm{per}}, \partial_x b\not\equiv 0, N>0$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Law 1: 3D Full-Stokes vs.\ SIA/SSA Energy Enclosure and Monotonicity}\label{sec:law1}
+
+\begin{theorem}[Exact 3D SIA-Curvature Stress Lift, Kinematic Shallow Lift, and Monotonicity]\label{thm:law1}
+Let $\omega \subset \R^2$ be a bounded connected Lipschitz planform domain (or periodic horizontal torus $\mathbb{T}^2 = [0,L_x)\times[0,L_y)$), with bedrock elevation $b \in W^{1,\infty}(\omega)$ and upper free surface $s \in C^{1,1}(\overline{\omega})$ (so $\gradh s \in W^{1,\infty}(\omega)$ and $\Laph s \in L^\infty(\omega)$ a.e.) such that $H(x,y) \equiv s(x,y) - b(x,y) > 0$ in $\omega$ and the resulting ice body $\Omega = \{(x,y,z) : (x,y)\in\omega,\, b(x,y) < z < s(x,y)\}$ is a nonempty, connected, bounded Lipschitz domain (for example, $H \ge H_{\min} > 0$ on $\overline{\omega}$ for periodic/ice-divide boundaries, or a Lipschitz non-cuspidal wedge margin $H|_{\partial\omega} = 0$). Assume a traction-free upper surface $\Gamma_s = \{z=s\}$ ($\bsigma\bn_s = \mathbf{0}$ for its unit normal $\bn_s$), an impenetrable bed $\Gamma_b = \{z=b\}$ with either no-slip ($\bu|_{\Gamma_b}=\mathbf{0}$) or homogeneous Weertman sliding $\psi_b(\bx,\bu_t) = \frac{C(\bx)}{p}|\bu_t|^p$ ($m=1/n$, $0 < C_{\min} \le C(\bx) \le C_{\max} < \infty$ a.e.\ on $\Gamma_b$, ensuring $\Psi_b^*(\widetilde{\btau}_b) < \infty$), and lateral boundary conditions on $\Gamma_{\mathrm{lat}} = \partial\omega\times(b,s)$ that are tilted-periodic ($\omega = \mathbb{T}^2$ with $s(\bx_h) = \bar{\bg}\cdot\bx_h + \tilde{s}(\bx_h)$, $b(\bx_h) = \bar{\bg}\cdot\bx_h + \tilde{b}(\bx_h)$ for a constant mean slope $\bar{\bg} \in \R^2$ and periodic $\tilde{s} \in C^{1,1}(\mathbb{T}^2)$, $\tilde{b} \in W^{1,\infty}(\mathbb{T}^2)$, so $H$, $\gradh s$, $\Laph s$, and $\bu, \widetilde{\bsigma}$ at fixed depth $s-z$ are $\mathbb{T}^2$-periodic---covering both purely periodic topography $\bar{\bg}=\mathbf{0}$ and the parallel-sided slab $\tilde{s}\equiv H_0 > 0, \tilde{b}\equiv 0, \bar{\bg}\neq\mathbf{0}$), ice-divide symmetry ($\bu\cdot\bn = 0$ and zero tangential traction $\btau_t = \mathbf{0}$, with $\partial_n s = 0$ on $\partial\omega$), or zero-thickness Lipschitz margin ($H|_{\partial\omega} = 0$). Let $B \in L^\infty(\Omega)$, $0 < B_{\min} \le B \le B_{\max}$, $A = B^{-n}$. Define the classical SIA shear stress and exact non-hydrostatic curvature stress correction:
+\begin{equation}\label{eq:law1_defs}
+\tau_{\mathrm{SIA}}(x,y,z) \equiv \rho_i g(s-z)|\gradh s|, \qquad
+\Delta_N(x,y,z) \equiv \rho_i g(s-z)|\gradh s|^2 + \frac{1}{2}\rho_i g(s-z)^2 \Laph s,
+\end{equation}
+and the explicit 3D stress tensor $\widetilde{\bsigma}$ with components
+\begin{equation}\label{eq:law1_sigma}
+\begin{aligned}
+\widetilde{\sigma}_{xx} = \widetilde{\sigma}_{yy} &= -\rho_i g(s-z), & \widetilde{\sigma}_{xy} &= 0, & \widetilde{\sigma}_{zz} &= -\rho_i g(s-z) - \Delta_N,\\
+\widetilde{\sigma}_{xz} &= -\rho_i g(s-z)\partial_x s, & \widetilde{\sigma}_{yz} &= -\rho_i g(s-z)\partial_y s, & &
+\end{aligned}
+\end{equation}
+with tangential basal traction $\widetilde{\btau}_b \equiv (\bI - \bn_b\otimes\bn_b)\widetilde{\bsigma}\bn_b|_{\Gamma_b}$ where $\bn_b = (\gradh b, -1)/\sqrt{1+|\gradh b|^2}$. Then:
+\begin{enumerate}
+\item \textbf{(Exact 3D static admissibility and upper enclosure.)} $(\widetilde{\bsigma},\widetilde{\btau}_b) \in \Sigma_{\mathrm{adm}}$ satisfies $-\divop\widetilde{\bsigma} = \rho_i\bg$ a.e.\ in $\Omega$ and $\widetilde{\bsigma}|_{\Gamma_s} \equiv \mathbf{0}$ identically, with exact deviatoric effective stress
+\begin{equation}\label{eq:law1_taue}
+\taue(\dev\widetilde{\bsigma})^2 \;=\; \tau_{\mathrm{SIA}}^2 + \frac{1}{3}\Delta_N^2.
+\end{equation}
+Consequently, the exact 3D Full-Stokes total gravitational power release $\mathcal{P}_{\mathrm{FS}} \equiv \int_\Omega \rho_i\bg\cdot\bu^*\,dx = \mathcal{D}(\bu^*) + p\,\Psi_b(\bu^*)$ (reducing to bulk viscous dissipation $\mathcal{D}(\bu^*)$ for a no-slip bed) obeys
+\begin{equation}\label{eq:law1_upper}
+\mathcal{P}_{\mathrm{FS}} \;\le\; \mathcal{P}_{\mathrm{dual}} \;\equiv\; \int_\Omega 2 A(\bx)\left(\tau_{\mathrm{SIA}}^2 + \frac{1}{3}\Delta_N^2\right)^{\frac{n+1}{2}}dx \;+\; (n+1)\Psi_b^*(\widetilde{\btau}_b).
+\end{equation}
+For a no-slip bed ($\Psi_b^* \equiv 0$) and $n=3$:
+\begin{equation}\label{eq:law1_upper_n3}
+\mathcal{P}_{\mathrm{FS}} \;\le\; \mathcal{P}_{\mathrm{dual}} \;=\; \mathcal{P}_{\mathrm{SIA}} + \int_\Omega 2 A(\bx)\left(\frac{2}{3}\tau_{\mathrm{SIA}}^2\Delta_N^2 + \frac{1}{9}\Delta_N^4\right)dx, \qquad \mathcal{P}_{\mathrm{SIA}} \equiv \int_\Omega 2 A(\bx)\,\tau_{\mathrm{SIA}}^4\,dx.
+\end{equation}
+Whenever $\mathcal{P}_{\mathrm{SIA}} > 0$ (for a flat surface $\gradh s \equiv \mathbf{0}$, $\mathcal{P}_{\mathrm{FS}} = \mathcal{P}_{\mathrm{SIA}} = 0$ and $\Delta_N \equiv 0$, so \eqref{eq:law1_upper_n3} reduces trivially to $0 \le 0$ and $\eta$ is not invoked), Cauchy--Schwarz yields the unconditional integrated excess bound (requiring no pointwise lower bound on $|\gradh s|$ and remaining valid at every ice divide, summit, and crest):
+\begin{equation}\label{eq:law1_integrated}
+\mathcal{P}_{\mathrm{FS}} \;\le\; \mathcal{P}_{\mathrm{dual}} \;\le\; \mathcal{P}_{\mathrm{SIA}}\left(1 + \frac{1}{3}\eta^2\right)^2, \qquad
+\eta \equiv \left(\frac{\int_\Omega 2 A(\bx)\,\Delta_N^4\,dx}{\mathcal{P}_{\mathrm{SIA}}}\right)^{1/4}.
+\end{equation}
+Under the integrated shallow-slope scaling with a small parameter $\epsilon > 0$ and constants $c_1, c_2$, namely $H \le H_0$, $|\gradh s| \le c_1\epsilon$, $H_0|\Laph s| \le c_2\epsilon^2$ a.e.\ (so $|\Delta_N| \le C_\Delta \rho_i g H_0 \epsilon^2$ with $C_\Delta = c_1^2 + \tfrac{1}{2}c_2$) and non-degenerate SIA power $\mathcal{P}_{\mathrm{SIA}} \ge c_0 A_{\min}(\rho_i g)^4 H_0^5 |\omega|\epsilon^4$ ($c_0 > 0$), one obtains $\eta^2 \le \sqrt{2 A_{\max}/(c_0 A_{\min})}\,C_\Delta^2\epsilon^2$, establishing an explicit $O(\epsilon^2)$ upper-bound excess $\mathcal{P}_{\mathrm{dual}}/\mathcal{P}_{\mathrm{SIA}} \le 1 + O(\epsilon^2)$ over the SIA reference power $\mathcal{P}_{\mathrm{SIA}}$ (and exact relative excess $\frac{2}{3}\alpha^2 + \frac{1}{9}\alpha^4$ on a tilted-periodic parallel-sided slab of constant slope $|\gradh s| = \alpha$, where $\eta = \alpha$). Note that \eqref{eq:law1_integrated} bounds the dual excess above $\mathcal{P}_{\mathrm{SIA}}$ rather than a relative error against $\mathcal{P}_{\mathrm{FS}}$ without a corresponding lower bound.
+\item \textbf{(Exact 3D kinematic shallow velocity lifts and lower enclosures.)} Assume further $b \in W^{2,\infty}(\omega)$. In the \emph{sliding-bed case}, let $\bu_h \in W^{2,p}(\omega;\R^2)$ be any depth-independent horizontal trial velocity compatible with lateral boundary conditions and define
+\begin{equation}\label{eq:law1_lift}
+u_z^{\mathrm{lift}}(x,y,z) \equiv \bu_h(x,y)\cdot\gradh b(x,y) - (z - b(x,y))\,\gradh\cdot\bu_h(x,y).
+\end{equation}
+Then $\bu^{\mathrm{lift}} = (\bu_h, u_z^{\mathrm{lift}}) \in V$ satisfies $\divop\bu^{\mathrm{lift}} = 0$ a.e.\ in $\Omega$ and $\bu^{\mathrm{lift}}\cdot\bn_b = 0$ on $\Gamma_b$, yielding
+\begin{equation}\label{eq:law1_lower}
+(n+1)\Big[\mathcal{L}(\bu^{\mathrm{lift}}) - \Phi(\bu^{\mathrm{lift}}) - \Psi_b(\bu^{\mathrm{lift}})\Big] \;\le\; \mathcal{P}_{\mathrm{FS}}.
+\end{equation}
+In the \emph{no-slip case}, lifting any smooth depth-dependent horizontal SIA profile $\bu_h^{\mathrm{SIA}}(x,y,z)$ (more generally $\bu_h^{\mathrm{SIA}} \in W^{1,p}(\Omega;\R^2)$ with $\gradh\cdot\bu_h^{\mathrm{SIA}} \in W^{1,p}(\Omega)$ and bounded basal gradient) compatible with lateral boundary conditions on $\Gamma_{\mathrm{lat}}$ and vanishing on $\Gamma_b$ ($\bu_h^{\mathrm{SIA}}|_{z=b} = \mathbf{0}$) via $u_z^{\mathrm{SIA}}(x,y,z) = -\int_{b(x,y)}^z \gradh\cdot\bu_h^{\mathrm{SIA}}(x,y,z')\,dz'$ produces an admissible $\bu^{\mathrm{SIA}} \in V$ vanishing identically on $\Gamma_b$ and yielding the corresponding lower bound $\mathcal{P}_{\mathrm{kin,SIA}} \equiv (n+1)[\mathcal{L}(\bu^{\mathrm{SIA}}) - \Phi(\bu^{\mathrm{SIA}})] \le \mathcal{P}_{\mathrm{FS}}$ (and likewise its scale-optimized ratio \eqref{eq:power_ratio}).
+\item \textbf{(Thermal-softening, basal-weakening, and passive-shelf-ice monotonicity.)}
+If $B_1 \le B_2$ a.e.\ in $\Omega$ and $C_1 \le C_2$ a.e.\ on $\Gamma_b$, then $\mathcal{P}_{\mathrm{FS}}(B_1,C_1) \ge \mathcal{P}_{\mathrm{FS}}(B_2,C_2)$ (strict if $B_1 < B_2$ on a positive-measure set where $\epse(\bu_2^*) > 0$). Moreover, in pure resistance ($\bfvec = \mathbf{0}$, $\bt_N = \mathbf{0}$, $\Psi_b \equiv 0$, with either prescribed scalar flux $Q_{\mathrm{GL}} = \int_{\Gamma_{\mathrm{GL}}}\bu\cdot(-\bn)\,dS > 0$ and mean velocity $U = Q_{\mathrm{GL}}/A_{\mathrm{GL}}$, or prescribed $W^{1,p}$-admissible inflow $\bu = U\boldsymbol{\phi}$ on $\Gamma_{\mathrm{GL}}$ with $U > 0$), define the generalized work-conjugate inflow resistance $F_{\phi}(\Omega) \equiv \mathcal{D}_{\Omega}(\bu^*)/U$ (which equals $\langle\bsigma^*\bn,\boldsymbol{\phi}\rangle_{\Gamma_{\mathrm{GL}}}$ for prescribed inflow $\bu = U\boldsymbol{\phi}$, and coincides with the shifted-stress pure-resistance horizontal buttressing resultant of Theorem~\ref{thm:law3} Claims~2--3 (distinct from gravity-loaded physical buttressing in Claim~1) whenever $\boldsymbol{\phi} = \hat{\be}_x$ is a rigid horizontal translation or in the prescribed-scalar-flux formulation on Theorem~\ref{thm:law3}'s planar grounding line $x=0$, $\bn = -\hat{\be}_x$). Removing any calving region $\Omega_2 \setminus \overline{\Omega_1}$ disjoint from the grounding-line inflow patch $\Gamma_{\mathrm{GL}}$ (so $\Gamma_{\mathrm{GL}} \subset \partial\Omega_1 \cap \partial\Omega_2$ is preserved identically along with $Q_{\mathrm{GL}}$, $U$, and all remaining essential constraints $\Gamma_{D,1} \subset \Gamma_{D,2}$ without adding new pinning, while the newly exposed calving face $\partial\Omega_1 \cap \Omega_2$ is traction-free) obeys $F_{\phi}(\Omega_1) \le F_{\phi}(\Omega_2)$; equality implies $\epse(\bu_2^*) \equiv 0$ a.e.\ on $\Omega_2 \setminus \overline{\Omega_1}$, and conversely $\epse(\bu_2^*) \equiv 0$ a.e.\ on $\Omega_2 \setminus \overline{\Omega_1}$ implies $F_{\phi}(\Omega_1) = F_{\phi}(\Omega_2)$ in the full-Dirichlet and natural-traction shelf problem ($\Gamma_b = \varnothing$, i.e.\ no additional impenetrable/symmetry normal-trace boundary faces, with $\partial\Omega_2$ partitioned up to $\mathcal{H}^2$-null interfaces into $\Gamma_{D,2}$, $\Gamma_{\mathrm{GL}}$, and $\Gamma_{N,2}$) whenever (i)~all essential boundary constraints on $\partial\Omega_1\cap\partial\Omega_2$ are retained unchanged ($\Gamma_{D,1} = \Gamma_{D,2}\cap\partial\Omega_1$), (ii)~every connected component $\mathcal{U}$ of $\Omega_2 \setminus \overline{\Omega_1}$ meets $\Gamma_{N,2}\setminus\overline{\Omega_1}$ in a nonempty relatively open surface patch $G_{\mathcal{U}} \subset (\overline{\mathcal{U}} \cap \Gamma_{N,2})\setminus\overline{\Omega_1}$, and (iii)~the compact Dirichlet-removal contact set $E_{\mathrm{cut}} \equiv \overline{\Omega_1}\cap\overline{\Gamma_{D,2}\setminus\Gamma_{D,1}}$ has zero $(1,p)$-capacity ($\operatorname{Cap}_{1,p}(E_{\mathrm{cut}}) = 0$, satisfied automatically whenever $E_{\mathrm{cut}}$ is empty or has finite $\mathcal{H}^1$-measure, such as any finite union of rectifiable 1D curves, since $3-p \ge 1$ for $1 < p \le 2$ in $\R^3$) (the exact 3D variational characterization of passive shelf ice \cite{Furst2016}).
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{Law 2: 3D Non-Newtonian \texorpdfstring{$p$}{p}-Capacity and Resolution of the 2D Stokes Paradox}\label{sec:law2}
+
+Wasserman and Slattery \cite{WassermanSlattery1964} proved the first complementary variational bounds for the drag of a sphere in a power-law fluid, and Tanner \cite{Tanner1993} showed that shear thinning resolves the Stokes paradox for a cylinder in two dimensions (see \cite{HewittBalmforth2022} for fluids with a yield stress). Theorem~\ref{thm:law2} gives explicit constants for a rise that pierces a shelf with traction-free top and bottom, constants for a submerged rumple by reflection, bounds in finite domains, and an envelope for clusters of $M$ rises. The drag $F_{\mathrm{rise}}$, $F_{\mathrm{rumple}}$ or $F_{\mathrm{tot}}$ of an obstacle is always the resistance $F^* = \mathcal{D}(\bu^*)/U$ of Proposition~\ref{prop:duality}, Claim~3(a).
+
+\begin{theorem}[3D Piercing Ice-Rise $r^{(n-1)/n}$, Submerged Basal-Rumple $r^{(2n-1)/n}$, and $M$-Pinning Fragmentation Enclosures]\label{thm:law2}
+Let $n \ge 1$ ($p = 1 + 1/n \in (1,2]$, $p' = n+1 \in [2,\infty)$; Claims~1 and~3 apply to shear-thinning $n > 1$ with the finite-domain Newtonian $n=1$ limit tracked explicitly, whereas Claim~2 applies to all $n \ge 1$ with the rumple-to-rise ratio requiring $n > 1$), uniform ice stiffness $B > 0$ ($A = B^{-n}$), and far-field shelf velocity $U\hat{\be}_x$ ($U \ge 0$). Define angular constants
+\begin{equation}\label{eq:IJ_consts}
+I_m \equiv \int_0^{2\pi} |\cos\theta|^m\,d\theta = 2\sqrt{\pi}\frac{\Gamma((m+1)/2)}{\Gamma((m+2)/2)}, \qquad
+J_m \equiv \int_0^{\pi/2} \sin^m\theta\,d\theta = \frac{\sqrt{\pi}}{2}\frac{\Gamma((m+1)/2)}{\Gamma((m+2)/2)}.
+\end{equation}
+\begin{itemize}
+\item \textbf{Geometry 2A (Piercing Ice Rise):} Let $K \subset \R^2$ be a compact Lipschitz pinning cross-section satisfying $B_{r_{\mathrm{in}}}(0) \subset K \subset B_{r_{\mathrm{out}}}(0)$ ($0 < r_{\mathrm{in}} \le r_{\mathrm{out}}$), piercing the full thickness $H > 0$ of a floating ice shelf $\Omega_D = (D \setminus \overline{K}) \times (0,H)$, where either $D \subset \R^2$ is a bounded Lipschitz domain containing $\overline{K}$ with $\bu = U\hat{\be}_x$ on $\partial D \times (0,H)$, $\bu = \mathbf{0}$ on $\partial K \times (0,H)$, and traction-free top and bottom faces $z = 0, H$, or $D = \R^2$ with infinite-shelf drag defined by the monotone nonincreasing limit $F_{\mathrm{rise}}(\Omega_\infty) \equiv \lim_{R\to\infty} F_{\mathrm{rise}}(\Omega_{B_R})$.
+\item \textbf{Geometry 2B (Submerged 3D Basal Rumple):} Let $K_+ \subset \overline{\R^3_+}$ ($z \ge 0$) be a compact basal pinning cap satisfying $B^+_{r_{\mathrm{in}}}(0) \subset K_+ \subset B^+_{r_{\mathrm{out}}}(0)$ (with $B^+_r(0) \equiv B_r(0)\cap\{z>0\}$ the open half-ball) on the base $z = 0$ of a thick shelf modeled as the upper half-space $\Omega_+ \equiv \R^3_+ \setminus \overline{K_+}$ such that the fluid domain $\Omega_+$ and its bounded truncations $B^+_R \setminus \overline{K_+}$ ($R > r_{\mathrm{out}}$) are connected Lipschitz domains (excluding bed-contact cusps; hemispheres $B^+_r(0)$ satisfy this automatically), with $\bu = \mathbf{0}$ on $\partial K_+ \cap \{z > 0\}$, free-slip ocean base ($u_z = 0$, $\sigma_{xz}=\sigma_{yz}=0$) on $\{z=0\}\setminus K_+$, and half-space drag defined by the monotone hemisphere limit $F_{\mathrm{rumple}}(\Omega_+) \equiv \lim_{R\to\infty} F_{\mathrm{rumple}}(B^+_R \setminus \overline{K_+})$ with $\bu = U\hat{\be}_x$ on $\partial B^+_R \cap \{z>0\}$.
+\end{itemize}
+Then:
+\begin{enumerate}
+\item \textbf{(Elimination of the 2D Stokes paradox for piercing ice rises, all $n > 1$.)} On the infinite shelf $\Omega_\infty$, the total drag force $F_{\mathrm{rise}}$ is strictly finite and domain-size-independent:
+\begin{equation}\label{eq:law2_rise_inf}
+c_-^{\mathrm{3D}}(n)\, B H U^{1/n} r_{\mathrm{in}}^{\frac{n-1}{n}} \;\le\; F_{\mathrm{rise}}(\Omega_\infty) \;\le\; c_+^{\infty}(n)\, B H U^{1/n} r_{\mathrm{out}}^{\frac{n-1}{n}},
+\end{equation}
+where $c_+^{\infty}(n)$ and, below, $c_+(n,\lambda)$ and $C_{3,+}(n)$ denote the drag constants of the explicit solenoidal trial fields in the proof, built from a radial profile $\tilde{f}(x)$, $x = \rho/r_{\mathrm{out}}$ (rises), or $\tilde{g}(x)$, $x = r/r_{\mathrm{out}}$ (rumples), with a decay exponent $a$ that we choose (Appendix~\ref{app:integrals} states them as integrals for $n=3$), and the exact 3D Flamant dual lower constant is
+\begin{equation}\label{eq:c_minus_3d}
+c_-^{\mathrm{3D}}(n) \;=\; \left[\frac{(\sqrt{3}\pi)^{n+1}(n-1)}{2 I_{n+1}}\right]^{1/n} \xrightarrow{\;n=3\;} (12\pi^3)^{1/3} > 7.1924,
+\end{equation}
+(in 2D plane strain $\tau_{e,\mathrm{2D}} = \frac{1}{2}|\sigma_{\rho\rho}|$, yielding $c_-^{\mathrm{2D}}(3) = (64\pi^3/3)^{1/3} > 8.7130$), and $c_+^\infty(3) \le 15.997$ via the solenoidal radial streamfunction $\tilde{f}(x) = x^{-a}(1+(a+1)\ln x)$ at $a = 0.880$ (ratio $c_+^\infty / c_-^{\mathrm{3D}} < 2.225$; the elementary choice $\tilde{f}(x) = 2 - x^{-1}$ evaluates to $\approx 18.2197$, giving $c_+^\infty(3) \le 18.220$). On any bounded domain $D$ with $B_{R_{\mathrm{in}}}(0) \subset D \subset B_{R_{\mathrm{out}}}(0)$ and $R_{\mathrm{in}} \ge \lambda r_{\mathrm{out}}$ ($\lambda > 1$),
+\begin{equation}\label{eq:law2_rise_fin}
+c_-^{\mathrm{3D}}(n)\,\big(1 - (r_{\mathrm{in}}/R_{\mathrm{out}})^{n-1}\big)^{-1/n}\, B H U^{1/n} r_{\mathrm{in}}^{\frac{n-1}{n}} \;\le\; F_{\mathrm{rise}}(\Omega_D) \;\le\; c_+(n,\lambda)\, B H U^{1/n} r_{\mathrm{out}}^{\frac{n-1}{n}},
+\end{equation}
+where the compact $C^1$ Hermite spline gives $c_+(3,2) \le 40.68$ and $c_+(3,3) \le 27.44$. As $n \downarrow 1$ at fixed $R_{\mathrm{out}} > r_{\mathrm{in}}$, $(1 - (r_{\mathrm{in}}/R_{\mathrm{out}})^{n-1})/(n-1) \to \ln(R_{\mathrm{out}}/r_{\mathrm{in}})$, yielding $F_{\mathrm{rise}}(\Omega_D) \ge \frac{3\pi}{2\ln(R_{\mathrm{out}}/r_{\mathrm{in}})} B H U$; conversely, at $n = 1$ ($p=2$, $B = 2\mu$), the $C^1$ logarithmic streamfunction trial $\tilde{f}_{\log}(x) = x(3s^2 - 2s^3)$ ($x = \rho/r_{\mathrm{out}}$) with $s(x) \equiv \ln(R_{\mathrm{in}}/(r_{\mathrm{out}} x))/\ln(R_{\mathrm{in}}/r_{\mathrm{out}})$ gives
+\begin{equation}\label{eq:law2_stokes_ub}
+F_{\mathrm{rise}}(\Omega_D) \;\le\; 2\pi B H U\left(\frac{6}{5\ln(R_{\mathrm{in}}/r_{\mathrm{out}})} + \frac{3}{\ln^3(R_{\mathrm{in}}/r_{\mathrm{out}})}\right) \;\longrightarrow\; 0 \qquad (R_{\mathrm{in}}\to\infty),
+\end{equation}
+completing the two-sided variational recovery of the classical Newtonian 2D Stokes paradox.
+\item \textbf{(Submerged 3D basal rumple $r^{(2n-1)/n}$ law and $O(r/H)$ suppression vs.\ 2D SSA.)} For every $n \ge 1$ (including $n=1$), the drag of a submerged 3D basal rumple in $\Omega_+$ satisfies
+\begin{equation}\label{eq:law2_rumple}
+C_{3,-}(n)\, B U^{1/n} r_{\mathrm{in}}^{\frac{2n-1}{n}} \;\le\; F_{\mathrm{rumple}}(\Omega_+) \;\le\; C_{3,+}(n)\, B U^{1/n} r_{\mathrm{out}}^{\frac{2n-1}{n}},
+\end{equation}
+with exact 3D Boussinesq--Cerruti dual lower constant
+\begin{equation}\label{eq:C3_minus}
+C_{3,-}(n) \;=\; \left[\frac{(2\pi/\sqrt{3})^{n+1}(2n-1)}{2 I_{n+1} J_{n+2}}\right]^{1/n} \xrightarrow{\;n=3\;} \left(\frac{100\pi^3}{9}\right)^{1/3} > 7.0102,
+\end{equation}
+(at $n=1$ with Newtonian viscosity $B = 2\mu$, $C_{3,-}(1) = \pi$, i.e.\ $2\pi\mu U r_{\mathrm{in}}$, capturing $2/3$ of the exact Newtonian hemisphere drag $3\pi\mu U r_{\mathrm{in}}$; note that a single-radius bracket $7.010 \le F_{\mathrm{rumple}}/(B U^{1/3} r^{5/3}) \le 18.230$ applies to a hemispherical rumple $r_{\mathrm{in}} = r_{\mathrm{out}} = r$, whereas shallow caps with $r_{\mathrm{in}} \ll r_{\mathrm{out}}$ obey the general inscribed/circumscribed radii in \eqref{eq:law2_rumple}) and axisymmetric Stokes streamfunction upper constant $C_{3,+}(3) \le 18.230$ from the profile $\tilde{g}(x) = x^{-a}(1+(a+2)\ln x)$ at $a = 1.667$ (ratio $< 2.601$; the streamfunction $\Psi$ is given in the proof). By even reflection across the free-slip plane $z = 0$, the half-space hemispherical rumple problem ($K_+ = B_r^+(0)$ in $\Omega_+$) is identically half of the unbounded power-law sphere-drag problem \cite{WassermanSlattery1964}: in standard power-law rheology ($\btau = m(2\epse)^{1/n-1}(2\bD\bu)$, so $B = 2^{1/n}m$) with drag correction $X(1/n)$ defined by $C_D = \frac{24}{\mathrm{Re}_m} X(1/n)$ ($\mathrm{Re}_m = \varrho U^{2-1/n}(2r)^{1/n}/m$ for a fluid of density $\varrho$), reflection yields $F_{\mathrm{rumple}} = \tfrac{1}{2} F_{\mathrm{sphere}} = 6\pi\cdot 4^{-1/n} X(1/n)\,B U^{1/n} r^{(2n-1)/n}$; at $n = 3$ ($6\pi\cdot 4^{-1/3} \approx 11.8745$), the bound $C_{3,+}(3) \le 18.230$ corresponds (rounded outward) to $X(1/3) \le 1.5353$, which lies below both of Wasserman \& Slattery's tabulated sphere-drag upper bounds $X(0.4) = 1.549$ and $X(0.3) = 1.617$ \cite{WassermanSlattery1964} (by the same reflection, published power-law sphere-drag lower bounds in \cite{WassermanSlattery1964} and the tightened shear-thinning upper and lower bounds of Cho and Hartnett \cite{ChoHartnett1983} for power-law index $1/n < 0.8$ also transfer directly to half-space hemispherical rumples). Consequently, for every $n > 1$ (where $c_-^{\mathrm{3D}}(n) > 0$), whenever $U > 0$ and the obstacle shape ratio $r_{\mathrm{out}}/r_{\mathrm{in}} = O(1)$ is controlled with $r_{\mathrm{out}} \ll H$, a submerged rumple generates at most $\frac{C_{3,+}(n)}{c_-^{\mathrm{3D}}(n)}\frac{r_{\mathrm{out}}}{H}(r_{\mathrm{out}}/r_{\mathrm{in}})^{(n-1)/n} = O(r/H)$ of the drag of a full-thickness piercing ice rise of comparable radius. Because a depth-integrated 2D shallow-shelf (SSA) model maps basal no-slip pinning directly onto a full-thickness vertical column ($\bu_h = \mathbf{0}$ throughout $z\in(0,H)$), it substitutes the piercing-rise $B H U^{1/n} r^{(n-1)/n}$ scaling for the submerged-rumple $B U^{1/n} r^{(2n-1)/n}$ scaling, thereby overestimating small, compact submerged-rumple drag by $O(H/r)$ relative to the 3D capacity bound. Moreover, on a finite-thickness floating slab $\Omega_H = (\R^2\times(0,H))\setminus\overline{K_+}$ with traction-free top $z=H$ and $H > 2r_{\mathrm{out}}$, restricting the smoothly truncated trial $\Psi_H = \chi(r/H)\Psi$ (with the streamfunction $\Psi$ and the smooth cutoff $\chi$ of the proof, vanishing for $r \ge H$, hence on $z=H$) preserves admissibility with identical dissipation up to $O((r_{\mathrm{out}}/H)^{p(a+3)-3}(\ln(H/r_{\mathrm{out}}))^p)$, showing that the $O(r/H)$ upper bound persists on finite-thickness shelves.
+\item \textbf{($M$-pinning-point fragmentation ceiling and cluster envelope.)} For any compact pinning set $K \subset D$ inside a bounded connected Lipschitz domain $D \subset \R^2$, define $F_{\mathrm{tot}}(K) \equiv \min_{\bu \in V_U^{\mathrm{fill}}(D,K)} \mathcal{D}_{D\times(0,H)}(\bu)/U$ (for $U > 0$, and $0$ for $U=0$) on the filled bounded Lipschitz domain $D\times(0,H)$ over the closed affine subset $V_U^{\mathrm{fill}}(D,K) \equiv \{\bu \in W^{1,p}_{\mathrm{div}}(D\times(0,H);\R^3) : \bu = \mathbf{0} \text{ a.e.\ on } K\times(0,H),\; \bu = U\hat{\be}_x \text{ on } \partial D\times(0,H)\}$ (which coincides identically by zero extension with the exterior-domain resistance on $(D\setminus K)\times(0,H)$ whenever $D\setminus K$ is Lipschitz, ignores zero-area compact sets $K$ under the a.e.\ constraint even if they carry positive Sobolev capacity, and makes inclusion monotonicity $K \subset K' \Rightarrow F_{\mathrm{tot}}(K) \le F_{\mathrm{tot}}(K')$ unconditionally well-posed for arbitrary or touching compact sets). If $K = \bigcup_{j=1}^M K_j$ consists of $M \ge 1$ pinning rises $K_j \subset B(x_j, r_j)$ whose $\lambda$-dilated disks $B(x_j, \lambda r_j)$ ($\lambda > 1$) are pairwise disjoint inside $D$, with total circumscribing area $A_{\mathrm{tot}} \equiv \sum_{j=1}^M \pi r_j^2$, then
+\begin{equation}\label{eq:law2_frag}
+F_{\mathrm{tot}}(K) \;\le\; c_+(n,\lambda)\, B H U^{1/n}\sum_{j=1}^M r_j^{\frac{n-1}{n}} \;\le\; c_+(n,\lambda)\, B H U^{1/n}\left(\frac{A_{\mathrm{tot}}}{\pi}\right)^{\frac{n-1}{2n}} M^{\frac{n+1}{2n}}.
+\end{equation}
+At $n=3$, the absolute upper envelope scales as $(A_{\mathrm{tot}}/\pi)^{1/3} M^{2/3}$ at fixed total circumscribing-disk area $A_{\mathrm{tot}}$; whenever $U > 0$, comparing against the drag $F_1$ of a single circular rise of equal area $A_{\mathrm{tot}}$ (radius $r_{\mathrm{eq}} \equiv \sqrt{A_{\mathrm{tot}}/\pi}$) placed either on the infinite shelf $\Omega_\infty$ or inside any comparison domain $D$ containing $\overline{B(x_0, r_{\mathrm{eq}})}$ yields the 3D traction-free relative ceiling $F_{\mathrm{tot}}(K)/F_1 \le [c_+(3,\lambda)/c_-^{\mathrm{3D}}(3)] M^{2/3}$ ($\le 3.815\,M^{2/3}$ at $\lambda = 3$, from the unrounded value of $c_+(3,3)$) and, in 2D plane strain (the setting of Exp~2c in Section~\ref{sec:numerics}), the tighter relative ceiling $F_{\mathrm{tot}}^{\mathrm{2D}}(K)/F_1^{\mathrm{2D}} \le [c_+(3,\lambda)/c_-^{\mathrm{2D}}(3)] M^{2/3}$ ($\le 3.149\,M^{2/3}$ at $\lambda = 3$). For arbitrary (possibly touching) compact pinning sets covered by $\lambda$-separated cluster disks $K \subset \bigcup_{m=1}^{M_c} B(c_m, R_m)$ (with pairwise disjoint $B(c_m, \lambda R_m) \subset D$), filled-domain inclusion monotonicity yields the cluster-envelope ceiling $F_{\mathrm{tot}}(K) \le c_+(n,\lambda)\, B H U^{1/n}\sum_{m=1}^{M_c} R_m^{(n-1)/n}$.
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{Law 3: 3D Confined Marine Ice-Shelf Buttressing and \texorpdfstring{$L^n$}{Ln}-Harmonic Margin Collapse}\label{sec:law3}
+
+Building on classical ice-shelf spreading and backpressure formulations \cite{Weertman1957Shelf,Thomas1973,Pegler2018,HaseloffSergienko2018,Sergienko2025}, Theorem~\ref{thm:law3} separates three distinct results: exact global ocean-excess force balance (valid for arbitrary 3D thickness and interior pinning), an $L^n$-harmonic lateral-stiffness ceiling for the unpinned pure-resistance problem, and a divergence-free cubic-Hermite 3D dual lower bound.
+
+\begin{theorem}[3D Global Buttressing Balance, $L^n$-Harmonic Shear-Margin Collapse, and 3D Dual Embayment Enclosure]\label{thm:law3}
+Consider a 3D confined marine ice shelf $\Omega = \{(x,y,z) : x \in (0,L),\, y \in (-W/2, W/2),\, b(x,y) < z < s(x,y)\}$ with thickness $H(x,y) = s-b > 0$ floating in hydrostatic equilibrium (ice density $\rho_i$ and sea-water density $\rho_w$ with $0 < \rho_i < \rho_w$, $s = (1-\rho_i/\rho_w)H$, $b = -(\rho_i/\rho_w)H$, reduced gravity $g' \equiv (1-\rho_i/\rho_w)g$), no-slip lateral walls $\Gamma_{\mathrm{lat}} = \{y = \pm W/2\}$, traction-free top $z=s$, hydrostatic ocean pressure $\bsigma\bn = -p_w(z)\bn$ ($p_w(z) = \rho_w g(-z)_+$) on the base $z=b$ and calving front $x=L$, and heterogeneous stiffness $B(x,y,z) = (1-D(x,y,z))B_0 \in [B_{\min}, B_{\max}]$ (damage $D \in [0,1)$). Let grounding-line inflow across $\Gamma_{\mathrm{GL}} = \{x=0\}$ have discharge $Q_{\mathrm{GL}} = \int_{\Gamma_{\mathrm{GL}}} u_x\,dy\,dz > 0$ and mean velocity $U_{\mathrm{GL}} \equiv Q_{\mathrm{GL}}/A_{\mathrm{GL}}$ ($A_{\mathrm{GL}} = \int_{-W/2}^{W/2} H_0(y)\,dy$, $H_0(y) = H(0,y)$). Define the $(x,z)$-integrated lateral stiffness profile $\widetilde{B}(y) \equiv \int_0^L \int_{b(x,y)}^{s(x,y)} B(x,y,z)\,dz\,dx$. Then:
+\begin{enumerate}
+\item \textbf{(Exact 3D global ocean-excess buttressing force balance.)} Let $\Omega_{\mathrm{perf}} \equiv \Omega \setminus \overline{\Omega_{\mathrm{pin}}}$ be the perforated shelf domain obtained by excising a finite (possibly empty) union $\Omega_{\mathrm{pin}}$ of interior Lipschitz pinning obstacles, with piecewise smooth boundary faces $\Gamma_{\mathrm{GL}}$, $\Gamma_{\mathrm{lat}}$, $\Gamma_{\mathrm{pin}} \equiv \partial\Omega_{\mathrm{perf}}\cap\partial\Omega_{\mathrm{pin}}$, traction-free top $\Gamma_s$, and submerged hydrostatic base/calving front $\Gamma_b \cup \Gamma_{\mathrm{cf}}$. For arbitrary 3D thickness $H(x,y)$ and any physically equilibrated, pressure-reconstructed Cauchy stress field $\bsigma = -q\bI + \dev\bsigma \in L^{p'}(\Omega_{\mathrm{perf}};\R^{3\times 3}_{\mathrm{sym}})$ satisfying $-\divop\bsigma = \rho_i\bg$ in $\mathcal{D}'(\Omega_{\mathrm{perf}})$, the prescribed boundary tractions $\bsigma\bn = \mathbf{0}$ on $\Gamma_s$ and $\bsigma\bn = -p_w(z)\bn$ on $\Gamma_b\cup\Gamma_{\mathrm{cf}}$, and integrable boundary normal-traction resultants on each remaining face (e.g.\ $\bsigma\bn \in L^1$ on each of $\Gamma_{\mathrm{GL}}, \Gamma_{\mathrm{lat}}, \Gamma_{\mathrm{pin}}$, yielding an integrable global Gauss--Green normal trace on the piecewise smooth boundary faces, cf.\ Remark~\ref{rem:traction}), all calving-front thickness terms $H(L,y)^2$ cancel identically in global horizontal momentum balance for the shifted ocean-excess stress $\bsigma_{\mathrm{ex}} \equiv \bsigma + p_w(z)\bI$:
+\begin{equation}\label{eq:law3_balance}
+F_{\mathrm{butt}} \equiv \int_{\Gamma_{\mathrm{GL}}}\big(-\sigma_{xx} - p_w(z)\big)\,dy\,dz = \int_{\Gamma_{\mathrm{lat}}\cup\Gamma_{\mathrm{pin}}} \big(-(\bsigma + p_w(z)\bI)\bn\big)\cdot\hat{\be}_x\,dS,
+\end{equation}
+where $p_w(z)\bn\cdot\hat{\be}_x \equiv 0$ identically on the straight lateral walls $y = \pm W/2$, and
+\begin{equation}\label{eq:law3_drive}
+F_{\mathrm{drive}} \equiv \int_{\Gamma_{\mathrm{GL}}}\big(\rho_i g(s-z) + \sigma_{xx}\big)\,dy\,dz = F_{\mathrm{Weert}} - F_{\mathrm{butt}} = (1-\theta)\,F_{\mathrm{Weert}},
+\end{equation}
+where $F_{\mathrm{Weert}} \equiv \int_{-W/2}^{W/2} \frac{1}{2}\rho_i g' H_0(y)^2\,dy$ is the exact 3D unbuttressed Weertman force \cite{Weertman1957Shelf} and $\theta \equiv F_{\mathrm{butt}}/F_{\mathrm{Weert}}$ is the exact 3D global buttressing number.
+\item \textbf{(Exact 3D $L^n$-harmonic lateral shear-margin damage collapse ceiling.)} In the \emph{shifted-stress pure buttressing resistance problem} for the ocean-excess stress $\bsigma_{\mathrm{ex}} \equiv \bsigma + p_w(z)\bI$ with \emph{no interior pinning ($\Gamma_{\mathrm{pin}} = \varnothing$)}---that is, zero shifted body force ($\divop\bsigma_{\mathrm{ex}} = \mathbf{0}$ in $\Omega$, isolating the zero-buoyancy $g'=0$ inflow-resistance BVP of Proposition~\ref{prop:duality} Claim~3(b), whereas Claim~1's gravity-loaded stress retains the vertical buoyancy residual $(\rho_i - \rho_w\mathbf{1}_{z<0})g$ driving Weertman spreading while satisfying horizontal balance $\partial_x\sigma_{\mathrm{ex},xx}+\partial_y\sigma_{\mathrm{ex},xy}+\partial_z\sigma_{\mathrm{ex},xz}=0$) and zero shifted natural boundary traction ($\bsigma_{\mathrm{ex}}\bn = \mathbf{0}$ on $z=s$, $z=b$, and $x=L$), no-slip $\bu|_{\Gamma_{\mathrm{lat}}} = \mathbf{0}$, uniform grounding-line thickness $H_0$, symmetric $\widetilde{B}(-y) = \widetilde{B}(y)$, and prescribed scalar flux $\int_{\Gamma_{\mathrm{GL}}} u_x\,dy\,dz = Q_{\mathrm{GL}} > 0$ (whose natural Euler--Lagrange conditions on $\Gamma_{\mathrm{GL}}$ are uniform normal ocean-excess backstress $-\sigma_{\mathrm{ex},xx}^* = \bar{\sigma}_{\mathrm{butt}}$ and zero tangential shear $\sigma_{xy}^* = \sigma_{xz}^* = 0$)---the total buttressing force $F_{\mathrm{butt}} = \mathcal{D}(\bu^*)/U_{\mathrm{GL}}$ satisfies for every 3D thickness $H(x,y)$ and 3D damage field $D(x,y,z)$:
+\begin{equation}\label{eq:law3_harmonic}
+F_{\mathrm{butt}} \;\le\; 2\,\overline{B}_{\mathrm{eff}}\left(\frac{(n+2)\,U_{\mathrm{GL}}}{W}\right)^{1/n}, \qquad
+\overline{B}_{\mathrm{eff}} \;\equiv\; \left(\frac{n+2}{(W/2)^{n+2}}\int_0^{W/2} \frac{y^{n+1}}{\widetilde{B}(y)^n}\,dy\right)^{-1/n}.
+\end{equation}
+For localized lateral shear-margin damage $D \in [0,1)$ confined to an outer strip of relative half-width $\eta_m = 2\delta_m/W \in (0,1)$ along each wall ($B = (1-D)B_0$ for $|y| > (1-\eta_m)W/2$, $B = B_0$ in the interior) on a uniform-thickness unpinned shelf ($\widetilde{B}(y) = B_0 L H_0$ when $D=0$),
+\begin{equation}\label{eq:law3_damage}
+\frac{F_{\mathrm{butt}}(D)}{F_{\mathrm{butt}}^{\mathrm{1D,unif}}(0)} \;\le\; \left[(1-\eta_m)^{n+2} + \frac{1 - (1-\eta_m)^{n+2}}{(1-D)^n}\right]^{-1/n},
+\end{equation}
+where $F_{\mathrm{butt}}^{\mathrm{1D,unif}}(0) \equiv 2 B_0 L H_0((n+2)U_{\mathrm{GL}}/W)^{1/n}$ is the undamaged 1D uniform-thickness lateral-shear ceiling (not the 3D undamaged buttressing force $F_{\mathrm{butt}}(0)$, which is strictly smaller on finite-aspect-ratio shelves). At $n=3$ and $\eta_m = 0.05$, $D = 0.70$ caps $F_{\mathrm{butt}}(D)$ at $\le 47.81\%$ and $D = 0.85$ at $\le 24.53\%$ of $F_{\mathrm{butt}}^{\mathrm{1D,unif}}(0)$.
+\item \textbf{(Exact 3D divergence-free cubic-Hermite dual embayment lower bound.)} On a uniform-thickness rectangular unpinned shelf ($H \equiv H_0$, uniform $B_0$, $\Gamma_{\mathrm{pin}} = \varnothing$) under the same prescribed-flux pure-resistance BVP (traction-free top/bottom $z=0,H_0$, traction-free calving front $x=L$, no-slip lateral walls $y=\pm W/2$, and scalar flux $Q_{\mathrm{GL}} > 0$ on $x=0$ with natural uniform normal backstress and zero tangential shear), the exact 3D divergence-free stress tensor (for any constant $\bar{\sigma} > 0$)
+\[
+\sigma_{xx} = -\bar{\sigma} h(x/L), \qquad
+\sigma_{xy} = \bar{\sigma} L^{-1} h'(x/L) y, \qquad
+\sigma_{yy} = -\frac{\bar{\sigma}}{2 L^2} h''(x/L)\left(y^2 - \frac{W^2}{12}\right),
+\]
+with $h(\xi) = 1 - 3\xi^2 + 2\xi^3$ and $\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$ satisfies $\divop\bsigma = \mathbf{0}$ and every free-boundary traction condition identically, yielding for $n=3$ and every aspect ratio $\lambda \equiv W/L > 0$ the 3D dual lower bound (valid for uniform stiffness $B_0$, uniform thickness $H_0$, $\Gamma_{\mathrm{pin}} = \varnothing$, and natural end tractions):
+\begin{equation}\label{eq:law3_dual}
+\begin{aligned}
+F_{\mathrm{butt}} &\ge B_0 W H_0\left(\frac{U_{\mathrm{GL}}}{2 L}\right)^{1/3} K_3\!\left(\frac{W}{L}\right)^{-1/3},\\
+K_3(\lambda) &\equiv \frac{191}{6435} + \frac{29}{1386}\lambda^2 + \frac{557}{18900}\lambda^4 + \frac{41}{44100}\lambda^6 + \frac{1}{8400}\lambda^8.
+\end{aligned}
+\end{equation}
+For the distinct constrained-end-velocity BVP in which lateral velocity $u_y = 0$ is enforced on $x=0,L$ (replacing natural zero tangential shear, since $\sigma_{xy} = -\bar{\sigma} y/L \neq 0$ on $x=0,L$), the linear profile $h(\xi) = 1 - \xi$ ($h'' \equiv 0 \Rightarrow \sigma_{yy} \equiv 0$) is statically admissible and yields $K_{3,\mathrm{lin}}(\lambda) = \frac{1}{45} + \frac{1}{54}\lambda^2 + \frac{1}{80}\lambda^4$; the resulting lower-to-upper ratio relative to \eqref{eq:law3_harmonic} is strictly below $1$ at every finite aspect ratio and approaches $1$ asymptotically in the short-embayment limit $W/L \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{Law 4: Subglacial R\"othlisberger Conduit Closure and Exact \texorpdfstring{$n=3$}{n=3} Cross-Shear Laws}\label{sec:law4}
+
+Palmer \cite{Palmer1967} gave early upper and lower creep-velocity bounds for $n=3$ glacier channels, Evatt \cite{Evatt2015} analyzed the closure of circular R\"othlisberger channels at finite depth, and antiplane-shear softening, enhanced closure, and the large-shear linear-$N$ scaling regime have been studied via constitutive and $M$-integral analyses by Meyer et al.\ \cite{Meyer2016,Meyer2017}. In the coaxial longitudinal-extension setting, the axisymmetric cylindrical-void closure integral in an incompressible power-law solid was established by Budiansky, Hutchinson, and Slutsky \cite{Budiansky1982} and Licht and Suquet \cite[Eq.~(2.8)]{LichtSuquet1988} (with an analogous radial-extension integral in power-law hollow-fibre drawing \cite[Eq.~(2.39)]{Gu2024}). Theorem~\ref{thm:law4} adds enclosures for channels of any shape at finite depth, a short proof that antiplane shear accelerates the closure of a channel of any shape, a self-contained derivation of the classical 3D coaxial solution in glaciological notation (in hypergeometric form, as a function of $N/\tau_{\mathrm{bg}}$), an elementary scalar reduction with constant orthogonal stress, and bounds for the excess compliance of a circular channel in a finite annulus that stay uniform as the annulus grows.
+
+\begin{theorem}[Finite-Depth Enclosure, Universal Antiplane Acceleration, Classical 3D Coaxial \& Constant-Stress Cross-Shear Laws, and Finite-Annulus Dipole Bounds]\label{thm:law4}
+Consider a translationally invariant (2.5D) cross-sectional flow $\bu(x,y) = (u_x(x,y), u_y(x,y), u_z(x,y))$ around a long straight subglacial conduit of bounded, simply connected Lipschitz cross-section $C \subset \R^2$ ($0 \in C$, area $S = |C| > 0$) embedded in a surrounding Glen-law ice domain $\Omega_C = D_{\mathrm{out}}\setminus\overline{C}$, where $D_{\mathrm{out}} \subset \R^2$ is a bounded connected Lipschitz domain containing $\overline{C}$ such that $\Omega_C$ is connected (Proposition~\ref{prop:duality} applies directly to these 2.5D $z$-independent fields by working on the unit-length cylindrical cell $\Omega_C \times (0,1)$ with $z$-periodic end conditions, on which $\bD\bu$ depends only on $(x,y)$ and all integrals per unit axial length match the 3D functionals identically; infinite-ice limits $D_{\mathrm{out}} = \R^2$ are taken explicitly only in Claim~1 via monotone domain limits at $\tau_{\mathrm{bg}}=0$ and in Claim~2 for circular conduits, while Claim~3a holds on bounded $D_{\mathrm{out}}$ and Claim~3b treats the large-$R_{\mathrm{out}}$ limit via the renormalized finite-annulus excess compliance $\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}})$; in Claim~2a uniform 3D axial extension $u_z = \dot{\varepsilon}_0 z$ is explicitly specified). Assume uniform fluidity $A = B^{-n} > 0$ and shifted effective Cauchy stress $\widehat{\bsigma} \equiv \bsigma + p_i\bI$ (preserving $\divop\widehat{\bsigma} = \mathbf{0}$ and $\dev\widehat{\bsigma} = \btau$) with effective normal pressure $N = p_i - p_w \ge 0$ on $\partial C$, where $p_i$ is the overburden pressure of the ice and $p_w$ the water pressure in the conduit ($\widehat{\bsigma}_{\mathrm{in}}\bn = N\bn$ on $\partial C$, zero in-plane traction on $\partial D_{\mathrm{out}}$, with $\bn$ pointing out of $\Omega_C$ into $C$), and define the volumetric creep-closure rate $\dot{S}_{\mathrm{close}} \equiv \int_{\partial C}\bu\cdot\bn\,ds$ (which satisfies $\dot{S}_{\mathrm{close}} \ge 0$ in the zero-axial-extension 2.5D problems of Claims~1 and~3 whenever $N \ge 0$). Then:
+\begin{enumerate}
+\item \textbf{(Finite-depth arbitrary-shape enclosure and bed reflection, $\tau_{\mathrm{bg}} = 0$.)} If $B_{r_{\mathrm{in}}}(0) \subset C \subset B_{r_{\mathrm{out}}}(0)$ and $B_{R_{\mathrm{in}}}(0) \subset D_{\mathrm{out}} \subset B_{R_{\mathrm{out}}}(0)$ with $r_{\mathrm{out}} < R_{\mathrm{in}}$, then for all $n \ge 1$ and $N \ge 0$:
+\begin{equation}\label{eq:law4_finite}
+\begin{aligned}
+2 A(\pi r_{\mathrm{in}}^2)\left(\frac{N}{n}\right)^n\left(1 - \left(\frac{r_{\mathrm{in}}}{R_{\mathrm{out}}}\right)^{2/n}\right)^{-n}
+&\le \dot{S}_{\mathrm{close}}(C; D_{\mathrm{out}}) \\
+&\le 2 A(\pi r_{\mathrm{out}}^2)\left(\frac{N}{n}\right)^n\left(1 - \left(\frac{r_{\mathrm{out}}}{R_{\mathrm{in}}}\right)^{2/n}\right)^{-n},
+\end{aligned}
+\end{equation}
+with equality for concentric disks; as $R_{\mathrm{in}}, R_{\mathrm{out}} \to \infty$, \eqref{eq:law4_finite} yields the infinite-ice geometric enclosure $2A(\pi r_{\mathrm{in}}^2)(N/n)^n \le \dot{S}_{\mathrm{close}}(C;\R^2) \le 2A(\pi r_{\mathrm{out}}^2)(N/n)^n$, recovering Nye's exact law $2 A S(N/n)^n$ \cite{Nye1953} for circular conduits $C = B_R$. In contrast, at $n = 1$ and $N > 0$, an elliptical cross-section of semi-axes $a > b > 0$ (area $S = \pi a b$, $B_b(0) \subset C \subset B_a(0)$) has exact conformal-mapping closure rate $\dot{S}_{\mathrm{close}}(C;\R^2)|_{n=1} = \pi(a^2+b^2)N/B$ \cite[Eq.~(13)]{DallastonHewitt2014}, which strictly exceeds the equal-area circular rate $2\pi a b\,N/B$ while remaining strictly below the circumscribed-circle ceiling $2\pi a^2 N/B$ of \eqref{eq:law4_finite} (for $n > 1$ the analogous comparison at equal area is open; Exp~4b in Section~\ref{sec:numerics} shows the same behavior for ellipses at $n=3$; see Section~\ref{sec:scope} and Open Question~7.3). For a basal conduit $C_+ \subset \R^2_+$ resting on flat bedrock $y=0$ inside a reflection-symmetric exterior $D_{\mathrm{out}} = \operatorname{int}(\overline{D_+ \cup D_-})$ (where $D_+$ and $C_+$ lie in $y>0$ and $D_-$ and $C_-$ are their mirror images, meeting $y=0$ non-cuspidally so $D_+\setminus\overline{C_+}$ and $\operatorname{int}(\overline{C_+\cup C_-})$ are connected Lipschitz domains), reflecting velocities with even horizontal/axial components $(u_x, u_z)$ and odd normal component $u_y(x,-y) = -u_y(x,y)$ (enforcing $u_y|_{y=0} = 0$ and zero shear traction on the frictionless bed) yields $\dot{S}_{\mathrm{close}}^{\mathrm{free}}(C_+; D_+) = \frac{1}{2}\dot{S}_{\mathrm{close}}(\operatorname{int}(\overline{C_+ \cup C_-}); D_{\mathrm{out}})$ identically on a frictionless bed and $\dot{S}_{\mathrm{close}}^{\mathrm{noslip}}(C_+; D_+) \le \dot{S}_{\mathrm{close}}^{\mathrm{free}}(C_+; D_+)$ on a no-slip bed.
+\item \textbf{(Exact closed-form cross-shear laws for circular conduits of radius $R$ in infinite ice.)}
+\begin{itemize}
+\item \emph{(2a) Classical 3D coaxial longitudinal extension (all $n \ge 1$; recovering \cite{Budiansky1982} and \cite[Eq.~(2.8)]{LichtSuquet1988} in glaciological notation):} Under uniform axial extension $\dot{\varepsilon}_{zz} = \dot{\varepsilon}_0$ ($\dot{\varepsilon}_{\mathrm{bg}} \equiv \frac{\sqrt{3}}{2}|\dot{\varepsilon}_0| > 0$, $\tau_{\mathrm{bg}} = B\dot{\varepsilon}_{\mathrm{bg}}^{1/n} > 0$), the 3D field $u_r = -c/r - \frac{1}{2}\dot{\varepsilon}_0 r$, $u_\theta = 0$, $u_z = \dot{\varepsilon}_0 z$ solves the full 3D $p$-Stokes PDE with zero wall shear traction ($\sigma_{r\theta} = \sigma_{rz} = 0$ on $r=R$; here $p_i \equiv -\sigma_{rr}(\infty)$ denotes the far-field radial compressive normal stress, so $\widehat{\sigma}_{rr}(\infty) = 0$ and $N = -\sigma_{rr}(\infty) - p_w$, differing from the far-field mean isotropic pressure $q(\infty)$ by $\tau_{rr}(\infty) = -\frac{\operatorname{sgn}(\dot{\varepsilon}_0)}{\sqrt{3}}\tau_{\mathrm{bg}}$), where the pressure-induced excess radial closure rate $(-\dot{R}/R)_{\mathrm{ex}} \equiv -\dot{R}/R - \frac{1}{2}\dot{\varepsilon}_0 = c/R^2 \ge 0$ is nonnegative for all $N \ge 0$ and all signed $\dot{\varepsilon}_0 \in \R\setminus\{0\}$ (note that the total radial closure rate $-\dot{R}/R = c/R^2 + \frac{1}{2}\dot{\varepsilon}_0$ equals $\frac{1}{2}\dot{\varepsilon}_0$ at $N = 0$, and is therefore negative under axial compression $\dot{\varepsilon}_0 < 0$), and $s_R \equiv (c/R^2)/\dot{\varepsilon}_{\mathrm{bg}} \ge 0$ satisfies
+\begin{equation}\label{eq:law4_coaxial}
+\frac{N}{\tau_{\mathrm{bg}}} \;=\; \int_0^{s_R} (1 + s^2)^{\frac{1-n}{2n}}\,ds \quad \xrightarrow{\;n=3\;} \quad s_R\,{}_2F_1\!\left(\frac{1}{3},\frac{1}{2};\frac{3}{2};-s_R^2\right).
+\end{equation}
+\item \emph{(2b) Exact elementary radial constant-orthogonal-stress scalar reduction ($n=3$):} In the scalar axisymmetric constitutive reduction with constant orthogonal background stress $\taue(r)^2 = \tau_r(r)^2 + \tau_{\mathrm{bg}}^2$ ($\tau_{\mathrm{bg}} > 0$) and $u_R \equiv \tau_r(R)/\tau_{\mathrm{bg}} \ge 0$ (an exact closed-form radial benchmark; note that uniform Cartesian antiplane stress does not admit a compatible single-valued 3D antiplane velocity field when $\tau_r(r)$ varies radially, unlike the exact 3D full-$p$-Stokes solution in (2a) and the rigorous 2.5D free-wall bounds in Claim~3), radial equilibrium integrates in closed elementary form:
+\begin{equation}\label{eq:law4_elem}
+\frac{N}{\tau_{\mathrm{bg}}} \;=\; 3 u_R - 2\arctan u_R, \qquad -\frac{\dot{R}}{R} \;=\; A\,\tau_{\mathrm{bg}}^3\,u_R(1 + u_R^2).
+\end{equation}
+\end{itemize}
+Both exact laws share the identical small-$N$ ($N \ll \tau_{\mathrm{bg}}$) far-field-linearized asymptotic for the pressure-induced radial closure rate---namely the excess closure $(-\dot{R}/R)_{\mathrm{ex}} \equiv -\dot{R}/R - \frac{1}{2}\dot{\varepsilon}_0 = c/R^2$ in \eqref{eq:law4_coaxial} and $-\dot{R}/R$ in \eqref{eq:law4_elem}---obeying $A\tau_{\mathrm{bg}}^2 N = 27(\tau_{\mathrm{bg}}/N)^2 \cdot A(N/3)^3$, while for $N \gg \tau_{\mathrm{bg}}$ \eqref{eq:law4_elem} gives $-\dot{R}/R = A(N/3)^3[1 + \frac{3\pi\tau_{\mathrm{bg}}}{N} + O((\tau_{\mathrm{bg}}/N)^2)]$.
+\item \textbf{(Universal antiplane-shear acceleration for arbitrary shapes and finite-annulus free-wall dipole bounds.)}
+\begin{itemize}
+\item \emph{(3a) Universal arbitrary-shape monotonicity on bounded domains (all $n \ge 1$):} For every bounded connected Lipschitz cross-section $C$ inside a bounded connected Lipschitz exterior $D_{\mathrm{out}} \subset \R^2$ ($\overline{C} \subset D_{\mathrm{out}}$) under translationally invariant (2.5D) flow, superposing any free-wall ($\sigma_{nz}|_{\partial C} = 0$, where $\sigma_{nz} \equiv \btau_{\mathrm{anti}}\cdot\bn$ and $\btau_{\mathrm{in}}$, $\btau_{\mathrm{anti}} = (\tau_{xz},\tau_{yz})$ are the in-plane and the antiplane part of the deviatoric stress) antiplane shear with outer traction $\sigma_{nz}|_{\partial D_{\mathrm{out}}} = \tau_{\mathrm{bg}}\,\be_{\mathrm{bg}}\cdot\bn$ for any constant in-plane unit vector $\be_{\mathrm{bg}} \in \mathbb{S}^1$ non-decreases closure:
+\begin{equation}\label{eq:law4_accel}
+\dot{S}_{\mathrm{close}}(N, \tau_{\mathrm{bg}}) \;\ge\; \dot{S}_{\mathrm{close}}(N, 0).
+\end{equation}
+At $N = 0$, the in-plane energy identity yields $\btau_{\mathrm{in}}^* \equiv \mathbf{0}$ and $\dot{S}_{\mathrm{close}}(0,\tau_{\mathrm{bg}}) = 0 = \dot{S}_{\mathrm{close}}(0,0)$; at $n = 1$, in-plane and antiplane blocks decouple and equality holds identically. For $n > 1$ and $N > 0$, \eqref{eq:law4_accel} is strict whenever $\tau_{\mathrm{bg}} \neq 0$ and the zero-shear deviatoric stress satisfies $\tau_{e,0} > 0$ a.e.\ in $\Omega_C$ (in particular, on every concentric annulus).
+\item \emph{(3b) Finite-annulus free-wall harmonic-dipole Bregman bounds ($n=3$):} On the finite traction-controlled annulus $\Omega_{R_{\mathrm{out}}} \equiv B_{R_{\mathrm{out}}} \setminus \overline{B_R}$ ($R_{\mathrm{out}} > R$) under inner normal pressure $\widehat{\sigma}_{rr}|_{r=R} = N \ge 0$, zero outer in-plane traction, free-wall antiplane condition $\tau_{rz}|_{r=R} = 0$, and outer antiplane traction $\tau_{rz}|_{r=R_{\mathrm{out}}} = \tau_{\mathrm{bg}}\cos\theta$ ($\tau_{\mathrm{bg}} > 0$), let $\bu^{(R_{\mathrm{out}})}$ denote the exact coupled solution and $u_{z,0}(r,\theta) \equiv 2 A \tau_{\mathrm{bg}}^3 r\cos\theta$ the uniform background shear on the intact disk $B_{R_{\mathrm{out}}}$. Define the finite-annulus excess antiplane displacement flux and excess compliance (using the homogeneous exponent prefactor $\frac{1}{n+1}$, i.e.\ $\frac{1}{4}$ at $n=3$ and $\frac{1}{2}$ in the $n=1$ calibration below):
+\begin{align*}
+\Delta\Gamma_{\mathrm{anti}}(R_{\mathrm{out}}) &\equiv \int_{r=R_{\mathrm{out}}} \cos\theta\,\big(u_z^{(R_{\mathrm{out}})} - u_{z,0}\big)\,ds,\\
+\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}}; N, \tau_{\mathrm{bg}}) &\equiv \frac{1}{4}\Big(N\,\dot{S}_{\mathrm{close}}(R_{\mathrm{out}}) + \tau_{\mathrm{bg}}\,\Delta\Gamma_{\mathrm{anti}}(R_{\mathrm{out}})\Big).
+\end{align*}
+Then $\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}}; N, \tau_{\mathrm{bg}})$ is uniformly bounded below and above as $R_{\mathrm{out}} \to \infty$:
+\begin{equation}\label{eq:law4_dipole}
+\begin{aligned}
+\frac{3\pi}{2} R^2 A \tau_{\mathrm{bg}}^4
+&\le \liminf_{R_{\mathrm{out}}\to\infty}\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}}; N, \tau_{\mathrm{bg}})
+\le \limsup_{R_{\mathrm{out}}\to\infty}\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}}; N, \tau_{\mathrm{bg}}) \\
+&\le \frac{A}{2}\left[\frac{22\pi}{3} R^2 \tau_{\mathrm{bg}}^4 + \inf_{g \in \mathcal{G}_N} \int_R^\infty \Big(g(r)^4 + 2\tau_{\mathrm{bg}}^2(1 + R^4/r^4)g(r)^2\Big)\,2\pi r\,dr\right],
+\end{aligned}
+\end{equation}
+where $\mathcal{G}_N \equiv \{g \in L^2([R,\infty), r\,dr) \cap L^4([R,\infty), r\,dr) : \int_R^\infty \frac{2g(r)}{r}\,dr = N\}$ (integrability of $g(r)/r$ follows automatically from $g \in L^2([R,\infty), r\,dr)$ by Cauchy--Schwarz; dividing \eqref{eq:law4_dipole} by $R^2 A\tau_{\mathrm{bg}}^4$ encloses the $N = 0$ renormalized excess compliance between $\frac{3\pi}{2}$ and $\frac{1}{2}\cdot\frac{22\pi}{3} = \frac{11\pi}{3}$). In the Newtonian calibration ($n=1$, $N=0$), the exact finite-annulus solution $u_z^{(R_{\mathrm{out}})} = \frac{2A\tau_{\mathrm{bg}}}{1-R^2/R_{\mathrm{out}}^2}(r + R^2/r)\cos\theta$ yields $\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}}; 0, \tau_{\mathrm{bg}}) = \frac{1}{2}\tau_{\mathrm{bg}}\Delta\Gamma_{\mathrm{anti}}(R_{\mathrm{out}}) = \frac{2\pi R^2 A\tau_{\mathrm{bg}}^2}{1-R^2/R_{\mathrm{out}}^2} \to 2\pi R^2 A\tau_{\mathrm{bg}}^2$, matching the finite-$R_{\mathrm{out}}$ harmonic-dipole dual upper bound identically (whereas evaluating an exterior infinite-ice solution on a large circle without the finite-boundary traction rescaling $(1-R^2/R_{\mathrm{out}}^2)^{-1}$ differs by a factor of $2$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+
+\subsection{Law 5: 3D Non-Newtonian Nye--Kamb Rough-Bedrock Sliding and 3D Iken--Schoof Cavitation Crossover}\label{sec:law5}
+
+Complementary variational bounds for small-slope power-law sliding over a 2D sinusoidal bed were introduced by Fowler \cite{Fowler1979,Fowler1981} (reporting $1.39 \le R \le 1.53$ in his normalization) and sharpened by Lliboutry \cite{Lliboutry1993} via an optimized Airy stress with decay coefficient $\alpha_{d,*} \approx 0.81447$, as synthesized by Gudmundsson \cite{Gudmundsson1997} in terms of $s = (2C_{\mathrm{NK}}^3)^{-1} \in [0.305, 0.33839]$ (citing Meyssonnier's 1983 calculation for the $s \ge 0.305$ estimate alongside finite-element nonlinear sliding simulations \cite{Meyssonnier1989}; equivalently $C_{\mathrm{NK}}(3) \in [1.13898, 1.17912]$). Here $C_{\mathrm{NK}}(3)$ denotes the drag constant of a sinusoidal bed at $n=3$, that is, the quotient in the middle of \eqref{eq:law5_elem}. By scaling it is a pure number that does not depend on $a$, $\bk$, $U_b$ and $B$. Theorem~\ref{thm:law5} embeds that single-mode calculation inside a unified 3D multi-scale Parseval--Jensen spectral upper bound (zero Fourier cross-terms), reproduces Lliboutry's dual lower bound via an exact rational integral while modestly tightening the sinusoidal primal upper bound to $1.1741$, proves the $2^{-2/3}$ 3D isotropic spectral ceiling reduction, and pairs it with the finite-slope 3D unilateral Iken--Schoof force-balance cap.
+
+\begin{theorem}[3D Multi-Scale Sliding Enclosure, $3.1\%$ Sinusoidal Bracket, 3D Transverse Bypass, and 3D Unilateral Cavitation Crossover Scale]\label{thm:law5}
+Let $Y = [0,L_x)\times[0,L_y)$ be a horizontal periodic bedrock cell, $\Omega_Y = Y\times(0,\infty)$, and $b \in C^1_{\mathrm{per}}(Y)$ a zero-mean periodic rough bedrock elevation with Fourier series $b(\bx_h) = \sum_{\bk\neq\mathbf{0}} \hat{b}(\bk)e^{i\bk\cdot\bx_h}$ ($\bk = (k_x, k_y)$, $k = |\bk|$). Uniform Glen-law ice ($n \ge 1$, $p = 1+1/n$, $B>0$, $A = B^{-n}$) slides horizontally over the frictionless bed at velocity $U_b\hat{\be}_x$ ($U_b \ge 0$).
+\begin{itemize}
+\item \textbf{Part 5A (Attached small-slope 3D $p$-Stokes regime, $|\gradh b| \ll 1$):} Assume $b \in H^{5/2}_{\mathrm{per}}(Y)$ (zero-mean, guaranteeing $U_b\partial_x b \in W^{1-1/p,p}_{\mathrm{per}}(Y)$ and finite-energy divergence-free extensions for all $n \ge 1$). In the linearized basal-kinematics formulation on $\Omega_Y$ \cite{Nye1969,Kamb1970}, $\bu \in U_b\hat{\bu}_1 + \dot{W}^{1,p}_{\mathrm{div},0}(\Omega_Y)$ minimizes $\Phi(\bu)$ in the $Y$-periodic half-space class of Proposition~\ref{prop:duality} Claim~3(c) (equivalently the monotone $Z\to\infty$ limit of bounded periodic slabs $Y\times(0,Z)$ with $\bu|_{z=Z}=\mathbf{0}$), with prescribed normal velocity $u_z(x,y,0) = U_b\partial_x b(x,y)$, natural zero shear traction $\sigma_{xz}=\sigma_{yz}=0$ on $z=0$, and macroscopic drag $\bar{\tau}_b^{\mathrm{att}}(U_b) \equiv \frac{1}{|Y|}\mathcal{D}(\bu^*)/U_b = \frac{1}{|Y|}\int_Y(-\sigma_{zz}(x,y,0))\partial_x b\,dx\,dy$ for $U_b > 0$ (and $\bar{\tau}_b^{\mathrm{att}}(0) \equiv 0$).
+\item \textbf{Part 5B (Finite-slope unilateral cavitation, \cite{Iken1981,Schoof2005}):} Assume $b \in C^1_{\mathrm{per}}(Y)$ on the finite-slope periodic rough bed $\Gamma_b = \{z = b(x,y)\}$ with frictionless contact (zero tangential traction, $\bsigma_t = \mathbf{0}$), uniform cavity water pressure $p_w = \text{const.}$, and unilateral bound $-\sigma_{nn} \ge p_w$ (with equality inside detached cavities and mean effective normal stress $N \equiv \frac{1}{|Y|}\int_Y(-\sigma_{nn}-p_w)\,dx\,dy \ge 0$), with macroscopic drag $\bar{\tau}_b^{\mathrm{cav}}$.
+\end{itemize}
+Then:
+\begin{enumerate}
+\item \textbf{(Exact 3D multi-scale spectral primal upper bound, all $n \ge 1$.)} For every $b \in H^{5/2}_{\mathrm{per}}(Y)$, $n \ge 1$, and $U_b \ge 0$, the attached 3D Glen's-law drag obeys the exact spectral upper bound (with zero Fourier cross-terms):
+\begin{equation}\label{eq:law5_spectral_ub}
+\bar{\tau}_b^{\mathrm{att}}(U_b) \;\le\; 2 B U_b^{1/n}\int_0^\infty \left(2 z^2 \sum_{\bk\neq\mathbf{0}} k_x^2 k^4 |\hat{b}(\bk)|^2 e^{-2 k z}\right)^{\frac{n+1}{2n}}\,dz \;\equiv\; \mathcal{K}_n[b]\, B U_b^{1/n}.
+\end{equation}
+\item \textbf{(Exact 3D Airy--Nye dual lower bound and $3.1\%$ sinusoidal $n=3$ bracket.)} For every $n \ge 1$ and $U_b \ge 0$,
+\begin{equation}\label{eq:law5_dual_lb}
+\begin{aligned}
+\bar{\tau}_b^{\mathrm{att}}(U_b) &\ge c_{\mathrm{NK},-}(n)\, B U_b^{1/n}\max_{\bk\neq\mathbf{0}}\Big[\big(2|\hat{b}(\bk)|\big)^{1+1/n} |k_x|^{1+1/n} k^{1/n}\Big],\\
+c_{\mathrm{NK},-}(n) &\equiv \left(\frac{(n+1)^{n+2}}{2^{n+2}\Gamma(n+2)}\right)^{1/n}.
+\end{aligned}
+\end{equation}
+For a single sinusoidal mode $b(\bx_h) = a\sin(\bk\cdot\bx_h)$ ($a > 0$, $k_x \neq 0$), $n=3$, and $U_b > 0$, the elementary Nye--Kamb modes with decay $e^{-kz}$ enclose the exact nonlinear drag within $10.6\%$:
+\begin{equation}\label{eq:law5_elem}
+1.1006 < \left(\frac{4}{3}\right)^{1/3} \;\le\; \frac{\bar{\tau}_b^{\mathrm{att}}}{B U_b^{1/3} a^{4/3}|k_x|^{4/3} k^{1/3}} \;\le\; 2\left(\frac{3}{4}\right)^{7/3}\Gamma\!\left(\frac{7}{3}\right) < 1.2170,
+\end{equation}
+and optimizing the vertical decay exponent $\alpha_d$ in the frictionless Airy stress $\Phi_A \propto (1+\alpha_d k z)e^{-\alpha_d k z}\sin(\bk\cdot\bx_h + \delta_\bk)$, where $\delta_\bk$ is the phase of the mode ($\alpha_{d,*} \approx 0.81447$, reproducing Lliboutry \cite{Lliboutry1993}) paired with the numerically selected solenoidal velocity trial with vertical profile $g_z = (1+\beta_p k z)e^{-\alpha_p k z}$ at $(\alpha_p, \beta_p) = (1.251, 1.163)$ sharpens this analytical enclosure to within $3.1\%$ at the printed 4-decimal endpoints ($1.1741/1.1389 - 1 \le 3.091\% < 3.1\%$, and at most $3.076\%$ for the unrounded endpoints, modestly tightening the $s \ge 0.305 \iff C_{\mathrm{NK}}(3) \le 1.17912$ upper estimate reported by Gudmundsson \cite{Gudmundsson1997} from Meyssonnier's 1983 calculation):
+\begin{equation}\label{eq:law5_opt}
+1.1389 \;\le\; \frac{\bar{\tau}_b^{\mathrm{att}}}{B U_b^{1/3} a^{4/3}|k_x|^{4/3} k^{1/3}} \;\le\; 1.1741.
+\end{equation}
+At $n=1$ (with Newtonian viscosity $B = 2\mu$), both elementary bounds collapse identically to $c_{\mathrm{NK},-}(1) = c_{\mathrm{NK},+}(1) = \frac{1}{2}$, where $c_{\mathrm{NK},+}(n) \equiv 2\Gamma(p+1)\,p^{-(p+1)}$ is the constant of \eqref{eq:law5_spectral_ub} for a single sinusoidal mode, recovering Nye's exact Newtonian law $\bar{\tau}_b^{\mathrm{att}} = \frac{1}{2} B U_b a^2 k_x^2 k = \mu U_b a^2 k_x^2 k$ \cite{Nye1969}.
+\item \textbf{(3D transverse-bypass spectral ceiling reduction.)} Let $a > 0$, $k_0 > 0$, and $\sin(2\phi) \neq 0$ (so both $k_x \equiv k_0\cos\phi \neq 0$ and $k_y \equiv k_0\sin\phi \neq 0$, excluding both $\phi = 0,\pi$ and $\phi = \pm\pi/2$). Comparing the 3D doubly periodic bump bed $b_{\mathrm{3D}}(x,y) = a\sqrt{2}\sin(k_x x)\cos(k_y y)$ on its fundamental periodic cell $Y_{\mathrm{3D}} = [0, 2\pi/|k_x|)\times[0, 2\pi/|k_y|)$ (having four distinct Fourier wavevectors $\pm\bk_+, \pm\bk_-$ with $\bk_\pm = (k_x, \pm k_y)$, matched wavenumber magnitude $|\bk_\pm| = k_0$, and matched RMS elevation $b_{\mathrm{rms}} = a/\sqrt{2}$) against the 2D transverse ridge $b_{\mathrm{2D}}(x) = a\sin(k_0 x)$ on its fundamental cell $Y_{\mathrm{2D}} = [0, 2\pi/k_0)\times[0, L_y)$, the spectral upper bound \eqref{eq:law5_spectral_ub} scales by $|\cos\phi|^{1+1/n}$; for isotropic 3D bumps ($\phi = \pi/4$, $n=3$), this upper bound decreases by $2^{-2/3} < 0.6300$ ($37.0\%$ spectral ceiling reduction, and exact $50\%$ drag reduction at $n=1$).
+\item \textbf{(3D unilateral Iken--Schoof stress cap and model-matching cavitation crossover scale.)} In Part~5B, horizontal force balance yields the exact finite-slope 3D ceiling
+\begin{equation}\label{eq:law5_iken}
+\bar{\tau}_b^{\mathrm{cav}} \;=\; \frac{1}{|Y|}\int_Y (-\sigma_{nn} - p_w)\,\partial_x b\,dx\,dy \;\le\; N\max_{Y}(\partial_x b)_+.
+\end{equation}
+Assuming $b \in H^{5/2}_{\mathrm{per}}(Y)$ with $\partial_x b \not\equiv 0$ (guaranteeing both $0 < \mathcal{K}_n[b] < \infty$ and $\max_Y(\partial_x b)_+ > 0$), equating the small-slope attached ceiling \eqref{eq:law5_spectral_ub} with the finite-slope unilateral ceiling \eqref{eq:law5_iken} defines a strictly finite, positive (for $N > 0$) characteristic model-matching crossover velocity scale
+\begin{equation}\label{eq:law5_crossover}
+U_c \;\equiv\; \left(\frac{N\max_Y(\partial_x b)_+}{\mathcal{K}_n[b]\, B}\right)^n,
+\end{equation}
+with $U_c = 0$ and $\bar{\tau}_b^{\mathrm{cav}} = 0$ at $N = 0$. In the degenerate case $\partial_x b \equiv 0$ (flat beds or purely longitudinal grooves $b = b(y)$), every Fourier mode has $k_x = 0$, so $\mathcal{K}_n[b] = 0$, $\max_Y(\partial_x b)_+ = 0$, $\bar{\tau}_b^{\mathrm{att}} = \bar{\tau}_b^{\mathrm{cav}} = 0$ identically, and $U_c$ is undefined. Because Parts~5A and~5B govern distinct boundary-value problems, $U_c$ serves as a physical regime-matching scale separating attached viscous drag ($U_b \ll U_c$) from cavitation-capped sliding ($U_b \gg U_c$), rather than a proved universal single-problem envelope.
+\end{enumerate}
+\end{theorem}
+
+
+\section{Numerical Checks}\label{sec:numerics}
+
+No proof uses the computations of this section. They test the laws and show how close the bounds come to the true values. We solved the nonlinear $p$-Stokes equations at $n=3$ in double precision, and at $n=1$ as a control, where exact solutions are known. There is one group of experiments for each law:
+\begin{itemize}
+\item \emph{Exp~1 (Law~1):} flow over wavy three-dimensional topography $s(x,y)$ with mean thickness $H_0$ and wavelength $L$, on a no-slip bed and on Weertman sliding beds with friction $C_b$.
+\item \emph{Exp~2 (Law~2):} plane-strain flow in a circular annulus around a rise (Exp~2a, outer radius $W$); flow around a half-sphere in a half-ball of radius $R$, the setting of Geometry~2B (Exp~2b); and $M$ separated rises of fixed total area in the square $[-9,9]^2$ (Exp~2c).
+\item \emph{Exp~3 (Law~3):} a confined shelf with $L=4$, $W=2$, $H=0.2$ and damage $D$ in the outer $\eta_m=20\%$ of each half-width.
+\item \emph{Exp~4 (Law~4):} a circular channel with a shear-free wall under antiplane shear in an annulus of outer radius $R_{\mathrm{out}}$ (Exp~4a), and elliptical channels without shear (Exp~4b). We compare with Nye's rate $\dot{S}_{\mathrm{Nye}}(\infty)=2\pi R^2A(N/3)^3$ for a circle in infinite ice and with the rate $\dot{S}_{\circ}$ of the circle of equal area.
+\item \emph{Exp~5 (Law~5):} the linearized flat-bed problem of Part~5A (Exp~5A), and attached flow over a mapped bed of finite slope (Exp~5B). The drag constant $C_{\mathrm{drag}}$ is normalized like the quotient in \eqref{eq:law5_elem}.
+\end{itemize}
+We did not simulate the comparison of shelves of different size in Law~1, Claim~3, the rise with traction-free top and bottom faces of Geometry~2A (Exp~2a and~2c treat plane strain instead), the dipole bounds of Law~4, Claim~3b, and the flow with cavities of Law~5, Part~5B.
+
+Table~\ref{tab:numerics} and Figures~\ref{fig:laws24} and~\ref{fig:laws35} show the results, and Appendix~\ref{app:numerics} describes the methods and their residuals. We repeated 15 cases, at least one from each experiment block, on finer grids. No result changed by more than $0.16\%$, so the last printed digits can shift by that amount. For example, $F_1$ changes from $15.254$ to $15.272$ and $F_9$ from $62.457$ to $62.552$ in Exp~2c, and the discharge ratio of Exp~3 changes from $37.80$ to $37.78$. Printed lower bounds are rounded down and printed upper bounds are rounded up.
+
+\begin{table}[htbp]
+\centering
+\caption{Numerical solutions of the $p$-Stokes equations compared with Theorems~\ref{thm:law1} to~\ref{thm:law5}.}
+\label{tab:numerics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{Configuration} & \textbf{Numerical result} & \textbf{Comparison with the theorem} \\
+\midrule
+Exp~1 (Law~1) & $H_0/L=0.010,\ 0.025$ (no slip); $0.050,\ 0.100$ (steep, no slip) & $\mathcal{P}_{\mathrm{FS}} = 7.070\times 10^{-7}$, $3.156\times 10^{-6}$; steep: $6.567\times 10^{-6}$, $7.257\times 10^{-6}$ & bounds $[6.946, 8.062]\times 10^{-7}$, $[2.855, 5.054]\times 10^{-6}$; steep: upper bound $3.11$ and $11.80$ times the result \\
+Exp~1 (Law~1) & $H_0/L=0.025$, sliding with $C_b=10,\ 1,\ 0.2$ & $\mathcal{P}_{\mathrm{FS}} = 3.163\times 10^{-6}$, $8.660\times 10^{-6}$, $1.181\times 10^{-4}$ & strictly increasing and above the no-slip value; upper bound $1.60$, $2.03$ and $13.31$ times the result \\
+\addlinespace
+Exp~2a (Law~2) & annulus, plane strain, $W/r = 6 \to 64$ & $n=1$: $7.429 \to 1.989$; $n=3$: $17.752 \to 15.687$ & all values satisfy \eqref{eq:law2_rise_fin}; the value at $W/r=64$ lies in $[8.713, 15.997]$ \\
+Exp~2b (Law~2) & half-sphere, $R/r = 6 \to 64$ & $n=1$: $7.405 \to 4.884$; $n=3$: $17.952 \to 17.709$ & $n=1$ matches the formula for concentric spheres \cite{HappelBrenner1965,KehChou2004}; $n=3$ decreases within $[7.010, 18.230]$ \\
+Exp~2c (Law~2) & $M=1,2,4,9$ rises of fixed total area & $F_M = 15.254,\ 22.874,\ 37.030,\ 62.457$; $F_M/F_1 = 1.000,\ 1.500,\ 2.428,\ 4.095$ & every $F_M$ is at most $0.60$ times the ceiling \eqref{eq:law2_frag}; $F_M/F_1 \le M^{2/3}$ in all cases \\
+\addlinespace
+Exp~3 (Law~3) & damage $D = 0 \to 0.88$ & $F_{\mathrm{butt}} = 0.8478 \to 0.2526$ at $U_{\mathrm{GL}}=1$; discharge ratio $1.00 \to 37.80$ at fixed traction & lower bound $0.6014$ at $D=0$; $F_{\mathrm{butt}}$ is $0.390 \to 0.850$ of the ceiling \\
+\addlinespace
+Exp~4a (Law~4) & $\tau_{\mathrm{bg}}/N = 0 \to 8$, $R_{\mathrm{out}}/R = 20,\ 40,\ 100$ & closure $1867,\ 1850,\ 1845$ times $\dot{S}_{\mathrm{Nye}}(\infty)$ at $\tau_{\mathrm{bg}}/N=8$ & shear accelerates closure in all cases; between $0.888$ and $1.073$ times the scalar law \eqref{eq:law4_elem} (finite-domain ratio) \\
+Exp~4b (Law~4) & ellipses $a/b = 1.5,\ 2.0,\ 3.0$ & $\dot{S}/\dot{S}_{\circ} = 1.077,\ 1.234,\ 1.643$ & all within the bounds \eqref{eq:law4_finite} \\
+\addlinespace
+Exp~5A (Law~5) & flat-bed problem: ridges, isotropic bumps, several scales & ridges: $0.500000$ ($n=1$), $1.14725$ ($n=3$); bumps: $0.7179$ ($0.6257$ times the ridges); several scales: $4.335\times 10^{-3}$ & $n=3$ in $[1.1389, 1.1741]$; bumps below the ceiling $0.7667$; several scales within $[1.813, 4.750]\times 10^{-3}$ \\
+Exp~5B (Law~5) & finite slope, ridges, $ak = 0.015,\ 0.05,\ 0.15$ & $C_{\mathrm{drag}} = 1.1466,\ 1.1397,\ 1.0804$ & in $[1.1389, 1.1741]$ for $ak\le 0.05$; $5.1\%$ below the lower bound at $ak=0.15$, where slopes are no longer small \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_laws2_4_exact.pdf}
+\caption{Numerical solutions for Laws~2 and~4. \textbf{(a)}~Dimensionless drag of a rise in plane strain against the domain ratio $W/r$ (Exp~2a). For Newtonian ice ($n=1$) the drag decays logarithmically to zero, which is the classical Stokes paradox in two dimensions. For $n=3$ it decreases toward a finite value ($15.687$ at $W/r=64$), inside the plane-strain bounds $[8.713, 15.997]$ for an infinite shelf (shaded). Inset: drag of a half-sphere (Exp~2b). It agrees with the exact formula for concentric spheres \cite{HappelBrenner1965,KehChou2004} at $n=1$, and at $n=3$ it decreases from $17.952$ to $17.709$ inside the bounds $[7.010, 18.230]$ of Theorem~\ref{thm:law2}. \textbf{(b)}~Closure rate of a channel against $\tau_{\mathrm{bg}}/N$ at $n=3$, divided by Nye's rate $\dot{S}_{\mathrm{Nye}}(\infty)$. The scalar law \eqref{eq:law4_elem} and the coaxial law \eqref{eq:law4_coaxial} (excess closure) share the asymptote $27(\tau_{\mathrm{bg}}/N)^2$. The simulations with a shear-free wall (Exp~4a) stay close to the scalar law. At $\tau_{\mathrm{bg}}/N=8$ and $R_{\mathrm{out}}/R=100$ they give $1844.8$ times Nye's rate, which is $1.062$ times the scalar law.}
+\label{fig:laws24}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_laws3_5_exact.pdf}
+\caption{Laws~3 and~5. \textbf{(a)}~The ceiling \eqref{eq:law3_damage} for the resistance of a shelf with damaged margins, relative to the undamaged ceiling $F_{\mathrm{butt}}^{\mathrm{1D,unif}}(0)$, for damaged strips of $2\%$, $5\%$ and $20\%$ of the half-width. Squares: simulations for $20\%$ (Exp~3). They lie below their ceiling (red, dashed) and reach $85.0\%$ of it at $D=0.88$. \textbf{(b)}~The two sliding regimes of Theorem~\ref{thm:law5}. The speed is scaled with the crossover speed $U_c$ of a sinusoidal ridge, defined by \eqref{eq:law5_crossover} with the elementary constant $1.21699$ of \eqref{eq:law5_elem}, so the spectral ceiling meets the stress cap $N\max_Y(\partial_x b)_+$ at $U_b/U_c=1$. The optimized bracket for ridges, $[1.1389, 1.1741]$ divided by $1.21699$, lies in $[0.935, 0.965]\,(U_b/U_c)^{1/3}$. The ceiling for isotropic bumps is lower by the factor $2^{-2/3}<0.6300$. These bumps have the same largest slope, so their own crossover speed is $4$ times as large. Inset: the computed constant $1.147$ for the sinusoidal bed (Exp~5A) inside the elementary and the optimized bracket.}
+\label{fig:laws35}
+\end{figure}
+
+\paragraph{Topography.} At $H_0/L=0.025$ the power increases strictly as the bed becomes more slippery, from $3.156\times 10^{-6}$ without slip to $3.163\times 10^{-6}$, $8.660\times 10^{-6}$ and $1.181\times 10^{-4}$ for $C_b=10$, $1$ and $0.2$. It exceeds every analytical lower bound that we tried, for example $6.190\times 10^{-6}$ from parabolic shear at $H_0/L=0.100$ and $1.107\times 10^{-4}$ from plug flow at $C_b=0.2$. The ratio of our upper bound to the computed power grows with the steepness, from $1.140$ at $H_0/L=0.010$ to $3.11$ at $0.050$ and $11.80$ at $0.100$. It is also large ($13.31$) for weak friction, where longitudinal stresses carry a load that our stress field does not represent. So even at $H_0/L=0.010$ the $O(\epsilon^2)$ estimate in \eqref{eq:law1_integrated} concerns only the excess of the upper bound over $\mathcal{P}_{\mathrm{SIA}}$, and not the difference between the full and the shallow-ice power.
+
+\paragraph{Pinning points.} For the half-sphere at $n=3$ the drag constants decrease strictly with $R/r$, as $17.9519 > 17.7466 > 17.7148 > 17.7100 > 17.7090 > 17.7089$. This corresponds to a sphere-drag factor $X(1/3)\approx 1.491$. Divided by the plane-strain constant $15.687$ of Exp~2a, the last value gives $F_{\mathrm{rumple}}/F_{\mathrm{rise}}^{\mathrm{2D}} \approx 1.13\,r/H$. Here the plane-strain rise replaces the rise with free top and bottom faces of Geometry~2A, which we did not simulate. In Exp~2c, $F_1 = 15.254$ (refined: $15.272$) lies in the interval $[14.92, 15.37]$ that follows from the solutions of Exp~2a by domain monotonicity, which is a consistency check between the two solvers.
+
+\paragraph{Buttressing.} When the damage in the margins grows from $D=0$ to $D=0.88$ at fixed driving traction, the discharge grows by a factor of about $37.8$. The computed resistance $0.8478$ at $D=0$ exceeds the lower bound $0.6014$ of \eqref{eq:law3_dual}. At $D=0.88$ it is $0.2526$, which is about $85.0\%$ of the ceiling $0.2974$. The remaining distance comes from the three-dimensional entry flow inside the damaged strip.
+
+\paragraph{Water channels.} The ratio of the closure rate with a shear-free wall to the scalar law \eqref{eq:law4_elem} shows two competing effects: the shear concentrates at $\theta=\pm\pi/2$ and stagnates at $\theta=0,\pi$. At $\tau_{\mathrm{bg}}/N=0.25$ and $R_{\mathrm{out}}/R=20$ the ratio is slightly below one ($0.8883$ against the scalar law in the finite domain, $0.9004$ against the law in infinite ice). At $\tau_{\mathrm{bg}}/N=8$ it is slightly above one and decreases with the size of the domain: $1.0723$, $1.0643$, $1.0620$ for $R_{\mathrm{out}}/R=20$, $40$, $100$ (against infinite ice: $1.0750$, $1.0650$, $1.0621$). In all cases shear accelerates closure, as \eqref{eq:law4_accel} says.
+
+\paragraph{Sliding.} At $n=1$ the solver reproduces Nye's exact drag to $2.2\times 10^{-10}$. At $n=3$ the sinusoidal bed gives $C_{\mathrm{NK}}(3)=1.14725$. Isotropic bumps have $0.6257$ times the drag of ridges, within $0.7\%$ of the ratio $2^{-2/3}\approx 0.6300$ of the ceilings. An isotropic bed of matched slope ($4.732\times 10^{-3}$ in $[2.879, 5.054]\times 10^{-3}$) and a bed with several scales ($4.335\times 10^{-3}$ in $[1.813, 4.750]\times 10^{-3}$) also respect the bounds. On beds of finite slope, ridges with $ak=0.015$ and $0.05$ stay within the bracket, whereas at $ak=0.15$ the drag constant falls to $1.0804$, $5.1\%$ below the lower bound of the linearized theory. This is no contradiction, because Part~5A assumes small slopes.
+
+\section{Observed Scale of Ice Discharge}\label{sec:observations}
+
+Three public data sets show how large the effects are that Theorems~\ref{thm:law1} to~\ref{thm:law5} concern (Figure~\ref{fig:obs}). They do not test the theorems. Observed and modeled changes of discharge combine changes of thickness, geometry, melting \cite{Rignot2013} and grounding-line position, whereas our laws concern the flow at one instant.
+
+\paragraph{Loss of Antarctic ice shelves.} Greene et al.\ \cite{Greene2022} modeled how the discharge across the grounding line grows when ice shelves are removed. Their Supplementary Table~1 lists 181 named shelves. For all of Antarctica (these shelves and the remaining ones together), complete removal raises the modeled discharge from $2163.0$ to $4574.2\text{ Gt yr}^{-1}$, a factor of $2.11$. The observed discharge is $1898.6\text{ Gt yr}^{-1}$. For the 181 named shelves alone the numbers are $2149.0$, $4559.9$ (a factor of $2.12$) and $1857.6\text{ Gt yr}^{-1}$. When the shelves retreat step by step, the total discharge increases at every one of the 100 steps: $2163.0$, $2254.2$, $2475.9$, $2818.1$ and $4574.2\text{ Gt yr}^{-1}$ at $0\%$, $25\%$, $50\%$, $75\%$ and $100\%$ removal. Removing the outer $25\%$ of the shelf area contributes only $3.78\%$ of the total increase, whereas the last $25\%$, next to the grounding line and the lateral margins, contributes $72.83\%$ (Table~\ref{tab:obs_ant}). When the shelves instead become uniformly thinner, down to a remaining thickness of $1\text{ m}$, the first $25\%$ contributes $12.24\%$ and the last $25\%$ contributes $38.56\%$. Single shelves can behave differently. Two shelves (Erebus and Tracy Tremenchus) have no positive modeled control flux and are left out here. Of the other 179, compared at the same five stages, 114 increase strictly, 64 both increase and decrease (among them the major shelves Cook, Ekstr\"om, May Glacier and Vigrid), and one (Garfield) decreases strictly. Our monotonicity result does not exclude this, because it holds for a fixed inflow without other loads.
+
+\paragraph{Antarctic discharge, 1996 to 2024.} Davison et al.\ \cite{Davison2025Data} give the discharge of 998 basins at 200 epochs, for two maps of the bed, BedMap3 and BedMachine \cite{Morlighem2020}. We compare the means over all epochs of 1996--2000 and of 2020--2024 (Table~\ref{tab:obs_davison}, where the changes are computed from unrounded data). The discharge of Antarctica rose by $10.2\%$ with BedMap3 ($2027.6$ to $2233.9\text{ Gt yr}^{-1}$) and by $10.1\%$ with BedMachine ($1950.1$ to $2147.3\text{ Gt yr}^{-1}$). West Antarctica rose by $15.8\%$ with both maps, Pine Island Glacier by $59.8\%$ and Thwaites Glacier by $30.8\%$. In these two embayments, weaker shear margins and the loss of pinning points are active physical drivers.
+
+\paragraph{Greenland outlet glaciers, 1986 to 2024.} The record of Mankoff et al.\ \cite{Mankoff2020,Mankoff2020Data} covers 266 gates of marine-terminating glaciers. The total discharge rose from $432.9\text{ Gt yr}^{-1}$ (mean of the annual means 1986--1999) to $494.9\text{ Gt yr}^{-1}$ (2015--2024). The discharge per width is largest in narrow and steep fjords: Kangerlussuaq carries $25.8\text{ Gt yr}^{-1}$ through $5.4\text{ km}$ ($4.78\text{ Gt yr}^{-1}\text{ km}^{-1}$) and Helheim $28.6\text{ Gt yr}^{-1}$ through $7.2\text{ km}$ ($3.98\text{ Gt yr}^{-1}\text{ km}^{-1}$). Jakobshavn Isbr\ae{} carries $41.1\text{ Gt yr}^{-1}$, but its gate lies upstream and is $35.4\text{ km}$ wide, much wider than the fjord at the terminus, which gives $1.16\text{ Gt yr}^{-1}\text{ km}^{-1}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_continental_obs.pdf}
+\caption{Observed and modeled ice discharge. \textbf{(a)}~Modeled discharge of Antarctica when the ice shelves retreat step by step, and when they become uniformly thinner down to $1\text{ m}$ (Greene et al.\ \cite{Greene2022}). The inner $25\%$ of the shelf area, near the grounding lines and the lateral margins, accounts for $72.83\%$ of the increase, the outer $25\%$ for $3.78\%$. \textbf{(b)}~Change of the observed discharge between 1996--2000 and 2020--2024 (Davison et al.\ \cite{Davison2025Data}) for two maps of the bed. The numbers above the bars are those for BedMap3. The values for BedMachine differ by at most $0.7$ percentage points. WAIS and EAIS are the West and the East Antarctic Ice Sheet.}
+\label{fig:obs}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Eight major Antarctic ice shelves, from the data of Greene et al.\ \cite{Greene2022}: observed discharge across the grounding line, modeled discharge with today's shelf and without it, and the shares of the modeled increase that come from the outer and the inner $25\%$ of the shelf area. The last row is the total for Antarctica.}
+\label{tab:obs_ant}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Ice Shelf} & \textbf{Obs.\ GL} & \textbf{Mod.\ Ctrl} & \textbf{Mod.\ Coll.} & \textbf{Ratio} & \textbf{Outer-25\%} & \textbf{Inner-25\%} \\
+ & ($\text{Gt yr}^{-1}$) & ($\text{Gt yr}^{-1}$) & ($\text{Gt yr}^{-1}$) & ($Q_{\mathrm{coll}}/Q_{\mathrm{ctrl}}$) & \textbf{Surge Share} & \textbf{Surge Share} \\
+\midrule
+Ronne & 143.0 & 243.6 & 1130.1 & $4.64\times$ & 1.58\% & 90.63\% \\
+Amery & 71.1 & 97.8 & 329.6 & $3.37\times$ & 0.62\% & 82.87\% \\
+Moscow University & 40.3 & 52.1 & 173.6 & $3.33\times$ & 0.76\% & 89.62\% \\
+Filchner & 105.1 & 136.8 & 408.5 & $2.99\times$ & 8.53\% & 45.94\% \\
+Ross West & 77.8 & 78.3 & 209.9 & $2.68\times$ & 10.62\% & 34.21\% \\
+Totten & 69.9 & 90.4 & 233.7 & $2.59\times$ & 0.58\% & 67.93\% \\
+Pine Island & 133.8 & 105.4 & 150.1 & $1.42\times$ & 6.56\% & 59.21\% \\
+Thwaites & 128.5 & 89.1 & 101.3 & $1.14\times$ & 10.77\% & 57.83\% \\
+\midrule
+\textbf{Antarctica (total)} & \textbf{1898.6} & \textbf{2163.0} & \textbf{4574.2} & $\mathbf{2.11\times}$ & \textbf{3.78\%} & \textbf{72.83\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Observed Antarctic grounding-line discharge change (1996--2000 vs.\ 2020--2024) from Davison et al.\ \cite{Davison2025Data} (200 epochs, 998 basins), for the bed maps BedMap3 and BedMachine \cite{Morlighem2020}.}
+\label{tab:obs_davison}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{BedMap3} ($\text{Gt yr}^{-1}$)} & \multicolumn{3}{c}{\textbf{BedMachine} ($\text{Gt yr}^{-1}$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Region / Glacier} & 1996--2000 & 2020--2024 & Change & 1996--2000 & 2020--2024 & Change \\
+\midrule
+Antarctica & 2027.6 & 2233.9 & $+10.2\%$ & 1950.1 & 2147.3 & $+10.1\%$ \\
+West Antarctica & 808.2 & 935.7 & $+15.8\%$ & 795.9 & 921.8 & $+15.8\%$ \\
+East Antarctica & 980.0 & 1035.0 & $+5.6\%$ & 945.8 & 997.9 & $+5.5\%$ \\
+Antarctic Peninsula & 238.9 & 262.6 & $+10.0\%$ & 207.8 & 227.0 & $+9.3\%$ \\
+Pine Island Glacier & 95.1 & 151.9 & $+59.8\%$ & 95.3 & 152.3 & $+59.8\%$ \\
+Thwaites Glacier & 106.3 & 139.0 & $+30.8\%$ & 106.2 & 138.9 & $+30.8\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limits of the Results}\label{sec:scope}
+
+Theorems~\ref{thm:law1}--\ref{thm:law5} have five limits that matter for their use:
+\begin{enumerate}
+\item \emph{Instantaneous prescribed-stiffness $p$-Stokes (heterogeneous vs.\ uniform $B$).} Proposition~\ref{prop:duality}, Theorem~\ref{thm:law1}, and Theorem~\ref{thm:law3} (Claims~1--2) govern the instantaneous 3D momentum balance for prescribed spatially heterogeneous stiffness $B(\bx) \in [B_{\min}, B_{\max}]$, whereas Theorem~\ref{thm:law3} Claim~3 and Theorems~\ref{thm:law2}, \ref{thm:law4}, and \ref{thm:law5} assume spatially uniform stiffness $B > 0$. Coupled thermomechanical feedback (strain heating modifying $B(\bx,t)$ over time) lies outside the instantaneous convex functional.
+\item \emph{No isoperimetric theorem for conduits at $n=3$.} We do not prove which cross-section of given area closes slowest. Schwarz symmetrization does not preserve $\divop\bu = 0$, and conformal mappings do not preserve the $p=4/3$ energy. In our simulation (Exp~4b) an elliptical cross-section of aspect ratio $a/b = 2$ closes $23.4\%$ \emph{faster} than a circle of equal area, within the bounds \eqref{eq:law4_finite}.
+\item \emph{Distinction between constant-stress and free-wall conduit shear.} Uniform Cartesian antiplane stress $\tau_{xz}=\tau_{\mathrm{bg}}$ does not satisfy $\tau_{rz}|_{r=R}=0$ on a circular wall. Theorem~\ref{thm:law4} therefore separates (i)~the recovered classical 3D coaxial-extension full-$p$-Stokes solution \eqref{eq:law4_coaxial} \cite{Budiansky1982,LichtSuquet1988} (zero wall shear), (ii)~the elementary scalar constant-orthogonal-stress reduction \eqref{eq:law4_elem}, (iii)~the universal arbitrary-shape 2.5D free-wall monotonicity inequality \eqref{eq:law4_accel}, and (iv)~the finite-annulus free-wall harmonic-dipole Bregman bounds \eqref{eq:law4_dipole} (whose finite dual trial energy requires radial profiles $g \in L^2([R,\infty), r\,dr) \cap L^4([R,\infty), r\,dr)$, consistent with far-field Newtonian linearization).
+\item \emph{Small-slope attached sliding vs.\ finite-slope cavitation.} Theorem~\ref{thm:law5} separates the linearized basal-kinematics Nye--Kamb regime (Part~5A) from the finite-slope unilateral Iken--Schoof force-balance ceiling (Part~5B). It does not say that steady cavitation with a free boundary is a monotone convex variational inequality. Moreover, the unilateral lower bound $-\sigma_{nn} \ge p_w$ requires hydraulic connectivity of subglacial cavities; as shown by Schoof \cite{Schoof2023}, hydraulically isolated leeward cavities can transiently exceed Iken's bound when cavity pressure drops below $p_w$. The bracket \eqref{eq:law5_opt} for the sinusoidal bed at $n=3$ can serve as a benchmark for finite-element sliding solvers \cite{Gagliardini2007,deDiego2022}.
+\item \emph{Pure power-law rheology has no yield stress.} Because Glen's law \eqref{eq:glen} is purely viscous with no brittle fracture criterion, these five theorems do not imply a yield-stress marine ice-cliff height limit; conversely, in Law~2, the $M^{2/3}$ fragmentation ceiling requires $\lambda$-separated rises, with touching or clustered rises governed by the cluster-envelope bound.
+\end{enumerate}
+
+\section{Open Questions}\label{sec:open}
+
+The bounds of this paper leave five concrete questions:
+\begin{itemize}
+\item \textbf{Open Question 7.1 (Sharp 3D piercing-rise and basal-rumple constants).} What are the exact $n=3$ infinite-domain drag constants $c_*^{\mathrm{3D}}(3; H/r) \in [7.192, 15.997]$ for a traction-free finite-thickness circular piercing ice rise (which in general may depend on the dimensionless thickness ratio $H/r$ while remaining uniformly enclosed in $[7.192, 15.997]$ for all $H/r > 0$) and $C_{3,*}(3) \in [7.010, 18.230]$ for a hemispherical submerged basal rumple (which inherits published power-law sphere-drag upper and lower bounds \cite{WassermanSlattery1964,ChoHartnett1983} by even reflection), and can trial fields with several modes reduce the gap for the rise of finite thickness and for the hemisphere below $10\%$?
+\item \textbf{Open Question 7.2 (Exact $n=3$ sinusoidal Nye--Kamb constant).} Our optimized single-mode primal--dual bracket pins the exact 2D/3D sinusoidal Glen's-law sliding constant to $C_{\mathrm{NK}}(3) \in [1.1389, 1.1741]$ ($< 3.1\%$ gap). Can higher-harmonic Fourier--Airy dual trials close this gap below $0.1\%$ or yield a closed-form transcendental expression?
+\item \textbf{Open Question 7.3 (Extremal conduit cross-section for $n > 1$).} Among all simply connected cross-sections $C \subset \R^2$ of fixed area $S$ in infinite Glen-law ice ($n=3$), does the circular cross-section \emph{minimize} zero-shear creep closure $\dot{S}_{\mathrm{close}}$ (consistent with Exp~4b's $1.234\times$ enhancement for an $a/b=2$ ellipse)?
+\item \textbf{Open Question 7.4 (Exact high-shear free-wall conduit closure asymptote).} In the setting of Theorem~\ref{thm:law4} Claim~3b, our free-wall ($\tau_{rz}|_{r=R}=0$) simulations across $R_{\mathrm{out}}/R \in \{20, 40, 100\}$ indicate that azimuthal shear concentration at $\theta = \pm\pi/2$ slightly outweighs stagnation shadowing at $\theta = 0,\pi$, reaching the measured finite-domain ratio $1.062$ times the elementary constant-stress reduction \eqref{eq:law4_elem} at $\tau_{\mathrm{bg}}/N = 8, R_{\mathrm{out}}/R = 100$. Does the infinite-domain double limit
+\[
+\lim_{R_{\mathrm{out}}\to\infty}\lim_{\tau_{\mathrm{bg}}/N \to \infty} \frac{\dot{S}_{\mathrm{close}}^{\mathrm{freewall}}(R_{\mathrm{out}})}{2\pi R^2 A \tau_{\mathrm{bg}}^2 N}
+\]
+exist, and if so, what is its exact analytical value?
+\item \textbf{Open Question 7.5 (Coupled free-boundary grounding-line stability bounds).} Can the exact 3D force partition and $L^n$-harmonic margin ceiling of Theorem~\ref{thm:law3} be coupled with the nonlinear free-boundary grounding-line flotation condition to obtain rigorous 3D marine ice-sheet instability thresholds?
+\end{itemize}
+
+\section*{Data Availability}
+The observational data are public: \cite{Greene2022} (ice shelves), \cite{Davison2025Data} (Antarctic discharge), \cite{Morlighem2020} (bed topography) and \cite{Mankoff2020,Mankoff2020Data} (Greenland discharge).
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proof of the Duality Principle}\label{app:duality}
+
+\begin{proof}[Proof of Proposition~\ref{prop:duality}]
+Because $1 < p \le 2$ and $\Omega$ is a bounded connected Lipschitz domain, Korn's inequality in $L^p(\Omega)$ \cite[Ch.~3]{Necas2012}, \cite[Thm.~5.17]{Diening2010} yields $\|\bu\|_{W^{1,p}(\Omega)} \le C_K(\Omega,p)(\|\bD\bu\|_{L^p(\Omega)} + \|\bu\|_{\text{bdy}})$ (or modulo $\mathcal{R}_0$ when $\mathcal{R}_0 \neq \{\mathbf{0}\}$). Thus $V_0 = V - \hat{\bu}_D$ is a closed subspace of the reflexive Banach space $W^{1,p}(\Omega;\R^3)\cap L^{m+1}(\Gamma_b;\R^3)$, and $\Phi + \Psi_b$ is strictly convex on $V$ (modulo $\mathcal{R}_0$, as $t \mapsto t^p$ is strictly convex for $p>1$), continuous, and coercive on $V/\mathcal{R}_0$. By Sobolev and trace embeddings on bounded Lipschitz domains in $\R^3$ ($W^{1,p}(\Omega) \hookrightarrow L^{3p/(3-p)}(\Omega)$ and $W^{1,p}(\Omega) \to L^{2p/(3-p)}(\partial\Omega)$ \cite{Necas2012}), $\mathcal{L}$ is continuous on $V$, so the direct method \cite[Ch.~II, Prop.~1.2]{EkelandTemam1999} yields a unique minimizer $\bu^* \in V$ (unique modulo $\mathcal{R}_0$).
+
+To establish strong duality, work on the reflexive solenoidal Banach space $\mathcal{X} \equiv W^{1,p}_{\mathrm{div}}(\Omega;\R^3)\cap L^{m+1}(\Gamma_b;\R^3)$ (so $\bD\bu \in L^p(\Omega;\R^{3\times 3}_{\mathrm{sym},0})$ for every $\bu \in \mathcal{X}$) and write $\mathcal{J}(\bu) = F(\bu) + G(\Lambda\bu)$ with $\Lambda: \mathcal{X} \to L^p(\Omega;\R^{3\times 3}_{\mathrm{sym},0}) \times L^{m+1}(\Gamma_b;\R^3)$, $\Lambda\bu = (\bD\bu, \bu_t|_{\Gamma_b})$, $G(\mathbf{E},\mathbf{w}) = \int_\Omega \frac{2B}{p}(\frac{1}{\sqrt{2}}|\mathbf{E}|_F)^p\,dx + \Psi_b(\mathbf{w})$, and $F(\bu) = -\mathcal{L}(\bu) + \iota_V(\bu)$. Because $G$ is finite and continuous at $\Lambda\hat{\bu}_D$, Fenchel--Rockafellar duality \cite[Ch.~III, Thm.~4.1]{EkelandTemam1999} gives zero duality gap and an attained dual maximizer $\mathbf{y}^* = (\btau^*, \mathbf{g}_b^*) \in L^{p'}(\Omega;\R^{3\times 3}_{\mathrm{sym},0}) \times L^{1+1/m}(\Gamma_b;\R^3)$. Projecting $\mathbf{g}_b^*$ onto the tangent plane ($\mathbf{g}_b^*\cdot\bn = 0$) leaves $\int_{\Gamma_b}\mathbf{g}_b^*\cdot\bu_t\,dS$ unchanged and cannot increase $\Psi_b^*(\mathbf{g}_b^*)$; setting $\btau_b^* \equiv -\mathbf{g}_b^*$ (using evenness $\Psi_b^*(-\btau_b^*) = \Psi_b^*(\btau_b^*)$), finiteness of $F^*(-\Lambda^*\mathbf{y}^*)$ yields $\int_\Omega \btau^*:\bD\bv\,dx = \mathcal{L}(\bv) + \int_{\Gamma_b}\btau_b^*\cdot\bv_t\,dS$ for all $\bv\in V_0$. By the $L^p$ Bogovskii / de Rham inf-sup theorem \cite[Thm.~III.3.3 \& Lem.~III.5.2]{Galdi2011}, there exists $q^* \in L^{p'}(\Omega)$ such that $\bsigma^* = -q^*\bI + \btau^*$ satisfies $(\bsigma^*,\btau_b^*) \in \Sigma_{\mathrm{adm}}$ and $\mathcal{B}(\bsigma^*,\btau_b^*;\bu_D) = -F^*(-\Lambda^*\mathbf{y}^*)$, establishing \eqref{eq:strong_duality}. Notice that pointwise Cauchy--Schwarz and Young's inequality with $B^{1/p}A^{1/p'} = 1$ give $\frac{2B}{p}\epse(\mathbf{E})^p + \frac{2A}{p'}\taue(\btau)^{p'} \ge 2\taue(\btau)\epse(\mathbf{E}) \ge \btau:\mathbf{E}$, with equality iff $\btau = B\epse(\mathbf{E})^{1/n - 1}\mathbf{E}$.
+
+For Claim~2, when $\bu_D = \mathbf{0}$ and $\Phi+\Psi_b$ is $p$-homogeneous, Euler's theorem applied to stationarity $\mathcal{J}'(\bu^*)\bu^* = 0$ gives $p(\Phi(\bu^*) + \Psi_b(\bu^*)) = \mathcal{L}(\bu^*) = \mathcal{P}^*$, hence $\mathcal{J}(\bu^*) = (\frac{1}{p} - 1)\mathcal{P}^* = -\frac{1}{n+1}\mathcal{P}^*$. Substituting into \eqref{eq:strong_duality} yields \eqref{eq:power_enclosure}; maximizing $\lambda\mathcal{L}(\bu) - \lambda^p(\Phi(\bu)+\Psi_b(\bu))$ over $\lambda > 0$ yields \eqref{eq:power_ratio}.
+
+For Claim~3, existence and uniqueness of $\bu^* \in V_U$ follow from strict convexity and reflexivity of $\bD(V_0) \subset L^p(\Omega;\R^{3\times 3}_{\mathrm{sym},0})$ (in setting (c), $\dot{W}^{1,p}_{\mathrm{div},0}(\Omega_Y)$ is isometric to a closed subspace of $L^p(\Omega_Y;\R^{3\times 3}_{\mathrm{sym},0})$ and realized as velocity fields in $W^{1,p}_{\mathrm{loc}}(\overline{\Omega_Y};\R^3)$ modulo constant horizontal translations, which leave $\bD\bu$ and $u_z|_{z=0}$ invariant). Minimality yields $F^* U = \mathcal{D}(\bu^*) \le \mathcal{D}(\bu)$ for all $\bu \in V_U$, proving \eqref{eq:drag_mult}. Since $\bu^* - U\hat{\bu}_1 \in V_0$ and $\divop\bu^* = 0$, the homogeneous virtual-work identity and H\"older's inequality with exponents $(p', p) = (n+1, 1+1/n)$ give
+\begin{align*}
+U = \int_\Omega (\dev\bsigma_1):\bD\bu^*\,dx
+&\le \left(\int_\Omega 2 A\,\taue(\dev\bsigma_1)^{n+1}\,dx\right)^{\frac{1}{n+1}} \left(\int_\Omega 2 B\,\epse(\bu^*)^p\,dx\right)^{\frac{n}{n+1}} \\
+&= \left(\int_\Omega 2 A\,\taue(\dev\bsigma_1)^{n+1}\,dx\right)^{\frac{1}{n+1}} (F^* U)^{\frac{n}{n+1}}.
+\end{align*}
+Raising both sides to the $(n+1)$-th power yields \eqref{eq:drag_dual_mult} and \eqref{eq:drag_ratio}.
+\end{proof}
+
+
+\begin{remark}[Pressure reconstruction, certificate regularity, and boundary traction traces]\label{rem:traction}
+Because every test field $\bv \in V_0$ in \eqref{eq:SigmaAdm} is divergence-free, \eqref{eq:SigmaAdm} constrains only $\dev\bsigma$ and leaves $\tr\bsigma \in L^{p'}(\Omega)$ arbitrary inside $\Sigma_{\mathrm{adm}}$. Testing \eqref{eq:SigmaAdm} against $W^{1,p}_{0,\mathrm{div}}(\Omega;\R^3) \subset V_0$ and applying the $L^p$ Bogovskii / de Rham theorem \cite[Thm.~III.3.3 \& Lem.~III.5.2]{Galdi2011} reconstructs an isotropic pressure $q \in L^{p'}(\Omega)$ up to an additive constant such that $\tilde{\bsigma} \equiv -q\bI + \dev\bsigma$ satisfies $-\divop\tilde{\bsigma} = \bfvec$ in $\mathcal{D}'(\Omega)$ (note that testing solely against divergence-free fields cannot fix the additive constant because $\int_\Omega c\bI:\bD\bv\,dx = c\int_\Omega\divop\bv\,dx = 0$ identically). Whenever $\mathcal{H}^2(\Gamma_N) > 0$, this additive constant in $q$ is fixed uniquely by extending the reconstructed weak momentum identity to non-solenoidal test fields $\mathbf{w} \in W^{1,p}_{\Gamma_D\cup\Gamma_b}(\Omega;\R^3)$ (vanishing on $\Gamma_D\cup\Gamma_b$) and imposing the weak Neumann traction identity $\int_\Omega (-q\bI + \dev\bsigma):\bD\mathbf{w}\,dx = \mathcal{L}(\mathbf{w})$ on a test field with nonzero net flux $\int_{\Gamma_N}\mathbf{w}\cdot\bn\,dS \neq 0$. Accordingly, pointwise momentum balances and boundary-face normal-traction partitions (such as Theorem~\ref{thm:law3} Claim~1) apply strictly to physically equilibrated, pressure-reconstructed Cauchy stresses satisfying $-\divop\bsigma = \bfvec$ and the prescribed Neumann tractions, rather than to arbitrary trace-shifted elements of $\Sigma_{\mathrm{adm}}$. Conversely, because the boundary partition $(\Gamma_D,\Gamma_b,\Gamma_N)$ permits $\mathcal{H}^2$-null interfaces $\Sigma_{\mathrm{int}} \equiv \partial\Omega\setminus(\Gamma_D\cup\Gamma_b\cup\Gamma_N)$ that may carry positive $(1,p)$-capacity (and hence nonzero distributional normal-trace loads in $W^{-(1-1/p),p'}(\partial\Omega;\R^3)$), local facewise traction checks alone do not exclude interface-supported singular distributions: in full generality, a stress--basal-traction pair $(\bsigma,\btau_b) \in L^{p'}(\Omega;\R^{3\times 3}_{\mathrm{sym}})\times L^{1+1/m}(\Gamma_b;\R^3)$ with $-\divop\bsigma = \bfvec \in L^{(p^*)'}(\Omega)$ satisfies $(\bsigma,\btau_b) \in \Sigma_{\mathrm{adm}}$ if and only if $\btau_b\cdot\bn = 0$ a.e.\ on $\Gamma_b$, $\btau_b \in \operatorname{dom}\Psi_b^*$, and its global Green normal trace $\langle\bsigma\bn,\mathbf{w}\rangle_{\partial\Omega} \equiv \int_\Omega\bsigma:\bD\mathbf{w}\,dx - \int_\Omega\bfvec\cdot\mathbf{w}\,dx$ satisfies the joint global weak traction identity $\langle\bsigma\bn,\bv\rangle_{\partial\Omega} = \int_{\Gamma_N}\bt_N\cdot\bv\,dS + \int_{\Gamma_b}\btau_b\cdot\bv_t\,dS$ for all $\bv \in V_0$, in which case $\mathcal{B}(\bsigma,\btau_b;\bu_D) = \langle\bsigma\bn,\hat{\bu}_D\rangle_{\partial\Omega} - \int_{\Gamma_N}\bt_N\cdot\hat{\bu}_D\,dS - \int_{\Gamma_b}\btau_b\cdot(\hat{\bu}_D)_t\,dS$. Whenever $\bsigma$ additionally possesses an integrable global Gauss--Green normal trace $\bsigma\bn \in L^{(p^\#)'}(\partial\Omega;\R^3)$ (so $\langle\bsigma\bn,\mathbf{w}\rangle_{\partial\Omega} = \int_{\partial\Omega}(\bsigma\bn)\cdot\mathbf{w}\,dS$ for all $\mathbf{w}\in W^{1,p}(\Omega;\R^3)$, assigning zero weight to every $\mathcal{H}^2$-null interface $\Sigma_{\mathrm{int}}$), satisfying $\bsigma\bn = \bt_N$ $\mathcal{H}^2$-a.e.\ on $\Gamma_N$ and $(\bI - \bn\otimes\bn)\bsigma\bn = \btau_b \in \operatorname{dom}\Psi_b^*$ $\mathcal{H}^2$-a.e.\ on $\Gamma_b$ suffices directly for $(\bsigma,\btau_b) \in \Sigma_{\mathrm{adm}}$, with $\mathcal{B}(\bsigma,\btau_b;\bu_D) = \int_{\Gamma_D}(\bsigma\bn)\cdot\bu_D\,dS$. Among the explicit dual certificates below, those in Laws~2, 3, 4 (dipole), and~5 are smooth up to the boundary (hence carry continuous global normal traces); in Law~1, $s \in C^{1,1}(\overline{\omega})$ yields $\widetilde{\sigma}_{xx},\widetilde{\sigma}_{yy},\widetilde{\sigma}_{xz},\widetilde{\sigma}_{yz} \in W^{1,\infty}(\Omega)$ and $\widetilde{\sigma}_{zz},\partial_z\widetilde{\sigma}_{zz} \in L^\infty(\Omega)$, so Fubini integration by parts in $z$ and horizontal Gauss--Green on slices (extended by density from $C^\infty(\overline{\Omega};\R^3)$ to $W^{1,p}(\Omega;\R^3)$) give an integrable global normal trace $\widetilde{\bsigma}\bn \in L^\infty(\partial\Omega;\R^3)$ with $-\divop\widetilde{\bsigma} = \rho_i\bg$ in $L^\infty(\Omega)$ and $\widetilde{\bsigma}\bn_s = \mathbf{0}$ pointwise on $\Gamma_s$; and in Law~4 Claim~3b, radial profiles $g \in L^2\cap L^4([R,\infty),r\,dr)$ yield equilibrium stresses in $L^{p'}(\Omega_{R_{\mathrm{out}}})$ verified directly by integration by parts against smooth test fields.
+\end{remark}
+
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:law1}}{1} (Topography)}\label{app:proof1}
+
+\begin{proof}
+Direct differentiation of \eqref{eq:law1_sigma} gives $\partial_x\widetilde{\sigma}_{xx} + \partial_z\widetilde{\sigma}_{xz} = -\rho_i g\partial_x s + \rho_i g\partial_x s = 0$, identically for the $y$-component, and
+\[
+\partial_x\widetilde{\sigma}_{xz} + \partial_y\widetilde{\sigma}_{yz} + \partial_z\widetilde{\sigma}_{zz}
+= -\rho_i g\big(|\gradh s|^2 + (s-z)\Laph s\big) + \rho_i g + \rho_i g\big(|\gradh s|^2 + (s-z)\Laph s\big) = \rho_i g.
+\]
+Since $s \in C^{1,1}(\overline{\omega})$, $\Delta_N \in L^\infty(\Omega)$, so $\widetilde{\bsigma} \in L^\infty(\Omega) \subset L^{p'}(\Omega)$ satisfies $-\divop\widetilde{\bsigma} = \rho_i\bg$ a.e.\ in $\Omega$. Every entry of $\widetilde{\bsigma}$ vanishes pointwise at $z = s(x,y)$, so $\widetilde{\bsigma}\bn_s = \mathbf{0}$ identically on $\Gamma_s$; lateral admissibility holds automatically for tilted-periodic cells (where $\widetilde{\bsigma}$ at fixed depth $s-z$ is $\mathbb{T}^2$-periodic), zero-thickness margins ($H|_{\partial\omega}=0$), and ice divides ($\partial_n s = 0 \Rightarrow \widetilde{\sigma}_{nz} = 0$). By Remark~\ref{rem:traction}, $(\widetilde{\bsigma},\widetilde{\btau}_b) \in \Sigma_{\mathrm{adm}}$. Since $\tr\widetilde{\bsigma} = -3\rho_i g(s-z) - \Delta_N$, $\dev\widetilde{\bsigma}$ has diagonal entries $(\frac{1}{3}\Delta_N, \frac{1}{3}\Delta_N, -\frac{2}{3}\Delta_N)$ and shear entries $\widetilde{\sigma}_{xz}, \widetilde{\sigma}_{yz}$, giving $\taue(\dev\widetilde{\bsigma})^2 = \tau_{\mathrm{SIA}}^2 + \frac{1}{3}\Delta_N^2$. Proposition~\ref{prop:duality} Claim~2 yields \eqref{eq:law1_upper}--\eqref{eq:law1_upper_n3}, and applying Cauchy--Schwarz to $\int_\Omega 2A\tau_{\mathrm{SIA}}^2\Delta_N^2\,dx \le \mathcal{P}_{\mathrm{SIA}}^{1/2}(\int_\Omega 2A\Delta_N^4\,dx)^{1/2} = \eta^2\mathcal{P}_{\mathrm{SIA}}$ gives \eqref{eq:law1_integrated}.
+
+For Claim~2, when $b \in W^{2,\infty}(\omega)$ and $\bu_h \in W^{2,p}(\omega)$, \eqref{eq:law1_lift} gives $u_z^{\mathrm{lift}} \in W^{1,p}(\Omega)$ with $\partial_z u_z^{\mathrm{lift}} = -\gradh\cdot\bu_h$ ($\divop\bu^{\mathrm{lift}} = 0$ a.e.) and $u_z^{\mathrm{lift}}|_{z=b} = \bu_h\cdot\gradh b$ ($\bu^{\mathrm{lift}}\cdot\bn_b = 0$), and similarly in the no-slip case; Proposition~\ref{prop:duality} Claim~2 yields \eqref{eq:law1_lower}.
+
+For Claim~3, when $B_1 \le B_2, C_1 \le C_2$, $\mathcal{J}_1(\bu_1^*) \le \mathcal{J}_1(\bu_2^*) \le \mathcal{J}_2(\bu_2^*)$; since $\mathcal{J}_k(\bu_k^*) = -\frac{1}{n+1}\mathcal{P}_{\mathrm{FS}}(B_k,C_k)$, negating gives $\mathcal{P}_{\mathrm{FS}}(B_1,C_1) \ge \mathcal{P}_{\mathrm{FS}}(B_2,C_2)$. For grounding-line-preserving domain shrinkage $\Omega_1 \subset \Omega_2$, restricting $\bu_2^*$ to $\Omega_1$ preserves $\Gamma_{\mathrm{GL}}$, $Q_{\mathrm{GL}}$, $U$, and $\Gamma_{D,1}$ and is therefore admissible in $V(\Omega_1)$, so $F_{\phi}(\Omega_1)U = \mathcal{D}_{\Omega_1}(\bu_1^*) \le \mathcal{D}_{\Omega_1}(\bu_2^*|_{\Omega_1}) \le \mathcal{D}_{\Omega_2}(\bu_2^*) = F_{\phi}(\Omega_2)U$. If equality holds, then $\Phi_{\Omega_2\setminus\overline{\Omega_1}}(\bu_2^*) = 0$, forcing $\epse(\bu_2^*) \equiv 0$ a.e.\ on $\Omega_2\setminus\overline{\Omega_1}$. Conversely, suppose $\epse(\bu_2^*) \equiv 0$ a.e.\ on $\Omega_2\setminus\overline{\Omega_1}$, $\Gamma_b = \varnothing$, and hypotheses (i)--(iii) hold. Because $\Gamma_b = \varnothing$, the only essential boundary conditions on $\Omega_2$ are $\bu|_{\Gamma_{D,2}} = \mathbf{0}$ (together with the inflow condition on $\Gamma_{\mathrm{GL}}$), so the Euler--Lagrange linear functional $\Lambda(\mathbf{w}) \equiv \int_{\Omega_2}\btau_2^*:\bD\mathbf{w}\,dx - \bar{\sigma}\int_{\Gamma_{\mathrm{GL}}}\mathbf{w}\cdot(-\bn)\,dS$ (scalar-flux setting, with $\bar{\sigma}$ the flux multiplier; or $\int_{\Omega_2}\btau_2^*:\bD\mathbf{w}\,dx$ on $W^{1,p}_{\Gamma_{D,2}\cup\Gamma_{\mathrm{GL}}}(\Omega_2;\R^3)$ in the prescribed-inflow setting) vanishes on every solenoidal field in $W^{1,p}_{\Gamma_{D,2}}(\Omega_2;\R^3)$ (respectively $W^{1,p}_{\Gamma_{D,2}\cup\Gamma_{\mathrm{GL}}}(\Omega_2;\R^3)$). Since $\Gamma_{N,2}$ contains a nonempty relatively open patch $G_{\mathcal{U}}$ disjoint from $\overline{\Gamma_{D,2}\cup\Gamma_{\mathrm{GL}}}$, attaching a small exterior Lipschitz bump across $G_{\mathcal{U}}$ and applying the $L^p$ Bogovskii theorem \cite{Galdi2011} shows that $\divop$ maps that space surjectively onto $L^p(\Omega_2)$, so the closed range theorem yields a unique $q_2^* \in L^{p'}(\Omega_2)$ such that $\bsigma_2^* \equiv -q_2^*\bI + \btau_2^* \in L^{p'}(\Omega_2;\R^{3\times 3}_{\mathrm{sym}})$ satisfies the global non-solenoidal identity $\int_{\Omega_2}\bsigma_2^*:\bD\mathbf{w}\,dx = \bar{\sigma}\int_{\Gamma_{\mathrm{GL}}}\mathbf{w}\cdot(-\bn)\,dS$ (respectively $0$) for every $\mathbf{w}$ in that space. On each connected component $\mathcal{U}$ of $\Omega_2\setminus\overline{\Omega_1}$, Glen's law gives $\btau_2^* \equiv \mathbf{0}$ a.e., so testing against $C_c^\infty(\mathcal{U};\R^3)$ gives $\nabla q_2^* = \mathbf{0}$ in $\mathcal{D}'(\mathcal{U})$ and hence $q_2^*|_{\mathcal{U}} \equiv c_{\mathcal{U}}$ a.e. Choosing a smooth field $\mathbf{w} \in C^\infty(\overline{\Omega_2};\R^3)$ supported in $\mathcal{U}\cup G_{\mathcal{U}}$ (vanishing on $\overline{\Omega_1}\cup\Gamma_{D,2}\cup\Gamma_{\mathrm{GL}}$) with $\int_{G_{\mathcal{U}}}\mathbf{w}\cdot\bn\,dS \neq 0$ reduces the global identity to $-c_{\mathcal{U}}\int_{G_{\mathcal{U}}}\mathbf{w}\cdot\bn\,dS = 0$, forcing $c_{\mathcal{U}} = 0$ and therefore $\bsigma_2^* \equiv \mathbf{0}$ a.e.\ on $\Omega_2\setminus\overline{\Omega_1}$. Now take any $\bv_1 \in V_0(\Omega_1)$ and any truncation height $M > 0$. The componentwise truncation $T_M(\bv_1) \in W^{1,p}(\Omega_1;\R^3)\cap L^\infty(\Omega_1;\R^3)$ vanishes on $\Gamma_{D,1}$ (and on $\Gamma_{\mathrm{GL}}$ in the prescribed-inflow setting) and extends via a bounded Lipschitz extension operator on $\Omega_1$ to $\mathcal{E}(T_M(\bv_1)) \in W^{1,p}(\R^3;\R^3)$. Since $\operatorname{Cap}_{1,p}(E_{\mathrm{cut}}) = 0$, choose $\phi_k \in C_c^\infty(\R^3;[0,1])$ with $\phi_k \equiv 1$ on an open neighborhood $U_k \supset E_{\mathrm{cut}}$, $\|\phi_k\|_{W^{1,p}(\R^3)} \to 0$, and $\phi_k \to 0$ a.e. Because the compact sets $\overline{\Omega_1}\setminus U_k$ and $\overline{\Gamma_{D,2}\setminus\Gamma_{D,1}}\setminus U_k$ are disjoint, choose $\psi_k \in C_c^\infty(\R^3;[0,1])$ equal to $1$ on a neighborhood of $\overline{\Omega_1}\setminus U_k$ and $0$ on a neighborhood of $\overline{\Gamma_{D,2}\setminus\Gamma_{D,1}}\setminus U_k$, and set $\chi_k \equiv (1-\phi_k)\psi_k$. Then $\chi_k \equiv 0$ on a neighborhood of $\overline{\Gamma_{D,2}\setminus\Gamma_{D,1}}$, whereas $\chi_k|_{\Omega_1} \equiv (1-\phi_k)|_{\Omega_1}$ identically (independent of $\psi_k$). Consequently, $\widetilde{\mathbf{w}}_{M,k} \equiv \chi_k\,\mathcal{E}(T_M(\bv_1))|_{\Omega_2}$ lies in $W^{1,p}(\Omega_2;\R^3)$ and vanishes in trace on $\Gamma_{D,2}$ (on $\Gamma_{D,1}$ because $\mathcal{E}(T_M(\bv_1))$ has identical Lebesgue-point traces from $\Omega_1$ and $\Omega_2$, and on $\Gamma_{D,2}\setminus\Gamma_{D,1}$ because $\chi_k \equiv 0$ nearby; and on $\Gamma_{\mathrm{GL}}$ in the prescribed-inflow setting). Testing the global identity on $\Omega_2$ against $\widetilde{\mathbf{w}}_{M,k}$ and using $\bsigma_2^* \equiv \mathbf{0}$ a.e.\ on $\Omega_2\setminus\overline{\Omega_1}$ gives
+\[
+\int_{\Omega_1}(1-\phi_k)\,\bsigma_2^*:\bD(T_M(\bv_1))\,dx - \int_{\Omega_1}\bsigma_2^*:\big(\nabla\phi_k\otimes T_M(\bv_1)\big)\,dx
+= \bar{\sigma}\int_{\Gamma_{\mathrm{GL}}}(1-\phi_k)\,T_M(\bv_1)\cdot(-\bn)\,dS
+\]
+(with right-hand side $0$ in the prescribed-inflow setting). Passing first to $k\to\infty$ (using $\|T_M(\bv_1)\|_{L^\infty}\le M$, $\|\nabla\phi_k\|_{L^p(\R^3)}\to 0$, dominated convergence, and trace continuity $\|\phi_k\|_{L^p(\Gamma_{\mathrm{GL}})}\to 0$) and then to $M\to\infty$ (by Stampacchia strong convergence $T_M(\bv_1)\to\bv_1$ in $W^{1,p}(\Omega_1;\R^3)$) yields $\int_{\Omega_1}\btau_2^*:\bD\bv_1\,dx = \int_{\Omega_1}\bsigma_2^*:\bD\bv_1\,dx = \bar{\sigma}\int_{\Gamma_{\mathrm{GL}}}\bv_1\cdot(-\bn)\,dS = 0$ for every $\bv_1 \in V_0(\Omega_1)$ (since $\divop\bv_1 = 0$ and $\bv_1$ has zero inflow flux or zero trace on $\Gamma_{\mathrm{GL}}$). By convexity of $\Phi_{\Omega_1}$, $\bu_2^*|_{\Omega_1}$ minimizes $\Phi_{\Omega_1}$ on $V(\Omega_1)$, yielding $F_{\phi}(\Omega_1) = F_{\phi}(\Omega_2)$.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:law2}}{2} (Pinning Points)}\label{app:proof2}
+
+\begin{proof}
+Define the disturbance velocity $\bv \equiv \bu - U\hat{\be}_x$, so the physical boundary conditions $\bu|_{\partial K} = \mathbf{0}$ and $\bu|_{\partial D} = U\hat{\be}_x$ become $\bv|_{\partial K} = -U\hat{\be}_x$ and $\bv|_{\partial D} = \mathbf{0}$ with $\bD\bv = \bD\bu$ identically. For $B_{r_{\mathrm{in}}} \subset K \subset B_{r_{\mathrm{out}}} \subset B_{R_{\mathrm{in}}} \subset D \subset B_{R_{\mathrm{out}}}$, extending any admissible disturbance field $\bv \in V_{\mathrm{dist}}(B_{R_{\mathrm{in}}} \setminus \overline{B_{r_{\mathrm{out}}}})$ (divergence-free, equal to $-U\hat{\be}_x$ on the inner and to $\mathbf{0}$ on the outer lateral boundary of the domain in brackets) by $-U\hat{\be}_x$ on $B_{r_{\mathrm{out}}}\setminus K$ and by $\mathbf{0}$ on $D \setminus B_{R_{\mathrm{in}}}$ (zero strain rate on both extensions) yields an admissible disturbance field on $D\setminus\overline{K}$ with identical dissipation; symmetrically, extending any disturbance field on $D\setminus\overline{K}$ by $-U\hat{\be}_x$ on $K\setminus B_{r_{\mathrm{in}}}$ and by $\mathbf{0}$ on $B_{R_{\mathrm{out}}}\setminus D$ yields $F_{\mathrm{rise}}(\Omega_\infty\setminus\overline{B_{r_{\mathrm{in}}}}) \le F_{\mathrm{rise}}(B_{R_{\mathrm{out}}}\setminus\overline{B_{r_{\mathrm{in}}}}) \le F_{\mathrm{rise}}(\Omega_D) \le F_{\mathrm{rise}}(B_{R_{\mathrm{in}}}\setminus\overline{B_{r_{\mathrm{out}}}})$.
+
+For the 3D Flamant dual lower bound on $(B_{R_{\mathrm{out}}}\setminus\overline{B_{r_{\mathrm{in}}}})\times(0,H)$ in cylindrical coordinates $(\rho,\theta,z)$, set $\sigma_{\rho\rho} = +\frac{1}{\pi H}\frac{\cos\theta}{\rho}$ with the remaining five stress components zero. Then $\frac{1}{\rho}\partial_\rho(\rho\sigma_{\rho\rho}) = 0$, so $\divop\bsigma_1 = \mathbf{0}$ in 3D, $\bsigma_1\hat{\be}_z = \mathbf{0}$ on $z=0,H$, and on the outer boundary ($\bn = +\hat{\be}_\rho$) $H\int_0^{2\pi}\sigma_{\rho\rho}\cos\theta\,\rho\,d\theta = 1$. Its 3D deviatoric tensor is $\operatorname{diag}(\frac{2}{3}, -\frac{1}{3}, -\frac{1}{3})\sigma_{\rho\rho}$, giving $\tau_{e,\mathrm{3D}} = \frac{1}{\sqrt{3}}|\sigma_{\rho\rho}|$ and
+\[
+\int_{(B_{R_{\mathrm{out}}}\setminus B_{r_{\mathrm{in}}})\times(0,H)} 2 A\,\tau_{e,\mathrm{3D}}^{n+1}\,dV
+= \frac{2 A}{H^n(\sqrt{3}\pi)^{n+1}}\,\frac{r_{\mathrm{in}}^{1-n}\big(1 - (r_{\mathrm{in}}/R_{\mathrm{out}})^{n-1}\big)}{n-1}\,I_{n+1},
+\]
+which converges monotonically as $R_{\mathrm{out}}\to\infty$ for every $n > 1$. Proposition~\ref{prop:duality} Claim~3(a) yields the lower bounds in \eqref{eq:law2_rise_inf}--\eqref{eq:law2_rise_fin} and the continuous $n\downarrow 1$ logarithmic lower limit.
+
+For the solenoidal primal upper bound, let $x = \rho/r_{\mathrm{out}}$ and set $\psi(\rho,\theta) = -U r_{\mathrm{out}}\tilde{f}(x)\sin\theta$ with dimensionless profile $\tilde{f}(1) = 1, \tilde{f}'(1) = 1$, yielding $\bv = -U(\frac{\tilde{f}(x)}{x}\cos\theta\,\hat{\be}_\rho - \tilde{f}'(x)\sin\theta\,\hat{\be}_\theta)$ with $\divop\bv = 0$, $\bv = -U\hat{\be}_x$ on $x=1$, and
+\[
+\epse(\bv)^2 = \left(\frac{U}{r_{\mathrm{out}}}\right)^2\left[\left(\frac{\tilde{f}'}{x} - \frac{\tilde{f}}{x^2}\right)^2\cos^2\theta + \frac{1}{4}\left(-\tilde{f}'' + \frac{\tilde{f}'}{x} - \frac{\tilde{f}}{x^2}\right)^2\sin^2\theta\right],
+\]
+factoring out $U^p H r_{\mathrm{out}}^{2-p} = U^{1+1/n} H r_{\mathrm{out}}^{(n-1)/n}$. For $\tilde{f}(x) = x^{-a}(1+(a+1)\ln x)$, the strain-rate tail decays as $O(x^{-(a+2)}\ln x)$, so $\int_1^\infty x\,\epse^p\,dx < \infty$ whenever $p(a+2) > 2$, i.e.\ $a > 2/p - 2 = -2/(n+1)$ (note that for $n=3$, $a = 0.880$ gives $\approx 15.9964 < 15.997$, while the elementary choice $\tilde{f}(x) = 2 - x^{-1}$ gives $\approx 18.2197 < 18.220$). To connect this infinite-domain trial to $F_{\mathrm{rise}}(\Omega_\infty) = \lim_{R\to\infty}F_{\mathrm{rise}}(\Omega_{B_R})$, fix $\chi \in C^\infty([0,\infty);[0,1])$ with $\chi\equiv 1$ on $[0,1/2]$ and $\chi\equiv 0$ on $[1,\infty)$, and define $\psi_R(\rho,\theta) \equiv \chi(\rho/R)\psi(\rho,\theta)$ for $R > 2r_{\mathrm{out}}$. Its curl $\bv_R$ is divergence-free on $B_R\setminus\overline{B_{r_{\mathrm{out}}}}$, matches $-U\hat{\be}_x$ on $\rho = r_{\mathrm{out}}$, vanishes near $\rho = R$, and contributes $O((R/r_{\mathrm{out}})^{2-p(a+2)}(\ln(R/r_{\mathrm{out}}))^p) \to 0$ on the cutoff annulus $[R/2,R]$ since $a > -2/(n+1)$; passing to $R\to\infty$ proves the upper bound in \eqref{eq:law2_rise_inf}. On $B_{\lambda r_{\mathrm{out}}}\setminus B_{r_{\mathrm{out}}}$, the $C^1$ cubic Hermite spline $\tilde{f}_{\mathrm{Herm}}(x) = (2s^3 - 3s^2 + 1) + (\lambda-1)(s^3 - 2s^2 + s)$ ($s = (x-1)/(\lambda-1)$) vanishes with zero derivative at $x=\lambda$, yielding $c_+(3,2) \approx 40.6754 < 40.68$ and $c_+(3,3) \approx 27.4353 < 27.44$ (all four integrals are stated in Appendix~\ref{app:integrals}). At $n=1$ ($p=2$), direct integration of $\tilde{f}_{\log}(x) = x(3s^2 - 2s^3)$ ($x = \rho/r_{\mathrm{out}}$) with $s(x) = \ln(R_{\mathrm{in}}/(r_{\mathrm{out}} x))/L_R$ ($L_R \equiv \ln(R_{\mathrm{in}}/r_{\mathrm{out}})$) reduces to the exact integrals $\int_0^1\varphi'(s)^2\,ds = 6/5$ and $\int_0^1\varphi''(s)^2\,ds = 12$ of $\varphi(s) = 3s^2 - 2s^3$, with the weights $1/L_R$ and $1/(4L_R^3)$, proving \eqref{eq:law2_stokes_ub}.
+
+For submerged 3D rumples in spherical coordinates $(r,\theta_z,\varphi)$ with $\theta_z \in [0,\pi/2]$ ($z = r\cos\theta_z \ge 0$) on $B^+_R \setminus \overline{B^+_{r_{\mathrm{in}}}}$, set $\sigma_{rr} = +\frac{3}{2\pi}\frac{\sin\theta_z\cos\varphi}{r^2}$ with all other components zero. Then $\frac{1}{r^2}\partial_r(r^2\sigma_{rr}) = 0 \Rightarrow \divop\bsigma_1 = \mathbf{0}$, $\bsigma_1\hat{\be}_{\theta_z} \equiv \mathbf{0}$ identically on $z=0$ ($\theta_z = \pi/2$), and outer hemispherical integration ($\bn = +\hat{\be}_r$) yields $\langle\bsigma_1\bn, \hat{\be}_x\rangle = 1$. Since $\int_{r_{\mathrm{in}}}^R r^{-2(n+1)}r^2\,dr \uparrow \frac{r_{\mathrm{in}}^{1-2n}}{2n-1} < \infty$ as $R\to\infty$ for all $n \ge 1$, Proposition~\ref{prop:duality} Claim~3(a) on $B^+_R$ and passing to $R\to\infty$ yields $C_{3,-}(n)$ in \eqref{eq:C3_minus}. For the upper bound, the axisymmetric Stokes streamfunction $\Psi(r,\phi) = -\frac{1}{2}U r_{\mathrm{out}}^2 \tilde{g}(r/r_{\mathrm{out}})\sin^2\phi$ (polar angle $\phi$ from $+\hat{\be}_x$, $\tilde{g}(1) = 1, \tilde{g}'(1) = 2$) satisfies $\divop\bv = 0$, $v_z = 0$ on $z = 0$ by reflection symmetry, and $\bv = -U\hat{\be}_x$ on $r = r_{\mathrm{out}}$ for $\tilde{g}(x) = x^{-a}(1+(a+2)\ln x)$ with finite $L^p$ energy whenever $a > 3/p - 3 = -3/(n+1)$, evaluating to $C_{3,+}(3) \approx 18.2297 < 18.230$ at $a = 1.667$ (Appendix~\ref{app:integrals} states the integral); the identical smooth cutoff $\Psi_R = \chi(r/R)\Psi$ connects this energy to $F_{\mathrm{rumple}}(\Omega_+)$ as $R\to\infty$ (and to the finite-thickness slab $\Omega_H$ for $R = H$).
+
+Finally, summing disjoint-support Hermite fields $\bv = \sum_{j=1}^M \bv_j$ gives
+\[
+F_{\mathrm{tot}}(K) \le c_+(n,\lambda)\, B H U^{1/n}\sum_{j=1}^M r_j^{(n-1)/n};
+\]
+discrete H\"older's inequality with conjugate exponents $q_1 = \frac{2n}{n-1}, q_2 = \frac{2n}{n+1}$ yields \eqref{eq:law2_frag}.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:law3}}{3} (Buttressing)}\label{app:proof3}
+
+\begin{proof}
+Because $p_w(z) = \rho_w g(-z)_+$ depends only on $z$, horizontal momentum balance reads $\partial_x(\sigma_{xx} + p_w) + \partial_y\sigma_{xy} + \partial_z\sigma_{xz} = 0$ identically in $\Omega$. Integrating over $\Omega$ via the divergence theorem annihilates $(\bsigma + p_w\bI)\bn = \mathbf{0}$ identically on the traction-free top $\Gamma_s$ ($p_w = 0$ for $z \ge 0$), the submerged base $\Gamma_b$, and the calving front $\Gamma_{\mathrm{cf}}$, leaving \eqref{eq:law3_balance} with zero calving-front $b(L,y)^2$ terms. Combining with hydrostatic flotation $b(0,y) = -(\rho_i/\rho_w)H_0(y)$ gives \eqref{eq:law3_drive}.
+
+For Claim~2, minimizing $\Phi(\bu)$ over the scalar-flux class of Proposition~\ref{prop:duality} Claim~3(b) ($\bu|_{\Gamma_{\mathrm{lat}}} = \mathbf{0}$, $\Gamma_{\mathrm{pin}} = \varnothing$, $\int_{\Gamma_{\mathrm{GL}}} u_x\,dy\,dz = Q_{\mathrm{GL}}$) introduces a scalar Lagrange multiplier $\bar{\sigma}_{\mathrm{butt}}$ (yielding uniform normal backstress $-\sigma_{xx}^*|_{\Gamma_{\mathrm{GL}}} = \bar{\sigma}_{\mathrm{butt}}$ and zero tangential shear on $\Gamma_{\mathrm{GL}}$), so stationarity gives $\mathcal{D}(\bu^*) = \bar{\sigma}_{\mathrm{butt}} Q_{\mathrm{GL}} = F_{\mathrm{butt}} U_{\mathrm{GL}}$. Because $z=s$, $z=b$, and $x=L$ carry natural traction conditions and $\Gamma_{\mathrm{pin}} = \varnothing$, any horizontal shear profile $\bu(x,y,z) = (u_x(y),0,0)$ with $u_x \in W_0^{1,p}(-W/2,W/2)$ and $H_0\int_{-W/2}^{W/2} u_x(y)\,dy = Q_{\mathrm{GL}}$ is strictly divergence-free and admissible in $V$. Its sole nonzero strain rate is $D_{xy} = \frac{1}{2}u_x'(y)$, so $F_{\mathrm{butt}}U_{\mathrm{GL}} \le 2^{-1/n}\int_{-W/2}^{W/2}\widetilde{B}(y)|u_x'(y)|^{1+1/n}\,dy$. The exact Euler--Lagrange minimizer for symmetric $\widetilde{B}$ is $u_x'(y) = -C_{\mathrm{EL}} y^n / \widetilde{B}(y)^n$ on $[0,W/2]$; integrating by parts gives $Q_{\mathrm{GL}} = 2 H_0 C_{\mathrm{EL}} J$ with $J \equiv \int_0^{W/2} y^{n+1}\widetilde{B}(y)^{-n}\,dy$. Substituting $C_{\mathrm{EL}}$ into the dissipation integral yields \eqref{eq:law3_harmonic}, and evaluating $J$ for the two-zone damage profile gives \eqref{eq:law3_damage}.
+
+For Claim~3, setting $\bar{\sigma} = 1/(W H_0)$, $h(\xi) = 1 - 3\xi^2 + 2\xi^3$ ($h(0)=1, h(1)=h'(0)=h'(1)=0$), $\sigma_{xx} = -\bar{\sigma} h(x/L)$, $\sigma_{xy} = \bar{\sigma} L^{-1}h'(x/L) y$, $\sigma_{yy} = -\frac{\bar{\sigma}}{2L^2}h''(x/L)(y^2 - W^2/12)$, and $\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$ satisfies all three momentum equations identically: $\partial_x\sigma_{xx} + \partial_y\sigma_{xy} = 0$, $\partial_x\sigma_{xy} + \partial_y\sigma_{yy} = \frac{\bar{\sigma}}{L^2}h''y - \frac{\bar{\sigma}}{L^2}h''y = 0$, and $z$-momentum trivially. It also satisfies zero top/bottom traction, zero calving-front traction ($\sigma_{xx}=\sigma_{xy}=\sigma_{xz}=0$ at $x=L$), zero shear on $x=0$, and constant normal stress $-\sigma_{xx}|_{\Gamma_{\mathrm{GL}}} = \bar{\sigma} = 1/(W H_0)$. With outward normal $\bn = -\hat{\be}_x$ on $\Gamma_{\mathrm{GL}}$, virtual work against any $\bu^* \in V$ with prescribed discharge $Q_{\mathrm{GL}}$ yields $\int_{\Gamma_{\mathrm{GL}}}(\bsigma_1\bn)\cdot\bu^*\,dy\,dz = \bar{\sigma}Q_{\mathrm{GL}} = U_{\mathrm{GL}}$. Its 3D deviatoric effective stress satisfies $\tau_{e,\mathrm{3D}}^2 = \frac{1}{3}(\sigma_{xx}^2 - \sigma_{xx}\sigma_{yy} + \sigma_{yy}^2) + \sigma_{xy}^2$; exact symbolic integration at $n=3$ yields $\int_\Omega \tau_{e,\mathrm{3D}}^4\,dV = \bar{\sigma}^4 L W H_0 K_3(W/L)$, and Proposition~\ref{prop:duality} Claim~3(b) gives \eqref{eq:law3_dual}. The constrained-end-velocity linear alternative $h(\xi)=1-\xi$ follows identically when $u_y = 0$ on $x=0,L$ annihilates the tangential-shear boundary terms.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:law4}}{4} (Conduits)}\label{app:proof4}
+
+\begin{proof}
+On the concentric annulus $B_R\setminus\overline{B_r}$, $u_\rho = -c/\rho$ gives $\epse = c/\rho^2$ and $\tau_{\rho\rho} = -\tau_{\theta\theta} = B(c/\rho^2)^{1/n}$; integrating $\partial_\rho\sigma_{\rho\rho} + 2\tau_{\rho\rho}/\rho = 0$ yields $\dot{S} = 2\pi c = 2A(\pi r^2)(N/n)^n(1-(r/R)^{2/n})^{-n}$. By Proposition~\ref{prop:duality} Claim~2, $\frac{1}{n+1}N\dot{S}_{\mathrm{close}}(\Omega) = -\min_{\bu}[\Phi_\Omega(\bu) - N\dot{S}(\bu)]$. Shrinking $D_{\mathrm{out}}$ restricts admissible velocity fields to the smaller domain (preserving admissibility since $\partial D_{\mathrm{out}}$ is traction-free) and reduces $\Phi$ at fixed $\dot{S}$, increasing $\dot{S}_{\mathrm{close}}$; enlarging $C_1 \subset C_2$ restricts any divergence-free field on $D_{\mathrm{out}}\setminus C_1$ to $D_{\mathrm{out}}\setminus C_2$ while preserving $\int_{\partial C_2}\bu\cdot\bn = \int_{\partial C_1}\bu\cdot\bn$ (by $\divop\bu=0$ on $C_2\setminus C_1$) and decreasing $\Phi$, again increasing $\dot{S}_{\mathrm{close}}$. Combining both inclusions gives \eqref{eq:law4_finite}; bed reflection follows from restricting to fields with $(u_x, u_z)$ even and $u_y$ odd in $y$ (free-slip) vs.\ $\bu|_{y=0} = \mathbf{0}$ (no-slip).
+
+For Claim~2a, $u_r = -c/r - \frac{1}{2}\dot{\varepsilon}_0 r$, $u_\theta = 0$, $u_z = \dot{\varepsilon}_0 z$ satisfies $\divop\bu = 0$ identically and $\bD\bu = \operatorname{diag}(c/r^2 - \frac{1}{2}\dot{\varepsilon}_0, -c/r^2 - \frac{1}{2}\dot{\varepsilon}_0, \dot{\varepsilon}_0)$, giving $\epse^2 = (c/r^2)^2 + \frac{3}{4}\dot{\varepsilon}_0^2 = (c/r^2)^2 + \dot{\varepsilon}_{\mathrm{bg}}^2$. Thus $\btau = B\epse^{1/n - 1}\bD\bu$ is diagonal and depends only on $r$, so $\theta$- and $z$-momentum hold identically with $q = q(r)$ and $\sigma_{r\theta} = \sigma_{rz} = 0$ on $r=R$. Substituting $s = (c/r^2)/\dot{\varepsilon}_{\mathrm{bg}}$ ($\frac{2\,dr}{r} = -\frac{ds}{s}$) into $N = \int_R^\infty \frac{\tau_{rr} - \tau_{\theta\theta}}{r}\,dr$ yields \eqref{eq:law4_coaxial}. For Claim~2b, setting $u(r) = \tau_r(r)/\tau_{\mathrm{bg}}$ in $c/r^2 = A(\tau_r^2 + \tau_{\mathrm{bg}}^2)\tau_r$ gives $r^2/R^2 = u_R(1+u_R^2)/[u(1+u^2)]$, so $\frac{2\,dr}{r} = -\frac{1+3u^2}{u(1+u^2)}\,du$ and $N/\tau_{\mathrm{bg}} = \int_0^{u_R}\frac{1+3u^2}{1+u^2}\,du = 3u_R - 2\arctan u_R$; asymptotics follow immediately as $u_R \to 0$ and $u_R \to \infty$.
+
+For Claim~3a, decompose the coupled 2.5D solution $(\bu^*,\bsigma^*)$ on $\Omega_C$ into pointwise-orthogonal in-plane and antiplane blocks: $\btau^* = \btau_{\mathrm{in}}^* + \btau_{\mathrm{anti}}^*$, $\taue^{*2} = \tau_{e,\mathrm{in}}^{*2} + \tau_{e,\mathrm{anti}}^{*2}$. Testing $\divop\bsigma^* = \mathbf{0}$ against the purely in-plane field $\bu_{\mathrm{in}}^* = (u_x^*, u_y^*, 0)$ annihilates antiplane boundary tractions and gives
+\[
+N\,\dot{S}_{\mathrm{close}}(N,\tau_{\mathrm{bg}}) = \int_{\Omega_C} \btau_{\mathrm{in}}^*:\bD\bu_{\mathrm{in}}^*\,dA = \int_{\Omega_C} 2 A\big(\tau_{e,\mathrm{in}}^{*2} + \tau_{e,\mathrm{anti}}^{*2}\big)^{\frac{n-1}{2}}\tau_{e,\mathrm{in}}^{*2}\,dA \;\ge\; \int_{\Omega_C} 2 A\,\tau_{e,\mathrm{in}}^{*(n+1)}\,dA.
+\]
+If $N = 0$, the integrand vanishes identically, forcing $\btau_{\mathrm{in}}^* \equiv \mathbf{0}$ and $\dot{S}_{\mathrm{close}}(0,\tau_{\mathrm{bg}}) = 0$. For $N > 0$, $\bsigma_{\mathrm{in}}^*$ satisfies $\gradh\cdot\bsigma_{\mathrm{in}}^* = \mathbf{0}$ in $\Omega_C$, $\bsigma_{\mathrm{in}}^*\bn = N\bn$ on $\partial C$, and $\bsigma_{\mathrm{in}}^*\bn = \mathbf{0}$ on $\partial D_{\mathrm{out}}$, so it is statically admissible for the zero-shear dual problem; Proposition~\ref{prop:duality} Claim~2 gives $\int_{\Omega_C} 2A\tau_{e,\mathrm{in}}^{*(n+1)}\,dA \ge N\,\dot{S}_{\mathrm{close}}(N,0)$, and dividing by $N > 0$ proves \eqref{eq:law4_accel}. If equality holds with $n>1$, $N>0$, and $\tau_{e,0} > 0$ a.e., strict convexity of $\Phi^*$ forces $\btau_{\mathrm{in}}^* = \btau_0$ a.e.\ and $\tau_{e,\mathrm{anti}}^*\tau_{e,0} = 0$ a.e., whence $\btau_{\mathrm{anti}}^* \equiv \mathbf{0}$, contradicting $\tau_{\mathrm{bg}} \neq 0$.
+
+For Claim~3b on $\Omega_{R_{\mathrm{out}}}$, restricting the intact-disk field $(0,0,u_{z,0})$ to $\Omega_{R_{\mathrm{out}}}$ is primal-admissible with $\dot{S}(u_{z,0}) = 0$, $\mathcal{L}_{R_{\mathrm{out}}}(u_{z,0}) = 2A\pi R_{\mathrm{out}}^2\tau_{\mathrm{bg}}^4$, and $\Phi_{\Omega_{R_{\mathrm{out}}}}(u_{z,0}) = \frac{3}{2}A\pi(R_{\mathrm{out}}^2 - R^2)\tau_{\mathrm{bg}}^4$; Proposition~\ref{prop:duality} Claim~2 gives $\mathcal{W}_{\mathrm{ex}}(R_{\mathrm{out}}) = \max_{\bu}[\mathcal{L}_{R_{\mathrm{out}}}(\bu)-\Phi_{\Omega_{R_{\mathrm{out}}}}(\bu)] - \frac{1}{2}A\pi R_{\mathrm{out}}^2\tau_{\mathrm{bg}}^4 \ge \frac{3\pi}{2} R^2 A\tau_{\mathrm{bg}}^4$ for every $R_{\mathrm{out}} > R$, establishing the $\liminf$ lower bound in \eqref{eq:law4_dipole}. For the upper bound, set $\chi_{R_{\mathrm{out}}}(r,\theta) = \frac{\tau_{\mathrm{bg}}}{1 - R^2/R_{\mathrm{out}}^2}(r - R^2/r)\sin\theta$, giving $\tau_{rz} = \frac{1}{r}\partial_\theta\chi_{R_{\mathrm{out}}}$ ($\tau_{rz}|_{r=R}=0$, $\tau_{rz}|_{r=R_{\mathrm{out}}} = \tau_{\mathrm{bg}}\cos\theta$ identically), $\tau_{\theta z} = -\partial_r\chi_{R_{\mathrm{out}}}$, and $\gradh\cdot(\tau_{rz},\tau_{\theta z}) = 0$. Given any $g \in \mathcal{G}_N$ with $N > 0$, define $c(R_{\mathrm{out}}) \equiv \int_R^{R_{\mathrm{out}}}\frac{2g(s)}{s}\,ds \to N > 0$; for all sufficiently large $R_{\mathrm{out}}$ with $c(R_{\mathrm{out}}) > 0$, the rescaled radial profile $g_{R_{\mathrm{out}}}(r) \equiv \frac{N}{c(R_{\mathrm{out}})}g(r)$ satisfies $\int_R^{R_{\mathrm{out}}}\frac{2g_{R_{\mathrm{out}}}(s)}{s}\,ds = N$ (taking $g_{R_{\mathrm{out}}} \equiv 0$ if $N = 0$). Pairing with $\sigma_{rr} = -P+g_{R_{\mathrm{out}}}$, $\sigma_{\theta\theta} = -P-g_{R_{\mathrm{out}}}$, $\sigma_{zz} = -P$ where $P(r) = g_{R_{\mathrm{out}}}(r) - \int_r^{R_{\mathrm{out}}} \frac{2g_{R_{\mathrm{out}}}(s)}{s}\,ds$ gives an exact admissible 3D stress field on $\Omega_{R_{\mathrm{out}}}$ with $\taue^2 = g_{R_{\mathrm{out}}}^2 + \tau_{\mathrm{anti},R_{\mathrm{out}}}^2$. Angular averaging gives $\langle\tau_{\mathrm{anti},R_{\mathrm{out}}}^2\rangle_\theta = \frac{\tau_{\mathrm{bg}}^2}{(1-R^2/R_{\mathrm{out}}^2)^2}(1+R^4/r^4)$ and $\langle\tau_{\mathrm{anti},R_{\mathrm{out}}}^4\rangle_\theta = \frac{\tau_{\mathrm{bg}}^4}{(1-R^2/R_{\mathrm{out}}^2)^4}(1 + 4R^4/r^4 + R^8/r^8)$. Expanding $(1 - R^2/R_{\mathrm{out}}^2)^{-4} = 1 + 4R^2/R_{\mathrm{out}}^2 + O(R_{\mathrm{out}}^{-4})$ before integrating over $[R, R_{\mathrm{out}}]$ and subtracting the unperturbed disk energy $\pi R_{\mathrm{out}}^2\tau_{\mathrm{bg}}^4$ contributes the non-vanishing $O(1)$ boundary-rescaling term $+4\pi R^2\tau_{\mathrm{bg}}^4$, yielding $\lim_{R_{\mathrm{out}}\to\infty}(\int_R^{R_{\mathrm{out}}}\langle\tau_{\mathrm{anti},R_{\mathrm{out}}}^4\rangle_\theta\,2\pi r\,dr - \pi R_{\mathrm{out}}^2\tau_{\mathrm{bg}}^4) = (\frac{13\pi}{3} - \pi + 4\pi)R^2\tau_{\mathrm{bg}}^4 = \frac{22\pi}{3}R^2\tau_{\mathrm{bg}}^4$. Passing to $\limsup_{R_{\mathrm{out}}\to\infty}$ via dominated convergence (using $N/c(R_{\mathrm{out}})\to 1$ and $g \in L^2\cap L^4(r\,dr)$) proves \eqref{eq:law4_dipole}.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:law5}}{5} (Sliding)}\label{app:proof5}
+
+\begin{proof}
+For each $\bk \neq \mathbf{0}$, set $\hat{u}_z(\bk,z) = i k_x U_b\hat{b}(\bk)(1+kz)e^{-kz}$ and $\hat{\bu}_h(\bk,z) = k_x U_b\hat{b}(\bk)\frac{\bk}{k}(kz)e^{-kz}$. Then $i\bk\cdot\hat{\bu}_h + \partial_z\hat{u}_z = 0$ mode-by-mode ($\divop\bu = 0$) and $u_z(\bx_h,0) = U_b\partial_x b(\bx_h)$ identically. Computing $\hat{D}_{zz} = -i k_x U_b\hat{b} k^2 z e^{-kz}$, $\hat{\bD}_{hh} = i k_x U_b\hat{b}\frac{\bk\otimes\bk}{k^2}k^2 z e^{-kz}$, and $\hat{\bD}_{hz} = -k_x U_b\hat{b}\frac{\bk}{k}k^2 z e^{-kz}$, Parseval's identity on the horizontal slice $Y$ at fixed $z > 0$ gives
+\[
+\frac{1}{|Y|}\int_Y \epse(\bx_h,z)^2\,dx\,dy = \sum_{\bk\neq\mathbf{0}}\frac{1}{2}(1+1+2)k_x^2 k^4 U_b^2 z^2|\hat{b}(\bk)|^2 e^{-2kz} = 2 U_b^2 z^2\sum_{\bk\neq\mathbf{0}} k_x^2 k^4|\hat{b}(\bk)|^2 e^{-2kz}.
+\]
+Because $t \mapsto t^{p/2}$ is concave for $p/2 = \frac{n+1}{2n} \in (1/2, 1]$, Jensen's inequality on each slice $Y$ gives $\frac{1}{|Y|}\int_Y \epse^p\,dx\,dy \le (\frac{1}{|Y|}\int_Y \epse^2\,dx\,dy)^{p/2}$. Integrating over $z \in (0,\infty)$ and applying Proposition~\ref{prop:duality} Claim~3(c) yields \eqref{eq:law5_spectral_ub}. The integral is finite: up to the outer factor $2$, by H\"older's inequality its part over $z \in (0,1)$ is at most $(\int_0^\infty 2z^2\sum_{\bk\neq\mathbf{0}} k_x^2 k^4|\hat{b}(\bk)|^2 e^{-2kz}\,dz)^{p/2} = (\frac{1}{2}\sum_{\bk\neq\mathbf{0}} k_x^2 k|\hat{b}(\bk)|^2)^{p/2} < \infty$, and for $z \ge 1$ the integrand decays exponentially.
+
+For the dual lower bound, any individual wavevector $\bk$ with $k_x = 0$ contributes zero to \eqref{eq:law5_dual_lb} (and the maximum over $\bk\neq\mathbf{0}$ vanishes if and only if $\partial_x b \equiv 0$). Fix $\bk \neq \mathbf{0}$ with $k_x \neq 0$ and $\hat{b}(\bk) = \frac{a_\bk}{2}e^{i\delta_\bk}$ ($a_\bk = 2|\hat{b}(\bk)| > 0$), and set $\xi = (\bk\cdot\bx_h + \delta_\bk)/k$, so the real $\pm\bk$ bed pair is $a_\bk\cos(k\xi)$ with derivative $\partial_x b_{\pm\bk} = -a_\bk k_x\sin(k\xi)$. Define the 3D plane-strain Airy stress from $\Phi_A(\xi,z) = -\frac{2}{a_\bk k_x k^2}(1+\alpha_d kz)e^{-\alpha_d kz}\sin(k\xi)$ with $\sigma_{\eta\eta} = \frac{1}{2}(\sigma_{\xi\xi}+\sigma_{zz})$ and $\sigma_{\xi\eta}=\sigma_{\eta z}=0$ ($\alpha_d > 0$). Direct differentiation confirms $\divop\bsigma_1 = \mathbf{0}$, $\sigma_{\xi z}|_{z=0} = \sigma_{\eta z}|_{z=0} = 0$, and $-\sigma_{zz}(\xi,0) = -\frac{2}{a_\bk k_x}\sin(k\xi)$, so $\frac{1}{|Y|}\int_Y(-\sigma_{zz}|_{z=0})\partial_x b\,dx\,dy = \frac{1}{|Y|}\int_Y 2\sin^2(k\xi)\,dx\,dy = 1$ by Fourier orthogonality. At $\alpha_d = 1$, $\taue(\dev\bsigma_1) = \frac{2}{a_\bk|k_x|}(kz)e^{-kz}$ is horizontally uniform, integrating to $\frac{1}{|Y|}\int_{\Omega_Y}2A\taue^{n+1}\,dx = A a_\bk^{-(n+1)}|k_x|^{-(n+1)}k^{-1}\frac{2^{n+2}\Gamma(n+2)}{(n+1)^{n+2}}$; Proposition~\ref{prop:duality} Claim~3(c) yields \eqref{eq:law5_dual_lb} and \eqref{eq:law5_elem}. For $n=3$, vertical and phase integration of the $\alpha_d$-parameterized Airy stress evaluates in exact closed rational form:
+\[
+I_{\mathrm{dual}}(\alpha_d) = \frac{45\alpha_d^8 - 220\alpha_d^6 + 614\alpha_d^4 - 364\alpha_d^2 + 309}{512\,\alpha_d},
+\]
+whose unique positive minimizer $\alpha_{d,*} \approx 0.814470$ reproduces Lliboutry's Airy decay coefficient $0.81447$ \cite{Lliboutry1993} and yields $C_{\mathrm{NK}}(3) \ge I_{\mathrm{dual}}(\alpha_{d,*})^{-1/3} \approx 1.138988 > 1.1389$ (equivalently $s = (2C_{\mathrm{NK}}^3)^{-1} \le 0.338386$, matching the classical $s \le 0.33839$ estimate reviewed by Gudmundsson \cite{Gudmundsson1997}). Evaluating the two-parameter solenoidal trial $g_z(z) = (1+\beta_p kz)e^{-\alpha_p kz}$ at the numerically selected parameters $(\alpha_p,\beta_p) = (1.251, 1.163)$ yields $C_{\mathrm{NK}}(3) \le 1.174021 < 1.1741$ (the integral is stated in Appendix~\ref{app:integrals}), tightening the classical upper estimate $s \ge 0.305$ ($C_{\mathrm{NK}} \le 1.17912$, reported by Gudmundsson \cite{Gudmundsson1997} from Meyssonnier's 1983 calculation) from $3.52\%$ to at most $3.076\%$ (and at most $3.091\% < 3.1\%$ from the printed endpoints $1.1389$ and $1.1741$).
+
+Finally, for $a > 0$, $k_0 > 0$, and $\sin(2\phi) \neq 0$, $b_{\mathrm{3D}}$ on $Y_{\mathrm{3D}}$ has four distinct Fourier modes $\pm\bk_+, \pm\bk_-$ satisfying $|\hat{b}(\bk_+)|^2 + |\hat{b}(\bk_-)|^2 = a^2/4$ and $k_x^2 = k_0^2\cos^2\phi$, $|\cos\phi|^{1+1/n}$ factors identically out of \eqref{eq:law5_spectral_ub}. On the finite-slope frictionless bed $\Gamma_b$, subtracting uniform $p_w$ (which exerts zero net horizontal force since $\int_Y \partial_x b = 0$) gives $\bar{\tau}_b^{\mathrm{cav}} = \frac{1}{|Y|}\int_Y(-\sigma_{nn}-p_w)\partial_x b\,dx\,dy$; since $-\sigma_{nn}-p_w \ge 0$ pointwise with mean $N$, bounding $\partial_x b \le \max_Y(\partial_x b)_+$ yields \eqref{eq:law5_iken} and \eqref{eq:law5_crossover}.
+\end{proof}
+
+\section{The Integrals behind the Decimal Constants}\label{app:integrals}
+
+The proofs of Theorems~\ref{thm:law2} and~\ref{thm:law5} use six numbers that are upper bounds for explicit integrals. We state the integrals here in full. Each was enclosed by interval arithmetic with outward rounding, and the infinite tails were bounded analytically. Throughout, $n=3$ and $p=4/3$.
+
+\paragraph{Rises.} For a profile $\tilde f$ on $[1,\Lambda)$ with $\tilde f(1)=\tilde f'(1)=1$, and with $\tilde f(\Lambda)=\tilde f'(\Lambda)=0$ if $\Lambda$ is finite, the trial field in the proof of Theorem~\ref{thm:law2} has the drag constant
+\[
+c[\tilde f]=2\int_1^{\Lambda}\!\int_0^{2\pi}\left[\Big(\frac{\tilde f'}{x}-\frac{\tilde f}{x^2}\Big)^2\cos^2\theta+\frac14\Big(-\tilde f''+\frac{\tilde f'}{x}-\frac{\tilde f}{x^2}\Big)^2\sin^2\theta\right]^{2/3}x\,d\theta\,dx .
+\]
+The four constants for rises are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Profile & Range & Value and bound \\
+\midrule
+$\tilde f(x)=x^{-a}(1+(a+1)\ln x)$, $a=0.880$ & $\Lambda=\infty$ & $c_+^\infty(3)\approx 15.9964<15.997$ \\
+$\tilde f(x)=2-x^{-1}$ & $\Lambda=\infty$ & $\approx 18.2197<18.220$ \\
+cubic Hermite spline $\tilde f_{\mathrm{Herm}}$ with $\lambda=2$ & $\Lambda=2$ & $c_+(3,2)\approx 40.6754<40.68$ \\
+cubic Hermite spline $\tilde f_{\mathrm{Herm}}$ with $\lambda=3$ & $\Lambda=3$ & $c_+(3,3)\approx 27.4353<27.44$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+with $\tilde f_{\mathrm{Herm}}(x)=(2s^3-3s^2+1)+(\lambda-1)(s^3-2s^2+s)$ and $s=(x-1)/(\lambda-1)$.
+
+\paragraph{The half-sphere.} For a profile $\tilde g$ on $[1,\infty)$ with $\tilde g(1)=1$ and $\tilde g'(1)=2$, the axisymmetric streamfunction $\Psi=-\frac12Ur_{\mathrm{out}}^2\,\tilde g(r/r_{\mathrm{out}})\sin^2\phi$ has the strain rate
+\[
+\epse^2=\Big(\frac{U}{r_{\mathrm{out}}}\Big)^2\left[3\Big(\frac{\tilde g'}{2x^2}-\frac{\tilde g}{x^3}\Big)^2\cos^2\phi+\frac14\Big(\frac{\tilde g''}{2x}-\frac{\tilde g'}{x^2}+\frac{\tilde g}{x^3}\Big)^2\sin^2\phi\right],\qquad x=\frac{r}{r_{\mathrm{out}}}.
+\]
+Integration over the half-space gives
+\[
+C_{3,+}(3)=2\pi\int_1^\infty\!\int_0^\pi\left[3\Big(\frac{\tilde g'}{2x^2}-\frac{\tilde g}{x^3}\Big)^2\cos^2\phi+\frac14\Big(\frac{\tilde g''}{2x}-\frac{\tilde g'}{x^2}+\frac{\tilde g}{x^3}\Big)^2\sin^2\phi\right]^{2/3}x^2\sin\phi\,d\phi\,dx .
+\]
+The profile $\tilde g(x)=x^{-a}(1+(a+2)\ln x)$ with $a=1.667$ yields $C_{3,+}(3)\approx 18.2297<18.230$.
+
+\paragraph{The sinusoidal bed.} Let $\xi$ be the horizontal coordinate along $\bk$ and $t=kz$. For a profile $g$ with $g(0)=1$ that decays at infinity, the field
+\[
+u_z=U_bak_x\,g(kz)\cos(k\xi),\qquad u_\xi=-U_bak_x\,g'(kz)\sin(k\xi)
+\]
+has no divergence and satisfies $u_z=U_b\,\partial_x b$ at $z=0$ for $b=a\sin(k\xi)$. Its dissipation gives
+\[
+C_{\mathrm{NK}}(3)\;\le\;\frac1\pi\int_0^\infty\!\int_0^{2\pi}\Big[g'(t)^2\cos^2\psi+\tfrac14\big(g(t)+g''(t)\big)^2\sin^2\psi\Big]^{2/3}d\psi\,dt .
+\]
+The elementary profile $g(t)=(1+t)e^{-t}$ gives the closed form $2(3/4)^{7/3}\Gamma(7/3)<1.2170$. The profile $g(t)=(1+1.163\,t)e^{-1.251\,t}$ gives a value of at most $1.174021<1.1741$.
+
+\section{Numerical Methods and Residuals}\label{app:numerics}
+
+All experiments of Section~\ref{sec:numerics} minimize the discrete dissipation or power functional over divergence-free trial spaces in double precision. We use dimensionless units with $B=1$. For each experiment we list the setting, the method, the largest residuals, and the change under grid refinement. The norms of the discrete gradient at the minimizer are scaled differently in different experiments, so their sizes cannot be compared across experiments. Small shifts of either sign under refinement come from quadrature in cut cells and from the finite tolerance of the minimization.
+
+\paragraph{Exp~1 (Law~1).} The surface is $s=1+0.08\cos(2\pi x/L)\cos(2\pi y/L)$ over the flat bed $z=0$, with $H_0=\rho_ig=1$ and $H_0/L\in\{0.010,0.025,0.050,0.100\}$, and $\mathcal{P}$ is the power per periodic cell. The solver is spectral on a terrain-following grid. The no-slip conditions are built into an $H^2$-orthonormal Chebyshev basis. Sliding beds have $C_b\in\{10,1,0.2\}$ at $H_0/L=0.025$. Largest residuals: basal velocity $1.8\times 10^{-15}$ (relative), divergence $2.7\times 10^{-13}$, gradient norm $6.3\times 10^{-7}$ ($3.7\times 10^{-7}$ on the refined grids). Refinement from $24\times 24\times 14$ to $32\times 32\times 18$ changes the results by at most $2.5\times 10^{-4}$.
+
+\paragraph{Exp~2a (Law~2).} Plane-strain flow in the circular annulus with $W/r\in\{6,10,16,24,40,64\}$, for $n=1$ and $n=3$. Largest residuals: boundary $1.1\times 10^{-12}$, gradient norm $6.1\times 10^{-5}$ (refined: $2.0\times 10^{-5}$). The error against the exact formula at $n=1$ is at most $1.4\times 10^{-7}$, and refinement changes the results by at most $1.3\times 10^{-6}$.
+
+\paragraph{Exp~2b (Law~2).} Axisymmetric Stokes streamfunction in $B_R^+\setminus\overline{B_r^+}$ (Geometry~2B) with the compactified radial coordinate $r^{-1/2}$ and $R/r\in\{6,10,16,24,40,64\}$. Largest residuals: divergence $3.5\times 10^{-13}$, boundary $2.3\times 10^{-13}$, gradient norm $1.3\times 10^{-4}$ (refined: $2.3\times 10^{-4}$). The error against the formula for concentric spheres \cite{HappelBrenner1965,KehChou2004} at $n=1$ is at most $4.2\times 10^{-11}$, and refinement changes the results by at most $8.8\times 10^{-7}$.
+
+\paragraph{Exp~2c (Law~2).} $M\in\{1,2,4,9\}$ equal circular rises with total area $A_{\mathrm{tot}}=\pi(0.90)^2$ in $D=[-9,9]^2$, in plane strain, with $\bu=U\hat{\be}_x$ on $\partial D$. The dilated disks are disjoint for $\lambda\le 7.07$. The streamfunction is a cosine series multiplied by $C^2$ envelopes that satisfy the conditions at the rises and at the walls, and cells cut by a rise are integrated on $8\times 8$ subcells. Grids: $512\times 512$ points with $224$ modes in each direction, refined $640\times 640$ with $280$ modes. Gradient norm at most $1.1\times 10^{-2}$ (refined: $7.8\times 10^{-3}$). Refinement changes the results by at most $1.6\times 10^{-3}$.
+
+\paragraph{Exp~3 (Law~3).} The shelf has $L=4$, $W=2$, $H=0.2$ and damage $D\in[0,0.88]$ in the outer $20\%$ of each half-width. The divergence-free spectral discretization uses one quarter of the shelf and two subdomains, $y\in[0,0.8]$ and $y\in[0.8,1]$, so that the jump of the stiffness lies on a grid line. We prescribe the traction $T_{\mathrm{drive}}=1$ at the grounding line, that is, the total force $WHT_{\mathrm{drive}}=0.4$, and compute the flux $Q_{\mathrm{3D}}(D)$. By homogeneity the resistance at mean speed $U_{\mathrm{GL}}=1$ is
+\[
+F_{\mathrm{butt}}^{\mathrm{3D}}(D)=WHT_{\mathrm{drive}}\Big(\frac{Q_{\mathrm{3D}}(D)}{WH}\Big)^{-1/3},\qquad\text{so}\qquad
+\frac{Q_{\mathrm{3D}}(D)}{Q_{\mathrm{3D}}(0)}=\Big(\frac{F_{\mathrm{butt}}^{\mathrm{3D}}(0)}{F_{\mathrm{butt}}^{\mathrm{3D}}(D)}\Big)^3 .
+\]
+Largest residuals: divergence $1.5\times 10^{-15}$, gradient norm $1.5\times 10^{-2}$ ($3.2\times 10^{-3}$ for $D\le 0.70$; refined: $1.7\times 10^{-2}$). Refinement from $36\times(14+18)\times 8$ to $48\times(18+24)\times 10$ changes the results by at most $2.7\times 10^{-4}$.
+
+\paragraph{Exp~4a (Law~4).} Coupled closure and antiplane flow around a circular channel with $\tau_{rz}=0$ at the wall, free in-plane outer boundary, $\tau_{\mathrm{bg}}/N\in[0,8]$ and $R_{\mathrm{out}}/R\in\{20,40,100\}$. The shear stress at the wall is at most $4.4\times 10^{-3}$ (relative) and $3.5\times 10^{-2}$ (absolute), the gradient norm at most $1.7\times 10^{-5}$ (refined: $1.8\times 10^{-5}$). Refinement changes the results by at most $4.4\times 10^{-5}$.
+
+\paragraph{Exp~4b (Law~4).} Elliptical channels with $a/b\in\{1.0,1.5,2.0,3.0\}$ and $R_{\mathrm{out}}/R=20$, without shear. Gradient norm at most $7.8\times 10^{-5}$ (refined: $4.7\times 10^{-6}$). Refinement changes the results by at most $1.6\times 10^{-6}$.
+
+\paragraph{Exp~5A (Law~5).} The linearized flat-bed problem of Part~5A in a periodic box of side $L_{\mathrm{box}}$ and height $2.5\,L_{\mathrm{box}}$, with $u_z=U_b\partial_xb$ at $z=0$ and $\bu=\mathbf{0}$ at the top. The beds are ridges, isotropic bumps, and the bed $b\propto\sin(kx)\sin(ky)+0.35\sin(2kx)\cos(2ky)$ with two scales. Largest residuals: divergence $3.9\times 10^{-12}$, boundary $5.6\times 10^{-15}$, velocity at the top below $10^{-12}$, gradient norm $7.9\times 10^{-5}$ (refined: $4.0\times 10^{-5}$). At $n=1$ the error against Nye's formula is at most $2.2\times 10^{-10}$. Refinement changes the results by at most $4.2\times 10^{-5}$.
+
+\paragraph{Exp~5B (Law~5).} Attached flow over a mapped bed of finite slope with $ak\in\{0.015,0.05,0.15\}$, $\bu\cdot\bn=0$ at the bed and $\bu=U_b\hat{\be}_x$ at the top. The mean horizontal flux is free, and there is no contact or cavity problem. Largest residuals: divergence $4.4\times 10^{-11}$, boundary $4.1\times 10^{-15}$, gradient norm $3.7\times 10^{-5}$ (refined: $2.2\times 10^{-4}$). Refinement changes the results by at most $1.9\times 10^{-5}$.
+
+\FloatBarrier
+\begin{thebibliography}{10}
+
+\bibitem{Budiansky1982}
+B.~Budiansky, J.~W. Hutchinson, and S.~Slutsky.
+\newblock Void growth and collapse in viscous solids.
+\newblock In H.~G. Hopkins and M.~J. Sewell, editors, {\em Mechanics of Solids:
+  The Rodney Hill 60th Anniversary Volume}, pages 13--45. Pergamon Press, 1982.
+
+\bibitem{Bueler2024}
+E.~Bueler.
+\newblock Surface elevation errors in finite element {Stokes} models for
+  glacier evolution.
+\newblock arXiv:2408.06470, 2024.
+
+\bibitem{ChoHartnett1983}
+Y.~I. Cho and J.~P. Hartnett.
+\newblock Drag coefficients of a slowly moving sphere in non-{Newtonian}
+  fluids.
+\newblock {\em Journal of Non-Newtonian Fluid Mechanics}, 12(2):243--247, 1983.
+
+\bibitem{ColingeRappaz1999}
+J.~Colinge and J.~Rappaz.
+\newblock A strongly nonlinear problem arising in glaciology.
+\newblock {\em ESAIM: Mathematical Modelling and Numerical Analysis},
+  33:395--406, 1999.
+
+\bibitem{CuffeyPaterson2010}
+K.~M. Cuffey and W.~S.~B. Paterson.
+\newblock {\em The Physics of Glaciers}.
+\newblock Academic Press, 4th edition, 2010.
+
+\bibitem{DallastonHewitt2014}
+M.~C. Dallaston and I.~J. Hewitt.
+\newblock Free-boundary models of a meltwater conduit.
+\newblock {\em Physics of Fluids}, 26(8):083101, 2014.
+
+\bibitem{Davison2025Data}
+B.~Davison, A.~Hogg, T.~Slater, R.~Rigby, and N.~Hansen.
+\newblock Antarctic {Ice Sheet} grounding line discharge from 1996 to 2024.
+\newblock Zenodo dataset, 2025.
+
+\bibitem{deDiego2022}
+G.~G. de~Diego, P.~E. Farrell, and I.~J. Hewitt.
+\newblock Numerical approximation of viscous contact problems applied to
+  glacial sliding.
+\newblock {\em Journal of Fluid Mechanics}, 938, 2022.
+
+\bibitem{Diening2010}
+L.~Diening, M.~R{\r{u}}{\v{z}}i{\v{c}}ka, and K.~Schumacher.
+\newblock A decomposition technique for {John} domains.
+\newblock {\em Annales Academiae Scientiarum Fennicae Mathematica}, 35:87--114,
+  2010.
+
+\bibitem{Dukowicz2025}
+J.~K. Dukowicz.
+\newblock A novel transformation of the ice sheet {Stokes} equations.
+\newblock {\em The Cryosphere}, 19:4499--4523, 2025.
+
+\bibitem{Dukowicz2010}
+J.~K. Dukowicz, S.~F. Price, and W.~H. Lipscomb.
+\newblock Consistent approximations and boundary conditions for ice-sheet
+  dynamics from a principle of least action.
+\newblock {\em Journal of Glaciology}, 56:480--496, 2010.
+
+\bibitem{EkelandTemam1999}
+I.~Ekeland and R.~T{\'e}mam.
+\newblock {\em Convex Analysis and Variational Problems}.
+\newblock Society for Industrial and Applied Mathematics, 1999.
+
+\bibitem{Evatt2015}
+G.~W. Evatt.
+\newblock R{\"o}thlisberger channels with finite ice depth and open channel
+  flow.
+\newblock {\em Annals of Glaciology}, 56(70):45--50, 2015.
+
+\bibitem{Fowler1979}
+A.~C. Fowler.
+\newblock A mathematical approach to the theory of glacier sliding.
+\newblock {\em Journal of Glaciology}, 23(89):131--141, 1979.
+
+\bibitem{Fowler1981}
+A.~C. Fowler.
+\newblock A theoretical treatment of the sliding of glaciers in the absence of
+  cavitation.
+\newblock {\em Philosophical Transactions of the Royal Society of London.
+  Series A, Mathematical and Physical Sciences}, 298(1445):637--681, 1981.
+
+\bibitem{Furst2016}
+J.~J. F{\"u}rst, G.~Durand, F.~Gillet-Chaulet, L.~Tavard, M.~Rankl, M.~Braun,
+  and O.~Gagliardini.
+\newblock The safety band of {Antarctic} ice shelves.
+\newblock {\em Nature Climate Change}, 6:479--482, 2016.
+
+\bibitem{Gagliardini2007}
+O.~Gagliardini, D.~Cohen, P.~R{\aa}back, and T.~Zwinger.
+\newblock Finite-element modeling of subglacial cavities and related friction
+  law.
+\newblock {\em Journal of Geophysical Research: Earth Surface}, 112:F02027,
+  2007.
+
+\bibitem{Galdi2011}
+G.~P. Galdi.
+\newblock {\em An Introduction to the Mathematical Theory of the
+  {Navier--Stokes} Equations: Steady-State Problems}.
+\newblock Springer, 2nd edition, 2011.
+
+\bibitem{Glen1955}
+J.~W. Glen.
+\newblock The creep of polycrystalline ice.
+\newblock {\em Proceedings of the Royal Society of London. Series A.
+  Mathematical and Physical Sciences}, 228:519--538, 1955.
+
+\bibitem{GlowinskiRappaz2003}
+R.~Glowinski and J.~Rappaz.
+\newblock Approximation of a nonlinear elliptic problem arising in a
+  non-{Newtonian} fluid flow model in glaciology.
+\newblock {\em ESAIM: Mathematical Modelling and Numerical Analysis},
+  37:175--186, 2003.
+
+\bibitem{Greene2022}
+C.~A. Greene, A.~S. Gardner, N.-J. Schlegel, and A.~D. Fraser.
+\newblock Antarctic calving loss rivals ice-shelf thinning.
+\newblock {\em Nature}, 609:948--953, 2022.
+
+\bibitem{Gu2024}
+D.~Gu, J.~J. Wylie, and Y.~M. Stokes.
+\newblock Drawing of fibres composed of shear-thinning or shear-thickening
+  fluid with internal holes.
+\newblock {\em Journal of Fluid Mechanics}, 996:A36, 2024.
+
+\bibitem{Gudmundsson1997}
+G.~H. Gudmundsson.
+\newblock Basal-flow characteristics of a non-linear flow sliding frictionless
+  over strongly undulating bedrock.
+\newblock {\em Journal of Glaciology}, 43(143):80--89, 1997.
+
+\bibitem{Gudmundsson2013}
+G.~H. Gudmundsson.
+\newblock Ice-shelf buttressing and the stability of marine ice sheets.
+\newblock {\em The Cryosphere}, 7:647--655, 2013.
+
+\bibitem{HappelBrenner1965}
+J.~Happel and H.~Brenner.
+\newblock {\em Low {Reynolds} Number Hydrodynamics}.
+\newblock Prentice-Hall, Englewood Cliffs, NJ, 1965.
+
+\bibitem{HaseloffSergienko2018}
+M.~Haseloff and O.~V. Sergienko.
+\newblock The effect of buttressing on grounding line dynamics.
+\newblock {\em Journal of Glaciology}, 64:417--431, 2018.
+
+\bibitem{HewittBalmforth2022}
+D.~R. Hewitt and N.~J. Balmforth.
+\newblock Locomotion with a wavy cylindrical filament in a yield-stress fluid.
+\newblock {\em Journal of Fluid Mechanics}, 936, 2022.
+
+\bibitem{Hewitt2011}
+I.~J. Hewitt.
+\newblock Modelling distributed and channelized subglacial drainage: the
+  spacing of channels.
+\newblock {\em Journal of Glaciology}, 57:302--314, 2011.
+
+\bibitem{Iken1981}
+A.~Iken.
+\newblock The effect of the subglacial water pressure on the sliding velocity
+  of a glacier in an idealized numerical model.
+\newblock {\em Journal of Glaciology}, 27:407--421, 1981.
+
+\bibitem{JouvetBueler2012}
+G.~Jouvet and E.~Bueler.
+\newblock Steady, shallow ice sheets as obstacle problems: Well-posedness and
+  finite element approximation.
+\newblock {\em SIAM Journal on Applied Mathematics}, 72:1292--1314, 2012.
+
+\bibitem{Kamb1970}
+B.~Kamb.
+\newblock Sliding motion of glaciers: Theory and observation.
+\newblock {\em Reviews of Geophysics}, 8:673--728, 1970.
+
+\bibitem{KehChou2004}
+H.~J. Keh and J.~Chou.
+\newblock Creeping motions of a composite sphere in a concentric spherical
+  cavity.
+\newblock {\em Chemical Engineering Science}, 59(2):407--415, 2004.
+
+\bibitem{Kennicutt2015}
+M.~C. Kennicutt, S.~L. Chown, J.~J. Cassano, D.~Liggett, L.~S. Peck, R.~Massom,
+  S.~R. Rintoul, J.~Storey, D.~G. Vaughan, T.~J. Wilson, et~al.
+\newblock A roadmap for {Antarctic} and {Southern Ocean} science for the next
+  two decades and beyond.
+\newblock {\em Antarctic Science}, 27(1):3--18, 2015.
+
+\bibitem{Lhermitte2020}
+S.~Lhermitte, S.~Sun, C.~Shuman, B.~Wouters, F.~Pattyn, J.~Wuite, E.~Berthier,
+  and T.~Nagler.
+\newblock Damage accelerates ice shelf instability and mass loss in {Amundsen
+  Sea Embayment}.
+\newblock {\em Proceedings of the National Academy of Sciences},
+  117:24735--24741, 2020.
+
+\bibitem{LichtSuquet1988}
+C.~Licht and P.~Suquet.
+\newblock Growth of cylindrical voids in nonlinear viscous material at
+  arbitrary void volume fractions: a simple model.
+\newblock {\em Archives of Mechanics}, 40(5--6):741--757, 1988.
+
+\bibitem{Lliboutry1993}
+L.~Lliboutry.
+\newblock Internal melting and ice accretion at the bottom of temperate
+  glaciers.
+\newblock {\em Journal of Glaciology}, 39(131):50--64, 1993.
+
+\bibitem{Mankoff2020Data}
+K.~Mankoff, A.~Solgaard, and S.~Larsen.
+\newblock Greenland {Ice Sheet} solid ice discharge from 1986 through last
+  month: Discharge.
+\newblock GEUS Dataverse, PROMICE living dataset v02 (accessed December 2026),
+  2020.
+
+\bibitem{Mankoff2020}
+K.~D. Mankoff, A.~Solgaard, W.~Colgan, A.~P. Ahlstr{\o}m, S.~A. Khan, and R.~S.
+  Fausto.
+\newblock Greenland {Ice Sheet} solid ice discharge from 1986 through {March}
+  2020.
+\newblock {\em Earth System Science Data}, 12:1367--1383, 2020.
+
+\bibitem{Matsuoka2015}
+K.~Matsuoka, R.~C.~A. Hindmarsh, G.~Moholdt, M.~J. Bentley, H.~D. Pritchard,
+  J.~Brown, H.~Conway, R.~Drews, G.~Durand, D.~Goldberg, T.~Hattermann,
+  J.~Kingslake, J.~T.~M. Lenaerts, C.~Mart{\'i}n, R.~Mulvaney, K.~W. Nicholls,
+  F.~Pattyn, N.~Ross, T.~Scambos, and P.~L. Whitehouse.
+\newblock Antarctic ice rises and rumples: Their properties and significance
+  for ice-sheet dynamics and evolution.
+\newblock {\em Earth-Science Reviews}, 150:724--745, 2015.
+
+\bibitem{Meyer2016}
+C.~R. Meyer, M.~C. Fernandes, T.~T. Creyts, and J.~R. Rice.
+\newblock Effects of ice deformation on {R\"othlisberger} channels and
+  implications for transitions in subglacial hydrology.
+\newblock {\em Journal of Glaciology}, 62:750--762, 2016.
+
+\bibitem{Meyer2017}
+C.~R. Meyer, J.~W. Hutchinson, and J.~R. Rice.
+\newblock The path-independent {$M$} integral implies the creep closure of
+  englacial and subglacial channels.
+\newblock {\em Journal of Applied Mechanics}, 84(1):011006, 2017.
+
+\bibitem{Meyssonnier1989}
+J.~Meyssonnier.
+\newblock Ice flow over a bump: experiment and numerical simulations.
+\newblock {\em Journal of Glaciology}, 35(119):85--97, 1989.
+
+\bibitem{Morlighem2020}
+M.~Morlighem, E.~Rignot, T.~Binder, D.~Blankenship, R.~Drews, G.~Eagles,
+  O.~Eisen, F.~Ferraccioli, R.~Forsberg, P.~Fretwell, V.~Goel, J.~S. Greenbaum,
+  H.~Gudmundsson, J.~Guo, V.~Helm, C.~Hofstede, I.~Howat, A.~Humbert, W.~Jokat,
+  N.~B. Karlsson, W.~S. Lee, K.~Matsuoka, R.~Millan, J.~Mouginot, J.~Paden,
+  F.~Pattyn, J.~Roberts, S.~Rosier, A.~Ruppel, H.~Seroussi, E.~C. Smith,
+  D.~Steinhage, B.~Sun, M.~R. van~den Broeke, T.~D. van Ommen, M.~van Wessem,
+  and D.~A. Young.
+\newblock Deep glacial troughs and stabilizing ridges unveiled beneath the
+  margins of the {Antarctic} ice sheet.
+\newblock {\em Nature Geoscience}, 13:132--137, 2020.
+
+\bibitem{Munno2026}
+A.~Munno, J.~Senoner, and M.~Botti.
+\newblock Efficiency and robustness of finite element discretizations and
+  linearization strategies for the primal and dual $p$-{Stokes} problem.
+\newblock arXiv:2611.37311, 2026.
+
+\bibitem{Necas2012}
+J.~Ne{\v{c}}as.
+\newblock {\em Direct Methods in the Theory of Elliptic Equations}.
+\newblock Springer, 2012.
+
+\bibitem{Nye1953}
+J.~F. Nye.
+\newblock The flow law of ice from measurements in glacier tunnels, laboratory
+  experiments and the {Jungfraufirn} borehole experiment.
+\newblock {\em Proceedings of the Royal Society of London. Series A.
+  Mathematical and Physical Sciences}, 219:477--489, 1953.
+
+\bibitem{Nye1969}
+J.~F. Nye.
+\newblock A calculation on the sliding of ice over a wavy surface using a
+  {Newtonian} viscous approximation.
+\newblock {\em Proceedings of the Royal Society of London. A. Mathematical and
+  Physical Sciences}, 311:445--467, 1969.
+
+\bibitem{Nye1970}
+J.~F. Nye.
+\newblock Glacier sliding without cavitation in a linear viscous approximation.
+\newblock {\em Proceedings of the Royal Society of London. A. Mathematical and
+  Physical Sciences}, 315:381--403, 1970.
+
+\bibitem{Palmer1967}
+A.~C. Palmer.
+\newblock Creep-velocity bounds and glacier-flow problems.
+\newblock {\em Journal of Glaciology}, 6(46):479--488, 1967.
+
+\bibitem{Pegler2018}
+S.~S. Pegler.
+\newblock Marine ice sheet dynamics: the impacts of ice-shelf buttressing.
+\newblock {\em Journal of Fluid Mechanics}, 857:605--647, 2018.
+
+\bibitem{Reese2018}
+R.~Reese, G.~H. Gudmundsson, A.~Levermann, and R.~Winkelmann.
+\newblock The far reach of ice-shelf thinning in {Antarctica}.
+\newblock {\em Nature Climate Change}, 8:53--57, 2018.
+
+\bibitem{Rignot2013}
+E.~Rignot, S.~Jacobs, J.~Mouginot, and B.~Scheuchl.
+\newblock Ice-shelf melting around {Antarctica}.
+\newblock {\em Science}, 341:266--270, 2013.
+
+\bibitem{Rothlisberger1972}
+H.~R{\"o}thlisberger.
+\newblock Water pressure in intra- and subglacial channels.
+\newblock {\em Journal of Glaciology}, 11:177--203, 1972.
+
+\bibitem{Schoof2005}
+C.~Schoof.
+\newblock The effect of cavitation on glacier sliding.
+\newblock {\em Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 461:609--627, 2005.
+
+\bibitem{Schoof2006}
+C.~Schoof.
+\newblock A variational approach to ice stream flow.
+\newblock {\em Journal of Fluid Mechanics}, 556:227--251, 2006.
+
+\bibitem{Schoof2007}
+C.~Schoof.
+\newblock Ice sheet grounding line dynamics: Steady states, stability, and
+  hysteresis.
+\newblock {\em Journal of Geophysical Research: Earth Surface}, 112:F03S28,
+  2007.
+
+\bibitem{Schoof2010M3AS}
+C.~Schoof.
+\newblock Coulomb friction and other sliding laws in a higher-order glacier
+  flow model.
+\newblock {\em Mathematical Models and Methods in Applied Sciences},
+  20:157--189, 2010.
+
+\bibitem{Schoof2010Nature}
+C.~Schoof.
+\newblock Ice-sheet acceleration driven by melt supply variability.
+\newblock {\em Nature}, 468:803--806, 2010.
+
+\bibitem{Schoof2023}
+C.~Schoof.
+\newblock The evolution of isolated cavities and hydraulic connection at the
+  glacier bed -- {Part 1}: Steady states and friction laws.
+\newblock {\em The Cryosphere}, 17:4797--4815, 2023.
+
+\bibitem{Sergienko2025}
+O.~V. Sergienko.
+\newblock Treatment of the ice-shelf backpressure and buttressing in two
+  horizontal dimensions.
+\newblock {\em Journal of Glaciology}, 71:e7, 2025.
+
+\bibitem{Sergienko2026}
+O.~V. Sergienko, M.~Haseloff, A.~A. Robel, and D.~Wingham.
+\newblock A new paradigm for understanding {Earth's} marine ice sheets.
+\newblock {\em Nature Geoscience}, 19:374--383, 2026.
+
+\bibitem{Tanner1993}
+R.~I. Tanner.
+\newblock Stokes paradox for power-law flow around a cylinder.
+\newblock {\em Journal of Non-Newtonian Fluid Mechanics}, 50(2--3):217--224,
+  1993.
+
+\bibitem{Thomas1973}
+R.~H. Thomas.
+\newblock The creep of ice shelves: Theory.
+\newblock {\em Journal of Glaciology}, 12:45--53, 1973.
+
+\bibitem{WassermanSlattery1964}
+M.~L. Wasserman and J.~C. Slattery.
+\newblock Upper and lower bounds on the drag coefficient of a sphere in a
+  power-model fluid.
+\newblock {\em AIChE Journal}, 10(3):383--388, 1964.
+
+\bibitem{Weertman1957Shelf}
+J.~Weertman.
+\newblock Deformation of floating ice shelves.
+\newblock {\em Journal of Glaciology}, 3(21):38--42, 1957.
+
+\bibitem{Weertman1957}
+J.~Weertman.
+\newblock On the sliding of glaciers.
+\newblock {\em Journal of Glaciology}, 3:33--38, 1957.
+
+\end{thebibliography}
+
+\end{document}
