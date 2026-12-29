@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "GlenStokesIceLaw.prop1_variational_duality",
+    "GlenStokesIceLaw.thm1_law1_sia_lift_and_monotonicity",
+    "GlenStokesIceLaw.thm2_law2_p_capacity_and_fragmentation",
+    "GlenStokesIceLaw.thm3_law3_shelf_buttressing_and_margin_collapse",
+    "GlenStokesIceLaw.thm4_law4_subglacial_conduit_closure",
+    "GlenStokesIceLaw.thm5_law5_rough_bed_sliding_and_cavitation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "enable_lean4lean": true
+}
